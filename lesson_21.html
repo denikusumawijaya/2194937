@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Test: Bilangan Bulat — Math Tutoring by Deni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#F4F7F9; --card:#FFFFFF; --ink:#22313F; --muted:#5B6B7A; --line:#D9E2E8;
+  --pri:#1D6F8B; --pri-soft:#E3F0F5; --acc:#C2410C; --acc-soft:#FFF4EC;
+  --ok:#2E7D4F; --ok-soft:#E5F4EA; --bad:#B23B3B; --bad-soft:#FBEAEA; --warn:#8A6100; --warn-soft:#FFF6DB;
+  --vio:#6D4AB8; --vio-soft:#F1ECFA; --r:14px; --fs:18px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;line-height:1.6}
+.katex{font-size:1.08em}
+/* translation */
+.en{display:block;font-style:italic;font-size:.86em;color:var(--muted);line-height:1.45;margin-top:1px}
+body.no-en .en{display:none!important}
+.btn .en,.chip .en,.tfb .en,.nav-sub .en,.lbl-inline .en{display:inline;margin:0 0 0 .3em;font-size:.82em}
+.btn .en::before,.tfb .en::before,.lbl-inline .en::before{content:"/ "}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 22px}
+.brand{font-weight:700;color:var(--pri);font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:1rem}
+.topic{font-weight:700;font-size:1rem;margin-top:2px}
+.topic-en{font-style:italic;color:var(--muted);font-size:.9rem}
+body.no-en .topic-en{display:none}
+.hdr-r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* buttons */
+.btn{font:inherit;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.btn:hover{border-color:var(--pri)}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-within,.nav-item:focus-visible,summary:focus-visible,.tfb:focus-within,.zone:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.btn-primary{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn-primary .en{color:#E3F0F5}
+.btn-on{background:var(--ok-soft);border-color:var(--ok)}
+.btn-off{background:#F1F1F1;border-color:#BDBDBD;color:#666}
+/* layout */
+.layout{display:grid;grid-template-columns:1fr 3fr;gap:22px;padding:20px 22px;max-width:1500px;margin:0 auto}
+nav{position:sticky;top:96px;align-self:start;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px;max-height:calc(100vh - 116px);overflow:auto}
+.nav-h{font-weight:700;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:6px 8px 6px}
+.nav-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:none;border:2px solid transparent;border-radius:10px;padding:8px 9px;cursor:pointer;color:var(--ink);margin-bottom:3px}
+.nav-item:hover{background:var(--pri-soft)}
+.nav-item.active{background:var(--pri-soft);border-color:var(--pri)}
+.nav-ic{font-size:1.15rem;line-height:1.4}
+.nav-txt{flex:1;font-size:.9rem;line-height:1.35}
+.nav-time{display:block;font-size:.75rem;color:var(--pri);font-weight:700}
+.nav-sub .en{display:block;margin:0;font-size:.78rem}
+.nav-badge{font-size:.72rem;font-weight:700;border-radius:20px;padding:2px 8px;background:#EEF2F5;color:var(--muted);white-space:nowrap}
+.nav-badge.full{background:var(--ok-soft);color:var(--ok)}
+.nav-badge:empty{display:none}
+.nav-sep{height:2px;background:var(--line);margin:10px 4px}
+main{min-width:0}
+/* now-next */
+.nownext{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.nn{flex:1;min-width:220px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.nn-now{border-color:var(--pri)}
+.nn-lbl{font-weight:700;font-size:.78rem;text-transform:uppercase;color:var(--pri);min-width:92px}
+.nn-lbl .en{display:block;margin:0}
+/* cards */
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.sec-head{display:flex;gap:16px;align-items:flex-start}
+.sec-ic{font-size:2.2rem;line-height:1}
+.time-badge{display:inline-block;background:var(--pri);color:#fff;font-weight:700;border-radius:20px;padding:2px 12px;font-size:.82rem;margin-bottom:4px}
+h2{margin:0 0 2px;font-size:1.45rem;line-height:1.3}
+h2 .en{font-size:.72em}
+.goal{margin-top:12px;background:var(--vio-soft);border-left:6px solid var(--vio);border-radius:10px;padding:10px 14px}
+.goal b{color:var(--vio)}
+.h3{display:flex;gap:10px;align-items:flex-start;font-size:1.15rem;margin:22px 0 8px}
+.h3:first-child{margin-top:0}
+.h3 .en{font-size:.82em}
+.ic{flex:none}
+p.bi{margin:8px 0}
+.mathline{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.05rem}
+.cap{text-align:center;margin:-2px 0 12px;font-size:.95rem}
+.fig{background:#FBFCFD;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0;overflow-x:auto}
+.fig-svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+.fig-narrow .fig-svg{max-width:240px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.lg{flex:1;min-width:180px;border-radius:10px;padding:8px 12px;font-size:.92rem}
+.lg-neg{background:#FBE9E7}.lg-pos{background:#E3F0FA}.lg-zero{background:#EEF2F5;text-align:center}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;border:2px solid}
+.box-t{font-weight:700;display:flex;gap:10px;align-items:flex-start;margin-bottom:6px;font-size:1.03rem}
+.box-t .en{font-weight:400}
+.box-rule{background:var(--pri-soft);border-color:#B7D7E3}
+.box-ex{background:#FFFFFF;border-color:var(--line)}
+.box-warn{background:var(--warn-soft);border-color:#EED48A}
+.box-target{background:var(--ok-soft);border-color:#B5DCC2}
+.box-problem{background:var(--acc-soft);border-color:#F3C9A9}
+ol.steps{margin:8px 0;padding:0;list-style:none;counter-reset:st}
+ol.steps li{counter-increment:st;position:relative;padding:8px 10px 8px 46px;margin:6px 0;background:#F7FAFB;border:1px solid var(--line);border-radius:10px}
+ol.steps li::before{content:counter(st);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.tbl-wrap{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;margin:8px 0;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#EEF4F7}
+.big-rule{margin-top:10px;background:#fff;border:2px dashed var(--pri);border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.big-rule .en{font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.mini{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.mini-ic{font-size:2rem}.mini-m{font-size:1.2rem;font-weight:700;margin:4px 0}.mini-t{font-size:.9rem}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.st{position:relative;background:#fff;border:2px solid var(--pri);border-radius:12px;padding:12px 12px 10px;text-align:center;font-size:.92rem}
+.st-n{position:absolute;top:-12px;left:12px;background:var(--pri);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.st-ic{font-size:1.7rem}
+.order{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ord{flex:1;min-width:170px;background:#fff;border:2px solid var(--pri);border-radius:12px;padding:12px;text-align:center}
+.ord-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700}
+.ord-s{font-size:1.4rem;margin:4px 0}
+.ord-arrow{align-self:center;font-size:1.4rem;color:var(--pri)}
+.two{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start}
+.target-dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid #9DB3BF;color:var(--muted);background:#fff}
+.dot-on{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.pic-row{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pic{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 18px;font-size:2rem;display:flex;flex-direction:column;align-items:center}
+.pic b{font-size:1.05rem}
+.pic-vs{font-weight:700;color:var(--acc);font-size:1.2rem}
+/* questions */
+.ex-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;margin:8px 0 12px}
+.q{border-left:6px solid var(--pri)}
+.q-head{display:flex;gap:12px;align-items:flex-start}
+.q-num{flex:none;width:36px;height:36px;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;display:grid;place-items:center}
+.q-text{flex:1;font-size:1.05rem}
+.q-type{display:flex;gap:8px;align-items:flex-start;margin:10px 0;background:var(--warn-soft);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.q-body{margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff;min-height:52px}
+.opt:hover{border-color:var(--pri)}
+.opt input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.opt-l{flex:none;width:28px;height:28px;border-radius:8px;background:#EEF2F5;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}
+.good{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.wrong{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.blank{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.fill-in{font:inherit;font-size:1.1rem;width:120px;padding:6px 10px;border:2px solid #9DB3BF;border-radius:10px;text-align:center}
+.fill-in:focus{outline:3px solid #F2B705;border-color:var(--pri)}
+.tf-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.tf-s{flex:1;min-width:200px}
+.tf-btns{display:flex;gap:8px}
+.tfb{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700;min-height:44px}
+.tfb input{width:20px;height:20px;accent-color:var(--pri)}
+.tfb:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}
+.sortlist{list-style:none;margin:0;padding:0}
+.sortlist li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff;cursor:grab}
+.sortlist li.dragging{opacity:.5}
+.s-pos{flex:none;width:30px;height:30px;border-radius:50%;background:#EEF2F5;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.s-txt{flex:1}
+.s-btn{font:inherit;width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
+.s-btn:hover{border-color:var(--pri)}
+.pool{border:2px dashed #9DB3BF;border-radius:12px;padding:10px;background:#FAFBFC;margin-bottom:12px;min-height:70px}
+.pool-lbl,.bin-h{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{font:inherit;border:2px solid var(--pri);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip.sel{background:#FFF3C4;border-color:#C79A00;box-shadow:0 0 0 3px #FFE58A}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bin{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.zone{min-height:62px;border:2px dashed #B7C6CF;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;cursor:pointer;background:#FBFCFD}
+.zone.over{background:#FFF8DC;border-color:#C79A00}
+.pair-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0}
+.pair-l{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#F7FAFB;display:flex;gap:8px;align-items:center}
+.pair-l::after{content:"→";margin-left:auto;color:var(--pri);font-weight:700}
+.q-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;border-radius:10px;padding:0 12px;font-weight:700}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-soft);color:var(--ok);padding:10px 12px}
+.fb.bad{background:var(--bad-soft);color:var(--bad);padding:10px 12px}
+.fb.warn{background:var(--warn-soft);color:var(--warn);padding:10px 12px}
+.fb .en{color:inherit;font-weight:400}
+details{margin-top:12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▶";font-size:.8rem;margin-top:5px;color:var(--pri)}
+details[open]>summary::before{content:"▼"}
+details>summary .en{font-weight:400}
+details>div{padding:0 14px 12px}
+details.sol{border-color:#B7D7E3;background:#F6FAFC}
+details.hint{border-color:#EED48A;background:var(--warn-soft)}
+.sec-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 40px}
+/* task */
+.result{display:none}
+.result.show{display:block}
+.res-msg{font-size:1.15rem;font-weight:700;margin-top:8px}
+/* reflect */
+.feel{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.feel label{flex:1;min-width:150px;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+.feel label:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}
+.feel input{position:absolute;opacity:0}
+.feel .em{font-size:2rem;display:block}
+textarea{width:100%;font:inherit;border:2px solid #B7C6CF;border-radius:10px;padding:8px 10px;min-height:70px;margin:6px 0 12px}
+.pt-list{display:grid;gap:8px}
+.pt{display:flex;gap:12px;align-items:flex-start;background:#F7FAFB;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pt-ic{font-size:1.4rem}
+.rec{margin-top:10px}
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(20,30,40,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.rule-it{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rule-ic{font-size:1.6rem}
+.timer{font-size:2rem;font-weight:700;text-align:center;color:var(--pri);margin:8px 0}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;max-height:none}
+  header{position:static;flex-direction:column;align-items:flex-start}
+  .two{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .pair-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span>Math Tutoring by Deni</div>
+    <div class="topic">Topik: Unit Test: Bilangan Bulat</div>
+    <div class="topic-en">Topic: Unit Test: Integers</div>
+  </div>
+  <div class="hdr-r">
+    <button class="btn" id="btnRules">📋 <span class="id">Aturan Kelas</span><span class="en">Class Rules</span></button>
+    <button class="btn btn-on" id="btnLang" aria-pressed="true">🌐 <span id="langTxt">Terjemahan: AKTIF / Translation: ON</span></button>
+    <button class="btn" id="btnFont" title="Ukuran huruf / Font size">🔠 <span class="id">Huruf</span><span class="en">Font</span> <b id="fontLbl">M</b></button>
+    <button class="btn" id="btnBreak">🌿 <span class="id">Istirahat</span><span class="en">Break</span></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="nav" aria-label="Lesson sections"></nav>
+  <main id="main"></main>
+</div>
+
+<div class="modal-bg" id="mRules" role="dialog" aria-modal="true" aria-labelledby="mRulesT">
+  <div class="modal">
+    <h3 id="mRulesT">📋 <span><span class="id">Aturan Kelas</span><span class="en">Class Rules</span></span></h3>
+    <div class="rule-it"><div class="rule-ic">🗣️</div><div><span class="id">Berbicara secara bergantian.</span><span class="en">Take turns speaking.</span></div></div>
+    <div class="rule-it"><div class="rule-ic">🚪</div><div><span class="id">Meminta izin jika ingin meninggalkan kelas.</span><span class="en">Ask for permission if you want to leave the class.</span></div></div>
+    <div class="rule-it"><div class="rule-ic">🎥</div><div><span class="id">Menyalakan microphone dan camera jika diperlukan.</span><span class="en">Turn on the microphone and camera when needed.</span></div></div>
+    <div style="text-align:right;margin-top:12px"><button class="btn btn-primary" data-close>✔ <span class="id">Saya mengerti</span><span class="en">I understand</span></button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="mBreak" role="dialog" aria-modal="true" aria-labelledby="mBreakT">
+  <div class="modal">
+    <h3 id="mBreakT">🌿 <span><span class="id">Istirahat Sejenak</span><span class="en">Take a Short Break</span></span></h3>
+    <p class="bi"><span class="id">Tidak apa-apa beristirahat. Ikuti langkah ini pelan-pelan:</span><span class="en">It is okay to take a break. Follow these steps slowly:</span></p>
+    <ol class="steps">
+      <li><span class="id">Tarik napas lewat hidung sambil menghitung 1, 2, 3, 4.</span><span class="en">Breathe in through your nose while counting 1, 2, 3, 4.</span></li>
+      <li><span class="id">Tahan napas sambil menghitung 1, 2, 3, 4.</span><span class="en">Hold your breath while counting 1, 2, 3, 4.</span></li>
+      <li><span class="id">Hembuskan napas lewat mulut sambil menghitung 1, 2, 3, 4.</span><span class="en">Breathe out through your mouth while counting 1, 2, 3, 4.</span></li>
+      <li><span class="id">Ulangi 3 kali. Lalu minum air jika perlu.</span><span class="en">Repeat 3 times. Then drink some water if needed.</span></li>
+    </ol>
+    <div class="timer" id="timer">1:00</div>
+    <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+      <button class="btn" id="btnTimer">⏱️ <span class="id">Mulai 1 menit</span><span class="en">Start 1 minute</span></button>
+      <button class="btn btn-primary" data-close>✔ <span class="id">Saya siap lanjut</span><span class="en">I am ready to continue</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== HELPERS (pure string builders) ====== */
+function bi(x){ if(x==null) return ""; if(Array.isArray(x)) return '<span class="id">'+x[0]+'</span><span class="en">'+x[1]+'</span>'; return String(x); }
+function P(id,en){ return '<p class="bi">'+bi([id,en])+'</p>'; }
+function H(icon,id,en){ return '<h3 class="h3"><span class="ic" aria-hidden="true">'+icon+'</span><span>'+bi([id,en])+'</span></h3>'; }
+function BOX(kind,icon,title,body){ return '<div class="box box-'+kind+'"><div class="box-t"><span class="ic" aria-hidden="true">'+icon+'</span><span>'+bi(title)+'</span></div>'+body+'</div>'; }
+function STEPS(arr){ return '<ol class="steps">'+arr.map(function(s){return '<li>'+bi(s)+'</li>';}).join("")+'</ol>'; }
+function MATH(s){ return '<div class="mathline">$$'+s+'$$</div>'; }
+function CAP(id,en){ return '<div class="cap">'+bi([id,en])+'</div>'; }
+function GRID(cards){ return '<div class="cards">'+cards.map(function(c){return '<div class="mini"><div class="mini-ic" aria-hidden="true">'+c[0]+'</div><div class="mini-m">'+c[1]+'</div><div class="mini-t">'+bi(c[2])+'</div></div>';}).join("")+'</div>'; }
+function TABLE(head,rows){ return '<div class="tbl-wrap"><table class="tbl"><thead><tr>'+head.map(function(h){return '<th>'+bi(h)+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+bi(c)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>'; }
+function mlab(v){ return v<0 ? "−"+(-v) : String(v); }
+
+/* Number line SVG */
+function numLine(o){
+  var from=o.from,to=o.to,w=o.w||680,pad=36,hasJ=o.jumps&&o.jumps.length;
+  var top=hasJ?80:40, h=top+50, y=top, st=(w-2*pad)/(to-from);
+  function X(v){ return pad+(v-from)*st; }
+  var s='<svg class="fig-svg" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="number line">';
+  if(o.shade){
+    s+='<rect x="'+(pad-14)+'" y="'+(y-16)+'" width="'+(X(0)-pad+14)+'" height="32" rx="8" fill="#FBE9E7"/>';
+    s+='<rect x="'+X(0)+'" y="'+(y-16)+'" width="'+(w-pad+14-X(0))+'" height="32" rx="8" fill="#E3F0FA"/>';
+  }
+  s+='<line x1="'+(pad-16)+'" y1="'+y+'" x2="'+(w-pad+16)+'" y2="'+y+'" stroke="#2C3E50" stroke-width="2.5"/>';
+  s+='<polygon points="'+(pad-26)+','+y+' '+(pad-14)+','+(y-7)+' '+(pad-14)+','+(y+7)+'" fill="#2C3E50"/>';
+  s+='<polygon points="'+(w-pad+26)+','+y+' '+(w-pad+14)+','+(y-7)+' '+(w-pad+14)+','+(y+7)+'" fill="#2C3E50"/>';
+  for(var v=from; v<=to; v++){
+    var x=X(v);
+    s+='<line x1="'+x+'" y1="'+(y-8)+'" x2="'+x+'" y2="'+(y+8)+'" stroke="#2C3E50" stroke-width="'+(v===0?3.2:1.6)+'"/>';
+    if(!o.show || o.show.indexOf(v)>=0) s+='<text x="'+x+'" y="'+(y+30)+'" text-anchor="middle" font-size="17" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-weight="'+(v===0?700:400)+'" fill="#2C3E50">'+mlab(v)+'</text>';
+  }
+  (o.jumps||[]).forEach(function(j){
+    var xa=X(j.a), xb=X(j.b), xm=(xa+xb)/2, cy=y-76, ey=y-6, col=j.c||"#C2410C";
+    s+='<path d="M'+xa+','+ey+' Q'+xm+','+cy+' '+xb+','+ey+'" fill="none" stroke="'+col+'" stroke-width="3"/>';
+    var dx=xb-xm, dy=ey-cy, L=Math.sqrt(dx*dx+dy*dy); dx/=L; dy/=L;
+    var bx=xb-dx*14, by=ey-dy*14, px=-dy, py=dx;
+    s+='<polygon points="'+xb+','+ey+' '+(bx+px*7)+','+(by+py*7)+' '+(bx-px*7)+','+(by-py*7)+'" fill="'+col+'"/>';
+    if(j.label) s+='<rect x="'+(xm-24)+'" y="'+(y-66)+'" width="48" height="26" rx="13" fill="#FFF7ED" stroke="'+col+'"/><text x="'+xm+'" y="'+(y-47)+'" text-anchor="middle" font-size="16" font-weight="700" font-family="Atkinson Hyperlegible, Arial, sans-serif" fill="'+col+'">'+j.label+'</text>';
+  });
+  (o.points||[]).forEach(function(p){
+    var x=X(p.v), col=p.c||"#1D6F8B";
+    s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
+    if(p.l) s+='<text x="'+x+'" y="'+(y-16)+'" text-anchor="middle" font-size="18" font-weight="700" font-family="Atkinson Hyperlegible, Arial, sans-serif" fill="'+col+'">'+p.l+'</text>';
+  });
+  return '<div class="fig">'+s+'</svg></div>';
+}
+
+/* Thermometer SVG */
+function thermo(o){
+  var min=o.min,max=o.max,w=260,h=320,top=24,bot=262,x=80;
+  function Y(v){ return bot-(v-min)/(max-min)*(bot-top); }
+  var F='font-family="Atkinson Hyperlegible, Arial, sans-serif"';
+  var s='<svg class="fig-svg thermo" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="thermometer">';
+  s+='<rect x="'+(x-13)+'" y="'+(top-12)+'" width="26" height="'+(bot-top+20)+'" rx="13" fill="#FFFFFF" stroke="#2C3E50" stroke-width="2"/>';
+  s+='<rect x="'+(x-6)+'" y="'+Y(o.start)+'" width="12" height="'+(bot-Y(o.start)+14)+'" fill="#E4573D"/>';
+  s+='<circle cx="'+x+'" cy="'+(bot+26)+'" r="22" fill="#E4573D" stroke="#2C3E50" stroke-width="2"/>';
+  for(var v=min; v<=max; v++){
+    var yy=Y(v), big=(v%2===0);
+    s+='<line x1="'+(x-13-(big?12:6))+'" y1="'+yy+'" x2="'+(x-13)+'" y2="'+yy+'" stroke="#2C3E50" stroke-width="'+(v===0?3:1.3)+'"/>';
+    if(big) s+='<text x="'+(x-30)+'" y="'+(yy+5)+'" text-anchor="end" font-size="14" '+F+' font-weight="'+(v===0?700:400)+'" fill="#2C3E50">'+mlab(v)+'</text>';
+  }
+  var ys=Y(o.start), ye=Y(o.end), col="#1D6F8B";
+  s+='<line x1="'+(x+22)+'" y1="'+ys+'" x2="'+(x+52)+'" y2="'+ys+'" stroke="#E4573D" stroke-width="2" stroke-dasharray="4 3"/>';
+  s+='<line x1="'+(x+22)+'" y1="'+ye+'" x2="'+(x+52)+'" y2="'+ye+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="4 3"/>';
+  var ax=x+40, dir=ye<ys?1:-1;
+  s+='<line x1="'+ax+'" y1="'+ys+'" x2="'+ax+'" y2="'+(ye+dir*10)+'" stroke="'+col+'" stroke-width="3"/>';
+  s+='<polygon points="'+ax+','+ye+' '+(ax-7)+','+(ye+dir*12)+' '+(ax+7)+','+(ye+dir*12)+'" fill="'+col+'"/>';
+  s+='<text x="'+(ax+12)+'" y="'+((ys+ye)/2+5)+'" font-size="18" font-weight="700" '+F+' fill="'+col+'">'+o.delta+'</text>';
+  s+='<text x="'+(x+60)+'" y="'+(ys+6)+'" font-size="16" font-weight="700" '+F+' fill="#C0392B">'+mlab(o.start)+' °C</text>';
+  s+='<text x="'+(x+60)+'" y="'+(ye+6)+'" font-size="16" font-weight="700" '+F+' fill="'+col+'">'+(o.hideEnd?"? °C":mlab(o.end)+" °C")+'</text>';
+  return '<div class="fig fig-narrow">'+s+'</svg></div>';
+}
+
+/* Height above/below sea level SVG */
+function heightFig(o){
+  var min=o.min,max=o.max,w=520,h=300,top=20,bot=280;
+  function Y(v){ return bot-(v-min)/(max-min)*(bot-top); }
+  var F='font-family="Atkinson Hyperlegible, Arial, sans-serif"', y0=Y(0);
+  var s='<svg class="fig-svg" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="height diagram">';
+  s+='<rect x="0" y="0" width="'+w+'" height="'+y0+'" fill="#EAF4FB"/><rect x="0" y="'+y0+'" width="'+w+'" height="'+(h-y0)+'" fill="#BFDDF0"/>';
+  s+='<line x1="0" y1="'+y0+'" x2="'+w+'" y2="'+y0+'" stroke="#1D6F8B" stroke-width="3"/>';
+  s+='<line x1="60" y1="'+top+'" x2="60" y2="'+bot+'" stroke="#2C3E50" stroke-width="2"/>';
+  for(var v=Math.ceil(min/5)*5; v<=max; v+=5){ var yy=Y(v);
+    s+='<line x1="52" y1="'+yy+'" x2="68" y2="'+yy+'" stroke="#2C3E50" stroke-width="'+(v===0?3:1.3)+'"/>';
+    s+='<text x="46" y="'+(yy+5)+'" text-anchor="end" font-size="14" '+F+' fill="#2C3E50" font-weight="'+(v===0?700:400)+'">'+mlab(v)+'</text>'; }
+  s+='<text x="'+(w-10)+'" y="'+(y0-8)+'" text-anchor="end" font-size="14" '+F+' fill="#1D6F8B" font-weight="700">0 m</text>';
+  o.items.forEach(function(it,i){ var yy=Y(it.v), xx=170+i*0;
+    s+='<line x1="68" y1="'+yy+'" x2="150" y2="'+yy+'" stroke="#7A8794" stroke-dasharray="4 4"/>';
+    s+='<text x="'+(xx)+'" y="'+(yy+11)+'" font-size="30">'+it.icon+'</text>';
+    s+='<text x="'+(xx+44)+'" y="'+(yy+7)+'" font-size="17" font-weight="700" '+F+' fill="#2C3E50">'+(it.v>0?"+":"")+mlab(it.v)+' m</text>'; });
+  var a=Y(o.items[0].v), b=Y(o.items[1].v), bx=360;
+  s+='<line x1="'+bx+'" y1="'+a+'" x2="'+bx+'" y2="'+b+'" stroke="#C2410C" stroke-width="3"/>';
+  s+='<line x1="'+(bx-10)+'" y1="'+a+'" x2="'+(bx+10)+'" y2="'+a+'" stroke="#C2410C" stroke-width="3"/><line x1="'+(bx-10)+'" y1="'+b+'" x2="'+(bx+10)+'" y2="'+b+'" stroke="#C2410C" stroke-width="3"/>';
+  s+='<rect x="'+(bx+16)+'" y="'+((a+b)/2-16)+'" width="'+(o.dist?86:40)+'" height="30" rx="15" fill="#FFF7ED" stroke="#C2410C"/><text x="'+(bx+16+(o.dist?43:20))+'" y="'+((a+b)/2+5)+'" text-anchor="middle" font-size="17" font-weight="700" '+F+' fill="#C2410C">'+(o.dist||"?")+'</text>';
+  return '<div class="fig">'+s+'</svg></div>';
+}
+
+function targetCard(){
+  var c=""; for(var i=1;i<=10;i++) c+='<span class="dot '+(i<=7?"dot-on":"")+'">'+i+'</span>';
+  return '<div class="target-dots" aria-hidden="true">'+c+'</div>';
+}
+
+var STRAT = '<div class="strat">'+
+  '<div class="st"><div class="st-n">1</div><div class="st-ic">👀</div>'+bi(["Baca soal & tandai kata kunci","Read & mark the key words"])+'</div>'+
+  '<div class="st"><div class="st-n">2</div><div class="st-ic">✍️</div>'+bi(["Tulis kalimat matematika","Write the number sentence"])+'</div>'+
+  '<div class="st"><div class="st-n">3</div><div class="st-ic">🧮</div>'+bi(["Hitung dengan aturan tanda","Calculate with the sign rules"])+'</div>'+
+  '<div class="st"><div class="st-n">4</div><div class="st-ic">✅</div>'+bi(["Cek jawaban & tulis satuan","Check & write the unit"])+'</div></div>';
+
+/* ================= CONTENT ================= */
+var LESSON = {
+topic: ["Unit Test: Bilangan Bulat","Unit Test: Integers"],
+sections: [
+
+/* ---------- 1. SPIRAL REVIEW WARM-UP ---------- */
+{ key:"warmup", time:"00:00–00:10", icon:"🔁",
+  nav:["Pemanasan (Spiral Review)","Spiral Review Warm-up"],
+  title:["Pemanasan: Mengenal, Membandingkan & Mengurutkan Bilangan Bulat","Warm-up: Knowing, Comparing & Ordering Integers"],
+  goal:["Saya bisa membaca garis bilangan, membandingkan, dan mengurutkan bilangan bulat.","I can read a number line, compare, and order integers."],
+  explain:
+    H("🧭","Apa itu bilangan bulat?","What are integers?")+
+    P("Bilangan bulat terdiri atas bilangan negatif, nol, dan bilangan positif.","Integers consist of negative numbers, zero, and positive numbers.")+
+    MATH("\\{\\dots,\\,-3,\\,-2,\\,-1,\\,0,\\,1,\\,2,\\,3,\\,\\dots\\}")+
+    numLine({from:-6,to:6,shade:true})+
+    '<div class="legend"><span class="lg lg-neg">⬅ '+bi(["Negatif: di KIRI angka 0","Negative: to the LEFT of 0"])+'</span><span class="lg lg-zero">'+bi(["0 bukan positif, bukan negatif","0 is neither positive nor negative"])+'</span><span class="lg lg-pos">'+bi(["Positif: di KANAN angka 0","Positive: to the RIGHT of 0"])+' ➡</span></div>'+
+    BOX("rule","📏",["Aturan Membandingkan","Comparing Rule"],
+      P("Pada garis bilangan, semakin ke KANAN nilainya semakin BESAR. Semakin ke KIRI nilainya semakin KECIL.","On a number line, the further RIGHT, the GREATER the value. The further LEFT, the SMALLER the value.")+
+      TABLE([["Simbol","Symbol"],["Dibaca","Read as"],["Contoh","Example"]],[
+        ["$>$",["lebih dari","greater than"],"$5 > 2$"],
+        ["$<$",["kurang dari","less than"],"$-4 < 1$"],
+        ["$=$",["sama dengan","equal to"],"$-3 = -3$"]]))+
+    BOX("ex","📝",["Contoh 1: Bandingkan $-3$ dan $-8$","Example 1: Compare $-3$ and $-8$"],
+      numLine({from:-9,to:3,points:[{v:-8,l:"−8",c:"#C0392B"},{v:-3,l:"−3",c:"#1D6F8B"}]})+
+      STEPS([["Cari $-3$ dan $-8$ pada garis bilangan.","Find $-3$ and $-8$ on the number line."],
+             ["$-3$ berada di sebelah KANAN $-8$.","$-3$ is to the RIGHT of $-8$."],
+             ["Jadi $-3 > -8$ (dibaca: $-3$ lebih dari $-8$).","So $-3 > -8$ (read: $-3$ is greater than $-8$)."]])+
+      P("⚠️ Hati-hati: pada bilangan negatif, angka yang terlihat besar justru nilainya lebih kecil. $8$ lebih besar dari $3$, tetapi $-8 < -3$.","⚠️ Be careful: with negative numbers, the number that looks bigger is actually smaller. $8$ is greater than $3$, but $-8 < -3$."))+
+    BOX("ex","📝",["Contoh 2: Membaca titik pada garis bilangan","Example 2: Reading a point on a number line"],
+      numLine({from:-6,to:6,show:[0],points:[{v:-5,l:"B"}]})+
+      STEPS([["Mulai dari angka $0$.","Start at the number $0$."],
+             ["Titik B ada di KIRI $0$, jadi bilangannya NEGATIF.","Point B is to the LEFT of $0$, so the number is NEGATIVE."],
+             ["Hitung loncatan dari $0$ ke B: $1, 2, 3, 4, 5$ loncatan.","Count the jumps from $0$ to B: $1, 2, 3, 4, 5$ jumps."],
+             ["Jadi titik B $= -5$.","So point B $= -5$."]]))+
+    BOX("ex","📝",["Contoh 3: Urutkan $4, -6, 0, -1, 3$ dari yang terkecil","Example 3: Order $4, -6, 0, -1, 3$ from the smallest"],
+      numLine({from:-7,to:5,points:[{v:-6},{v:-1},{v:0},{v:3},{v:4}]})+
+      STEPS([["Letakkan setiap bilangan pada garis bilangan.","Place each number on the number line."],
+             ["Baca titik dari KIRI ke KANAN (terkecil → terbesar).","Read the points from LEFT to RIGHT (smallest → greatest)."],
+             ["Hasil: $-6,\\ -1,\\ 0,\\ 3,\\ 4$","Result: $-6,\\ -1,\\ 0,\\ 3,\\ 4$"],
+             ["Jika diminta dari yang TERBESAR, baca dari KANAN ke KIRI: $4,\\ 3,\\ 0,\\ -1,\\ -6$.","If asked from the GREATEST, read from RIGHT to LEFT: $4,\\ 3,\\ 0,\\ -1,\\ -6$."]]))+
+    BOX("ex","📝",["Contoh 4: Lawan bilangan","Example 4: Opposite numbers"],
+      numLine({from:-6,to:6,points:[{v:-4,l:"−4",c:"#C0392B"},{v:4,l:"4",c:"#1D6F8B"}]})+
+      P("Lawan sebuah bilangan memiliki jarak yang SAMA dari $0$, tetapi berada di sisi yang BERLAWANAN.","The opposite of a number has the SAME distance from $0$, but is on the OPPOSITE side.")+
+      STEPS([["Lawan dari $4$ adalah $-4$.","The opposite of $4$ is $-4$."],
+             ["Lawan dari $-9$ adalah $9$.","The opposite of $-9$ is $9$."],
+             ["Lawan dari $0$ adalah $0$.","The opposite of $0$ is $0$."]]))+
+    BOX("ex","📝",["Contoh 5: Lebih kecil atau lebih besar dari $-2$?","Example 5: Less than or greater than $-2$?"],
+      numLine({from:-6,to:3,points:[{v:-2,l:"−2",c:"#7C3AED"}]})+
+      STEPS([["Bilangan di KIRI $-2$ lebih kecil. Contoh: $-4 < -2$.","Numbers to the LEFT of $-2$ are smaller. Example: $-4 < -2$."],
+             ["Bilangan di KANAN $-2$ lebih besar. Contoh: $1 > -2$ dan $-1 > -2$.","Numbers to the RIGHT of $-2$ are greater. Example: $1 > -2$ and $-1 > -2$."]])),
+  exercises:[
+    { type:"mc", q:["Perhatikan garis bilangan. Titik K menunjukkan bilangan ...","Look at the number line. Point K shows the number ..."],
+      fig:numLine({from:-6,to:6,show:[0],points:[{v:-4,l:"K"}]}),
+      opts:["$-4$","$4$","$-3$","$-5$"], ans:0,
+      exp:[["Mulai dari $0$. Titik K ada di KIRI $0$, jadi bilangannya negatif.","Start at $0$. Point K is to the LEFT of $0$, so the number is negative."],
+           ["Hitung loncatan dari $0$ ke K: $1, 2, 3, 4$ loncatan ke kiri.","Count the jumps from $0$ to K: $1, 2, 3, 4$ jumps to the left."],
+           ["Jadi titik K $= -4$.","So point K $= -4$."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah untuk setiap pernyataan.","Decide True or False for each statement."],
+      items:[{s:"$-7 > -2$",a:false},{s:"$0 > -5$",a:true},{s:"$-1 < 1$",a:true},{s:"$-10 > -9$",a:false}],
+      exp:[["$-7$ ada di KIRI $-2$, jadi $-7 < -2$. Pernyataan $-7 > -2$ SALAH.","$-7$ is LEFT of $-2$, so $-7 < -2$. The statement $-7 > -2$ is FALSE."],
+           ["$0$ ada di KANAN $-5$, jadi $0 > -5$. BENAR.","$0$ is RIGHT of $-5$, so $0 > -5$. TRUE."],
+           ["$-1$ ada di KIRI $1$, jadi $-1 < 1$. BENAR.","$-1$ is LEFT of $1$, so $-1 < 1$. TRUE."],
+           ["$-10$ ada di KIRI $-9$, jadi $-10 < -9$. Pernyataan $-10 > -9$ SALAH.","$-10$ is LEFT of $-9$, so $-10 < -9$. The statement $-10 > -9$ is FALSE."]] },
+    { type:"sort", dir:"asc", q:["Urutkan dari yang TERKECIL (atas) ke yang TERBESAR (bawah).","Order from the SMALLEST (top) to the GREATEST (bottom)."],
+      items:["$-7$","$-3$","$0$","$2$","$5$"],
+      exp:[["Letakkan semua bilangan pada garis bilangan.","Place all the numbers on the number line."],
+           ["Baca dari KIRI ke KANAN.","Read from LEFT to RIGHT."],
+           ["Urutan: $-7 < -3 < 0 < 2 < 5$","Order: $-7 < -3 < 0 < 2 < 5$"]],
+      expFig:numLine({from:-8,to:6,points:[{v:-7},{v:-3},{v:0},{v:2},{v:5}]}) },
+    { type:"drag", q:["Kelompokkan setiap bilangan: lebih kecil atau lebih besar dari $-2$?","Group each number: less than or greater than $-2$?"],
+      bins:[["Lebih kecil dari $-2$","Less than $-2$"],["Lebih besar dari $-2$","Greater than $-2$"]],
+      items:[{t:"$-5$",b:0},{t:"$-1$",b:1},{t:"$0$",b:1},{t:"$-3$",b:0},{t:"$4$",b:1},{t:"$-10$",b:0}],
+      exp:[["Bilangan di KIRI $-2$ lebih kecil: $-10,\\ -5,\\ -3$.","Numbers to the LEFT of $-2$ are smaller: $-10,\\ -5,\\ -3$."],
+           ["Bilangan di KANAN $-2$ lebih besar: $-1,\\ 0,\\ 4$.","Numbers to the RIGHT of $-2$ are greater: $-1,\\ 0,\\ 4$."]],
+      expFig:numLine({from:-10,to:4,points:[{v:-10,c:"#C0392B"},{v:-5,c:"#C0392B"},{v:-3,c:"#C0392B"},{v:-2,l:"−2",c:"#7C3AED"},{v:-1},{v:0},{v:4}]}) },
+    { type:"fill", q:["Isilah titik-titik dengan lawan bilangannya.","Fill in the blanks with the opposite number."],
+      blanks:[{pre:["Lawan dari $-6$ adalah","The opposite of $-6$ is"],ans:"6"},{pre:["Lawan dari $11$ adalah","The opposite of $11$ is"],ans:"-11"}],
+      exp:[["$-6$ berjarak $6$ dari $0$ di sisi KIRI. Lawannya berjarak $6$ di sisi KANAN, yaitu $6$.","$-6$ is $6$ away from $0$ on the LEFT. Its opposite is $6$ away on the RIGHT, which is $6$."],
+           ["$11$ berjarak $11$ dari $0$ di sisi KANAN. Lawannya di sisi KIRI, yaitu $-11$.","$11$ is $11$ away from $0$ on the RIGHT. Its opposite is on the LEFT, which is $-11$."]] }
+  ]
+},
+
+/* ---------- 2. INTRODUCTION & REAL-WORLD ---------- */
+{ key:"intro", time:"00:10–00:15", icon:"🌍",
+  nav:["Pengenalan & Kehidupan Nyata","Introduction & Real-World Connection"],
+  title:["Pengenalan: Bilangan Bulat di Sekitar Kita","Introduction: Integers Around Us"],
+  goal:["Saya bisa menuliskan situasi sehari-hari sebagai bilangan bulat dan menghitung perubahannya.","I can write everyday situations as integers and calculate their changes."],
+  explain:
+    BOX("target","🎯",["Target Unit Test Hari Ini","Today's Unit Test Target"],
+      targetCard()+P("Kamu akan mengerjakan 10 soal campuran. Target: minimal 7 jawaban benar (7 lingkaran hijau).","You will do 10 mixed questions. Target: at least 7 correct answers (7 green circles)."))+
+    H("🌍","Di mana kita bertemu bilangan bulat?","Where do we meet integers?")+
+    GRID([["🌡️","$-5^\\circ\\text{C}$",["Suhu 5 derajat DI BAWAH nol","Temperature 5 degrees BELOW zero"]],
+          ["🌊","$-20\\text{ m}$",["20 m DI BAWAH permukaan laut","20 m BELOW sea level"]],
+          ["🏢","$-2$",["Lantai basement 2 (B2). Lantai dasar = $0$","Basement floor 2 (B2). Ground floor = $0$"]],
+          ["💰","$-5.000$",["Utang atau rugi Rp5.000","A debt or loss of Rp5,000"]]])+
+    BOX("rule","🔑",["Kata Kunci","Key Words"],
+      TABLE([["Tanda POSITIF ($+$)","POSITIVE sign ($+$)"],["Tanda NEGATIF ($-$)","NEGATIVE sign ($-$)"]],[
+        [["naik, di atas","up, above"],["turun, di bawah","down, below"]],
+        [["untung, menabung, menerima","profit, saving, receiving"],["rugi, utang, membayar","loss, debt, paying"]],
+        [["maju, bertambah, menghangat","forward, increase, warmer"],["mundur, berkurang, mendingin","backward, decrease, colder"]]])+
+      P("Suhu yang lebih kecil berarti lebih dingin. $-4^\\circ\\text{C}$ lebih dingin daripada $-1^\\circ\\text{C}$ karena $-4 < -1$.","A smaller temperature means colder. $-4^\\circ\\text{C}$ is colder than $-1^\\circ\\text{C}$ because $-4 < -1$."))+
+    BOX("ex","📝",["Contoh 1: Suhu $-3^\\circ\\text{C}$ naik $7^\\circ\\text{C}$","Example 1: A temperature of $-3^\\circ\\text{C}$ rises by $7^\\circ\\text{C}$"],
+      '<div class="two">'+thermo({min:-6,max:8,start:-3,end:4,delta:"+7"})+
+      STEPS([["Tulis suhu awal: $-3$.","Write the starting temperature: $-3$."],
+             ["Kata “naik” berarti tambah bilangan positif: $+7$.","The word “rises” means add a positive number: $+7$."],
+             ["Kalimat matematika: $-3 + 7$.","Number sentence: $-3 + 7$."],
+             ["Hitung: dari $-3$ lompat $7$ langkah ke kanan → $4$.","Calculate: from $-3$ jump $7$ steps to the right → $4$."],
+             ["Jawaban: suhu sekarang $4^\\circ\\text{C}$.","Answer: the temperature now is $4^\\circ\\text{C}$."]])+'</div>')+
+    BOX("ex","📝",["Contoh 2: Kapal selam","Example 2: A submarine"],
+      P("Kapal selam berada di kedalaman $40$ m di bawah permukaan laut, lalu naik $15$ m. Di mana posisinya sekarang?","A submarine is $40$ m below sea level, then rises $15$ m. Where is it now?")+
+      STEPS([["“Di bawah permukaan laut” → negatif: $-40$.","“Below sea level” → negative: $-40$."],
+             ["“Naik $15$ m” → $+15$.","“Rises $15$ m” → $+15$."],
+             ["Kalimat matematika: $-40 + 15$.","Number sentence: $-40 + 15$."],
+             ["Tanda berbeda: $40 - 15 = 25$. Angka $40$ lebih besar dan bertanda negatif, jadi hasilnya $-25$.","Different signs: $40 - 15 = 25$. The number $40$ is bigger and negative, so the result is $-25$."],
+             ["Jawaban: $-25$ m (25 m di bawah permukaan laut).","Answer: $-25$ m (25 m below sea level)."]])),
+  exercises:[
+    { type:"pair", q:["Pasangkan setiap situasi dengan bilangan bulat yang tepat.","Match each situation with the correct integer."],
+      pairs:[[["Suhu 5 °C di bawah nol","A temperature 5 °C below zero"],"$-5$"],
+             [["Menabung Rp8.000","Saving Rp8,000"],"$+8.000$"],
+             [["Menyelam 12 m di bawah permukaan laut","Diving 12 m below sea level"],"$-12$"],
+             [["Naik 3 lantai","Going up 3 floors"],"$+3$"]],
+      exp:[["“Di bawah nol” → negatif: $-5$.","“Below zero” → negative: $-5$."],
+           ["“Menabung” → positif: $+8.000$.","“Saving” → positive: $+8.000$."],
+           ["“Di bawah permukaan laut” → negatif: $-12$.","“Below sea level” → negative: $-12$."],
+           ["“Naik” → positif: $+3$.","“Going up” → positive: $+3$."]] },
+    { type:"mc", q:["Termometer menunjukkan $-2^\\circ\\text{C}$. Kemudian suhu naik $5^\\circ\\text{C}$. Berapa suhu sekarang?","The thermometer shows $-2^\\circ\\text{C}$. Then the temperature rises by $5^\\circ\\text{C}$. What is the temperature now?"],
+      fig:thermo({min:-6,max:8,start:-2,end:3,delta:"+5",hideEnd:true}),
+      opts:["$3^\\circ\\text{C}$","$-7^\\circ\\text{C}$","$7^\\circ\\text{C}$","$-3^\\circ\\text{C}$"], ans:0, calc:"-2+5",
+      exp:[["Suhu awal: $-2$. “Naik $5$” → $+5$.","Starting temperature: $-2$. “Rises $5$” → $+5$."],
+           ["Kalimat matematika: $-2 + 5$.","Number sentence: $-2 + 5$."],
+           ["Tanda berbeda: $5 - 2 = 3$. Angka $5$ lebih besar dan positif → $+3$.","Different signs: $5 - 2 = 3$. The number $5$ is bigger and positive → $+3$."],
+           ["Jawaban: $3^\\circ\\text{C}$.","Answer: $3^\\circ\\text{C}$."]] },
+    { type:"multi", q:["Pilih SEMUA situasi yang ditulis dengan bilangan NEGATIF.","Choose ALL situations that are written with a NEGATIVE number."],
+      opts:[["Rugi Rp2.000","A loss of Rp2,000"],["Turun 4 lantai","Going down 4 floors"],["Untung Rp3.000","A profit of Rp3,000"],["Kedalaman 10 m di bawah laut","A depth of 10 m below the sea"],["Suhu $30^\\circ\\text{C}$","A temperature of $30^\\circ\\text{C}$"]],
+      ans:[0,1,3],
+      exp:[["Cari kata kunci negatif: rugi, turun, di bawah.","Look for negative key words: loss, down, below."],
+           ["Rugi Rp2.000 → $-2.000$ ✔. Turun 4 lantai → $-4$ ✔. Kedalaman 10 m di bawah laut → $-10$ ✔.","Loss of Rp2,000 → $-2.000$ ✔. Down 4 floors → $-4$ ✔. 10 m below the sea → $-10$ ✔."],
+           ["Untung Rp3.000 → $+3.000$ dan suhu $30^\\circ\\text{C}$ → $+30$ adalah POSITIF.","Profit of Rp3,000 → $+3.000$ and $30^\\circ\\text{C}$ → $+30$ are POSITIVE."]] },
+    { type:"fill", q:["Seorang penyelam berada di kedalaman 18 m di bawah permukaan laut ($-18$ m). Ia naik 7 m. Di mana posisinya sekarang?","A diver is 18 m below sea level ($-18$ m). He goes up 7 m. Where is he now?"],
+      blanks:[{pre:["Posisi sekarang =","Position now ="],post:"$\\text{m}$",ans:"-11",calc:"-18+7"}],
+      exp:[["Posisi awal $-18$, naik $7$ → $+7$.","Starting position $-18$, goes up $7$ → $+7$."],
+           ["Kalimat matematika: $-18 + 7$.","Number sentence: $-18 + 7$."],
+           ["Tanda berbeda: $18 - 7 = 11$. Angka $18$ lebih besar dan negatif → $-11$.","Different signs: $18 - 7 = 11$. The number $18$ is bigger and negative → $-11$."],
+           ["Jawaban: $-11$ m (11 m di bawah permukaan laut).","Answer: $-11$ m (11 m below sea level)."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."],
+      items:[{s:["Lantai B1 (basement 1) dapat ditulis $-1$.","Floor B1 (basement 1) can be written as $-1$."],a:true},
+             {s:["Utang Rp10.000 ditulis $+10.000$.","A debt of Rp10,000 is written as $+10.000$."],a:false},
+             {s:["$-4^\\circ\\text{C}$ lebih dingin daripada $-1^\\circ\\text{C}$.","$-4^\\circ\\text{C}$ is colder than $-1^\\circ\\text{C}$."],a:true},
+             {s:["“Turun 3 m” ditulis $+3$.","“Going down 3 m” is written as $+3$."],a:false}],
+      exp:[["Basement ada di bawah lantai dasar ($0$), jadi B1 $= -1$. BENAR.","The basement is below the ground floor ($0$), so B1 $= -1$. TRUE."],
+           ["Utang adalah kata kunci negatif → $-10.000$. SALAH.","Debt is a negative key word → $-10.000$. FALSE."],
+           ["$-4 < -1$, suhu lebih kecil berarti lebih dingin. BENAR.","$-4 < -1$, a smaller temperature means colder. TRUE."],
+           ["“Turun” adalah kata kunci negatif → $-3$. SALAH.","“Down” is a negative key word → $-3$. FALSE."]] }
+  ]
+},
+
+/* ---------- 3. REVIEW OF PRIOR KNOWLEDGE ---------- */
+{ key:"review", time:"00:15–00:20", icon:"🧠",
+  nav:["Mengingat Materi Sebelumnya","Review of Prior Knowledge"],
+  title:["Mengingat Kembali: Penjumlahan & Pengurangan Bilangan Bulat","Review: Adding & Subtracting Integers"],
+  goal:["Saya bisa menjumlahkan dan mengurangkan bilangan bulat dengan benar.","I can add and subtract integers correctly."],
+  explain:
+    H("➕","Penjumlahan pada garis bilangan","Addition on a number line")+
+    P("Menambah bilangan POSITIF → bergerak ke KANAN. Menambah bilangan NEGATIF → bergerak ke KIRI.","Adding a POSITIVE number → move to the RIGHT. Adding a NEGATIVE number → move to the LEFT.")+
+    numLine({from:-6,to:6,points:[{v:-2}],jumps:[{a:-2,b:3,label:"+5",c:"#1D6F8B"}]})+CAP("$-2 + 5 = 3$ (mulai di $-2$, lompat 5 ke kanan)","$-2 + 5 = 3$ (start at $-2$, jump 5 to the right)")+
+    numLine({from:-6,to:6,points:[{v:2}],jumps:[{a:2,b:-4,label:"−6"}]})+CAP("$2 + (-6) = -4$ (mulai di $2$, lompat 6 ke kiri)","$2 + (-6) = -4$ (start at $2$, jump 6 to the left)")+
+    BOX("rule","1️⃣",["Aturan 1: Tanda SAMA → JUMLAHKAN","Rule 1: SAME signs → ADD"],
+      P("Jumlahkan angkanya, lalu tulis tanda yang sama.","Add the numbers, then write the same sign.")+
+      MATH("(-4) + (-3) = -(4 + 3) = -7"))+
+    BOX("rule","2️⃣",["Aturan 2: Tanda BERBEDA → KURANGKAN","Rule 2: DIFFERENT signs → SUBTRACT"],
+      P("Kurangkan angka besar dengan angka kecil (lihat angkanya saja, tanpa tanda). Hasilnya mengikuti tanda angka yang lebih besar.","Subtract the smaller number from the bigger number (look at the numbers only, without signs). The result takes the sign of the bigger number.")+
+      MATH("(-9) + 5 = -(9 - 5) = -4")+MATH("8 + (-3) = +(8 - 3) = 5"))+
+    BOX("rule","3️⃣",["Aturan 3: MENGURANGI = MENAMBAH LAWAN","Rule 3: SUBTRACTING = ADDING THE OPPOSITE"],
+      MATH("a - b = a + (-b) \\qquad\\qquad a - (-b) = a + b")+
+      STEPS([["$3 - 7 = 3 + (-7) = -4$","$3 - 7 = 3 + (-7) = -4$"],
+             ["$-4 - 9 = -4 + (-9) = -13$","$-4 - 9 = -4 + (-9) = -13$"],
+             ["$-2 - (-6) = -2 + 6 = 4$","$-2 - (-6) = -2 + 6 = 4$"]])+
+      P("💡 Tips: dua tanda minus yang berdampingan, $-(-\\,)$, berubah menjadi plus $(+)$.","💡 Tip: two minus signs next to each other, $-(-\\,)$, become a plus $(+)$."))+
+    BOX("ex","📝",["Contoh: Urutkan hasil $-1 + 4$ dan $-1 - 4$","Example: Order the results of $-1 + 4$ and $-1 - 4$"],
+      STEPS([["Hitung dulu setiap bentuk: $-1 + 4 = 3$.","First calculate each one: $-1 + 4 = 3$."],
+             ["$-1 - 4 = -1 + (-4) = -5$.","$-1 - 4 = -1 + (-4) = -5$."],
+             ["Bandingkan hasilnya: $-5 < 3$. Jadi urutan dari terkecil: $-1 - 4$, lalu $-1 + 4$.","Compare the results: $-5 < 3$. So from the smallest: $-1 - 4$, then $-1 + 4$."]])),
+  exercises:[
+    { type:"mc", q:["Hitunglah $(-6) + (-5)$.","Calculate $(-6) + (-5)$."], opts:["$-11$","$11$","$-1$","$1$"], ans:0, calc:"(-6)+(-5)",
+      exp:[["Kedua tanda SAMA (negatif) → gunakan Aturan 1.","Both signs are the SAME (negative) → use Rule 1."],
+           ["Jumlahkan angkanya: $6 + 5 = 11$.","Add the numbers: $6 + 5 = 11$."],
+           ["Tanda tetap negatif: $(-6) + (-5) = -11$.","The sign stays negative: $(-6) + (-5) = -11$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."],
+      blanks:[{pre:"$-12 + 7 =$",ans:"-5",calc:"-12+7"},{pre:"$15 + (-6) =$",ans:"9",calc:"15+(-6)"}],
+      exp:[["$-12 + 7$: tanda berbeda → $12 - 7 = 5$. Angka $12$ lebih besar dan negatif → $-5$.","$-12 + 7$: different signs → $12 - 7 = 5$. The number $12$ is bigger and negative → $-5$."],
+           ["$15 + (-6)$: tanda berbeda → $15 - 6 = 9$. Angka $15$ lebih besar dan positif → $9$.","$15 + (-6)$: different signs → $15 - 6 = 9$. The number $15$ is bigger and positive → $9$."]] },
+    { type:"mc", q:["Lompatan pada garis bilangan dimulai dari $2$ dan bergerak $6$ langkah ke KIRI. Kalimat matematika yang tepat adalah ...","The jump on the number line starts at $2$ and moves $6$ steps to the LEFT. The correct number sentence is ..."],
+      fig:numLine({from:-6,to:6,points:[{v:2}],jumps:[{a:2,b:-4,label:"6"}]}),
+      opts:["$2 + (-6) = -4$","$2 + 6 = 8$","$-2 + 6 = 4$","$2 - (-6) = 8$"], ans:0,
+      exp:[["Titik awal adalah $2$.","The starting point is $2$."],
+           ["Bergerak ke KIRI berarti menambah bilangan NEGATIF: $+(-6)$.","Moving LEFT means adding a NEGATIVE number: $+(-6)$."],
+           ["Lompatan berhenti di $-4$. Jadi $2 + (-6) = -4$.","The jump stops at $-4$. So $2 + (-6) = -4$."]] },
+    { type:"pair", q:["Pasangkan setiap soal dengan hasilnya.","Match each problem with its result."],
+      pairs:[["$4 - 9$","$-5$"],["$-4 - 9$","$-13$"],["$4 - (-9)$","$13$"],["$-4 - (-9)$","$5$"]],
+      exp:[["$4 - 9 = 4 + (-9) = -5$","$4 - 9 = 4 + (-9) = -5$"],
+           ["$-4 - 9 = -4 + (-9) = -13$ (tanda sama, dijumlah)","$-4 - 9 = -4 + (-9) = -13$ (same signs, add)"],
+           ["$4 - (-9) = 4 + 9 = 13$","$4 - (-9) = 4 + 9 = 13$"],
+           ["$-4 - (-9) = -4 + 9 = 5$","$-4 - (-9) = -4 + 9 = 5$"]] },
+    { type:"sort", dir:"asc", q:["Urutkan berdasarkan HASILNYA, dari yang TERKECIL (atas) ke yang TERBESAR (bawah).","Order by the RESULT, from the SMALLEST (top) to the GREATEST (bottom)."],
+      items:["$-3 - 8$","$3 - 8$","$-3 + 8$","$3 - (-8)$"],
+      exp:[["Hitung semua: $-3 - 8 = -11$; $3 - 8 = -5$; $-3 + 8 = 5$; $3 - (-8) = 3 + 8 = 11$.","Calculate all: $-3 - 8 = -11$; $3 - 8 = -5$; $-3 + 8 = 5$; $3 - (-8) = 3 + 8 = 11$."],
+           ["Urutkan hasilnya: $-11 < -5 < 5 < 11$.","Order the results: $-11 < -5 < 5 < 11$."],
+           ["Jadi: $-3 - 8,\\ \\ 3 - 8,\\ \\ -3 + 8,\\ \\ 3 - (-8)$.","So: $-3 - 8,\\ \\ 3 - 8,\\ \\ -3 + 8,\\ \\ 3 - (-8)$."]] }
+  ]
+},
+
+/* ---------- 4. PROBLEM INTRODUCTION ---------- */
+{ key:"problem", time:"00:20–00:25", icon:"🧩",
+  nav:["Pengenalan Masalah","Problem Introduction"],
+  title:["Pengenalan Masalah: Perkalian & Pembagian Bilangan Bulat","Problem Introduction: Multiplying & Dividing Integers"],
+  goal:["Saya bisa menentukan tanda hasil perkalian dan pembagian, lalu memakai strategi 4 langkah.","I can find the sign of a product or quotient, and use the 4-step strategy."],
+  explain:
+    BOX("problem","🧩",["Masalah Hari Ini","Today's Problem"],
+      P("Suhu di sebuah kota TURUN $3^\\circ\\text{C}$ setiap jam. Berapa perubahan suhu setelah $4$ jam?","The temperature in a city DROPS $3^\\circ\\text{C}$ every hour. What is the temperature change after $4$ hours?")+
+      P("Untuk menjawabnya, kita perlu perkalian bilangan bulat. Ayo pelajari aturannya!","To answer it, we need integer multiplication. Let's learn the rules!"))+
+    H("✖️","Arti perkalian bilangan bulat","Meaning of integer multiplication")+
+    P("Perkalian adalah penjumlahan berulang.","Multiplication is repeated addition.")+
+    MATH("3 \\times (-4) = (-4) + (-4) + (-4) = -12")+
+    numLine({from:-13,to:1,w:700,points:[{v:0}],jumps:[{a:0,b:-4,label:"−4"},{a:-4,b:-8,label:"−4"},{a:-8,b:-12,label:"−4"}]})+
+    BOX("rule","➗",["Aturan Tanda Perkalian & Pembagian","Sign Rules for Multiplication & Division"],
+      TABLE([["Tanda","Signs"],["Hasil","Result"],["Contoh $\\times$","Example $\\times$"],["Contoh $\\div$","Example $\\div$"]],[
+        ["$(+)$ & $(+)$","$+$","$3 \\times 4 = 12$","$12 \\div 4 = 3$"],
+        ["$(-)$ & $(-)$","$+$","$(-3) \\times (-4) = 12$","$(-12) \\div (-4) = 3$"],
+        ["$(+)$ & $(-)$","$-$","$3 \\times (-4) = -12$","$12 \\div (-4) = -3$"],
+        ["$(-)$ & $(+)$","$-$","$(-3) \\times 4 = -12$","$(-12) \\div 4 = -3$"]])+
+      '<div class="big-rule">'+bi(["Tanda SAMA → hasil POSITIF ✚ &nbsp;|&nbsp; Tanda BERBEDA → hasil NEGATIF ━","SAME signs → POSITIVE result ✚ &nbsp;|&nbsp; DIFFERENT signs → NEGATIVE result ━"])+'</div>')+
+    BOX("rule","🔢",["Lebih dari dua bilangan","More than two numbers"],
+      P("Hitung banyaknya tanda negatif. GENAP → hasil positif. GANJIL → hasil negatif.","Count the negative signs. EVEN → positive result. ODD → negative result.")+
+      STEPS([["$(-2) \\times 3 \\times (-5)$: ada 2 tanda negatif (genap) → $+$. $2 \\times 3 \\times 5 = 30$, jadi hasilnya $30$.","$(-2) \\times 3 \\times (-5)$: there are 2 negative signs (even) → $+$. $2 \\times 3 \\times 5 = 30$, so the result is $30$."],
+             ["$(-1) \\times (-1) \\times (-1)$: ada 3 tanda negatif (ganjil) → $-$. Hasilnya $-1$.","$(-1) \\times (-1) \\times (-1)$: there are 3 negative signs (odd) → $-$. The result is $-1$."]])+
+      P("Angka $0$: $0 \\times (-15) = 0$ dan $0 \\div (-5) = 0$. Nol tidak positif dan tidak negatif.","The number $0$: $0 \\times (-15) = 0$ and $0 \\div (-5) = 0$. Zero is neither positive nor negative."))+
+    BOX("ex","📝",["Contoh 1: $(-9) \\times 7$","Example 1: $(-9) \\times 7$"],
+      STEPS([["Kalikan angkanya saja: $9 \\times 7 = 63$.","Multiply the numbers only: $9 \\times 7 = 63$."],
+             ["Tentukan tanda: $(-)$ dan $(+)$ BERBEDA → negatif.","Find the sign: $(-)$ and $(+)$ are DIFFERENT → negative."],
+             ["Hasil: $(-9) \\times 7 = -63$.","Result: $(-9) \\times 7 = -63$."]]))+
+    BOX("ex","📝",["Contoh 2: $(-42) \\div (-6)$ dan $35 \\div (-7)$","Example 2: $(-42) \\div (-6)$ and $35 \\div (-7)$"],
+      STEPS([["$42 \\div 6 = 7$. Tanda SAMA → positif. Jadi $(-42) \\div (-6) = 7$.","$42 \\div 6 = 7$. SAME signs → positive. So $(-42) \\div (-6) = 7$."],
+             ["$35 \\div 7 = 5$. Tanda BERBEDA → negatif. Jadi $35 \\div (-7) = -5$.","$35 \\div 7 = 5$. DIFFERENT signs → negative. So $35 \\div (-7) = -5$."]]))+
+    H("🗺️","Strategi 4 Langkah","The 4-Step Strategy")+STRAT+
+    BOX("ex","🧩",["Menyelesaikan Masalah Hari Ini","Solving Today's Problem"],
+      STEPS([["Baca & tandai: “TURUN” → negatif: $-3$. “setiap jam … $4$ jam” → perkalian.","Read & mark: “DROPS” → negative: $-3$. “every hour … $4$ hours” → multiplication."],
+             ["Kalimat matematika: $4 \\times (-3)$.","Number sentence: $4 \\times (-3)$."],
+             ["Hitung: $4 \\times 3 = 12$, tanda berbeda → $-12$.","Calculate: $4 \\times 3 = 12$, different signs → $-12$."],
+             ["Cek: $(-3) + (-3) + (-3) + (-3) = -12$ ✔. Jawaban: suhu berubah $-12^\\circ\\text{C}$ (turun $12^\\circ\\text{C}$).","Check: $(-3) + (-3) + (-3) + (-3) = -12$ ✔. Answer: the temperature changes by $-12^\\circ\\text{C}$ (drops $12^\\circ\\text{C}$)."]])),
+  exercises:[
+    { type:"drag", q:["Kelompokkan: hasilnya POSITIF atau NEGATIF? (Tidak perlu menghitung, lihat tandanya saja.)","Group them: is the result POSITIVE or NEGATIVE? (No need to calculate, just look at the signs.)"],
+      bins:[["Hasil POSITIF","POSITIVE result"],["Hasil NEGATIF","NEGATIVE result"]],
+      items:[{t:"$(-5) \\times (-2)$",b:0},{t:"$6 \\times (-3)$",b:1},{t:"$(-20) \\div 4$",b:1},{t:"$(-18) \\div (-6)$",b:0},{t:"$(-1) \\times (-1) \\times (-1)$",b:1},{t:"$7 \\times 8$",b:0}],
+      exp:[["Tanda SAMA → positif: $(-5) \\times (-2) = 10$; $(-18) \\div (-6) = 3$; $7 \\times 8 = 56$.","SAME signs → positive: $(-5) \\times (-2) = 10$; $(-18) \\div (-6) = 3$; $7 \\times 8 = 56$."],
+           ["Tanda BERBEDA → negatif: $6 \\times (-3) = -18$; $(-20) \\div 4 = -5$.","DIFFERENT signs → negative: $6 \\times (-3) = -18$; $(-20) \\div 4 = -5$."],
+           ["$(-1) \\times (-1) \\times (-1)$: 3 tanda negatif (ganjil) → negatif, hasilnya $-1$.","$(-1) \\times (-1) \\times (-1)$: 3 negative signs (odd) → negative, the result is $-1$."]] },
+    { type:"mc", q:["Hasil dari $(-8) \\times 7$ adalah ...","The result of $(-8) \\times 7$ is ..."], opts:["$-56$","$56$","$-15$","$-1$"], ans:0, calc:"(-8)*7",
+      exp:[["Kalikan angkanya: $8 \\times 7 = 56$.","Multiply the numbers: $8 \\times 7 = 56$."],
+           ["Tanda $(-)$ dan $(+)$ BERBEDA → negatif.","Signs $(-)$ and $(+)$ are DIFFERENT → negative."],
+           ["Jadi $(-8) \\times 7 = -56$.","So $(-8) \\times 7 = -56$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."],
+      blanks:[{pre:"$(-72) \\div (-8) =$",ans:"9",calc:"(-72)/(-8)"},{pre:"$60 \\div (-12) =$",ans:"-5",calc:"60/(-12)"}],
+      exp:[["$72 \\div 8 = 9$. Tanda SAMA → positif. Jadi $(-72) \\div (-8) = 9$.","$72 \\div 8 = 9$. SAME signs → positive. So $(-72) \\div (-8) = 9$."],
+           ["$60 \\div 12 = 5$. Tanda BERBEDA → negatif. Jadi $60 \\div (-12) = -5$.","$60 \\div 12 = 5$. DIFFERENT signs → negative. So $60 \\div (-12) = -5$."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."],
+      items:[{s:"$(-3) \\times (-3) = -9$",a:false},{s:"$(-2) \\times (-2) \\times (-2) = -8$",a:true},{s:"$0 \\times (-15) = 0$",a:true},{s:"$(-24) \\div 6 = 4$",a:false}],
+      exp:[["$(-3) \\times (-3)$: tanda sama → positif, hasilnya $9$. SALAH.","$(-3) \\times (-3)$: same signs → positive, the result is $9$. FALSE."],
+           ["$(-2) \\times (-2) \\times (-2)$: 3 negatif (ganjil) → negatif; $2 \\times 2 \\times 2 = 8$ → $-8$. BENAR.","$(-2) \\times (-2) \\times (-2)$: 3 negatives (odd) → negative; $2 \\times 2 \\times 2 = 8$ → $-8$. TRUE."],
+           ["$0$ dikali bilangan apa pun hasilnya $0$. BENAR.","$0$ times any number is $0$. TRUE."],
+           ["$(-24) \\div 6$: tanda berbeda → negatif, hasilnya $-4$. SALAH.","$(-24) \\div 6$: different signs → negative, the result is $-4$. FALSE."]] },
+    { type:"mc", q:["Kedalaman sebuah kapal selam berubah $-6$ m setiap menit. Berapa perubahan kedalamannya setelah $5$ menit?","A submarine's depth changes by $-6$ m every minute. What is the change in depth after $5$ minutes?"],
+      opts:["$-30\\text{ m}$","$30\\text{ m}$","$-11\\text{ m}$","$-1\\text{ m}$"], ans:0, calc:"5*(-6)",
+      exp:[["Kata kunci: “setiap menit … $5$ menit” → perkalian.","Key words: “every minute … $5$ minutes” → multiplication."],
+           ["Kalimat matematika: $5 \\times (-6)$.","Number sentence: $5 \\times (-6)$."],
+           ["$5 \\times 6 = 30$, tanda berbeda → $-30$.","$5 \\times 6 = 30$, different signs → $-30$."],
+           ["Jawaban: $-30$ m (kapal selam turun 30 m).","Answer: $-30$ m (the submarine goes down 30 m)."]] }
+  ]
+},
+
+/* ---------- 5. GUIDED PRACTICE ---------- */
+{ key:"guided", time:"00:25–00:40", icon:"🤝",
+  nav:["Latihan Terbimbing","Guided Practice"],
+  title:["Latihan Terbimbing: Operasi Hitung Campuran","Guided Practice: Mixed Operations"],
+  goal:["Saya bisa menghitung operasi campuran bilangan bulat dengan urutan yang benar.","I can calculate mixed integer operations in the correct order."],
+  explain:
+    H("📋","Urutan Operasi Hitung","Order of Operations")+
+    '<div class="order">'+
+      '<div class="ord"><div class="ord-n">1</div><div class="ord-s">$(\\;\\;)$</div>'+bi(["Kerjakan di dalam KURUNG dulu","Work inside the BRACKETS first"])+'</div>'+
+      '<div class="ord-arrow" aria-hidden="true">➜</div>'+
+      '<div class="ord"><div class="ord-n">2</div><div class="ord-s">$\\times \\;\\; \\div$</div>'+bi(["KALI & BAGI, dari KIRI ke KANAN","MULTIPLY & DIVIDE, from LEFT to RIGHT"])+'</div>'+
+      '<div class="ord-arrow" aria-hidden="true">➜</div>'+
+      '<div class="ord"><div class="ord-n">3</div><div class="ord-s">$+ \\;\\; -$</div>'+bi(["TAMBAH & KURANG, dari KIRI ke KANAN","ADD & SUBTRACT, from LEFT to RIGHT"])+'</div></div>'+
+    BOX("warn","⚠️",["Perhatian","Attention"],
+      P("Kali dan bagi itu SETARA. Kerjakan yang muncul lebih dulu dari kiri. Tambah dan kurang juga SETARA.","Multiplication and division are EQUAL in rank. Do whichever comes first from the left. Addition and subtraction are also EQUAL in rank."))+
+    BOX("ex","📝",["Contoh 1: $-5 + 3 \\times (-4)$","Example 1: $-5 + 3 \\times (-4)$"],
+      STEPS([["Ada $+$ dan $\\times$. Kerjakan $\\times$ dulu: $3 \\times (-4) = -12$.","There are $+$ and $\\times$. Do $\\times$ first: $3 \\times (-4) = -12$."],
+             ["Tulis ulang: $-5 + (-12)$.","Rewrite: $-5 + (-12)$."],
+             ["Tanda sama → jumlahkan: $-17$.","Same signs → add: $-17$."]])+
+      MATH("\\begin{aligned} -5 + 3\\times(-4) &= -5 + (-12) \\\\ &= -17 \\end{aligned}"))+
+    BOX("ex","📝",["Contoh 2: $(-20) \\div 4 - (-3) \\times 2$","Example 2: $(-20) \\div 4 - (-3) \\times 2$"],
+      STEPS([["Kerjakan $\\div$ dan $\\times$ dulu: $(-20) \\div 4 = -5$ dan $(-3) \\times 2 = -6$.","Do $\\div$ and $\\times$ first: $(-20) \\div 4 = -5$ and $(-3) \\times 2 = -6$."],
+             ["Tulis ulang: $-5 - (-6)$.","Rewrite: $-5 - (-6)$."],
+             ["Mengurangi negatif = menambah positif: $-5 + 6 = 1$.","Subtracting a negative = adding a positive: $-5 + 6 = 1$."]])+
+      MATH("\\begin{aligned} (-20)\\div 4 - (-3)\\times 2 &= -5 - (-6) \\\\ &= -5 + 6 \\\\ &= 1 \\end{aligned}"))+
+    BOX("ex","📝",["Contoh 3: $(8 - 12) \\times (-3)$","Example 3: $(8 - 12) \\times (-3)$"],
+      STEPS([["Kerjakan KURUNG dulu: $8 - 12 = -4$.","Do the BRACKETS first: $8 - 12 = -4$."],
+             ["Lalu kalikan: $(-4) \\times (-3) = 12$ (tanda sama → positif).","Then multiply: $(-4) \\times (-3) = 12$ (same signs → positive)."]])+
+      MATH("\\begin{aligned} (8 - 12)\\times(-3) &= (-4)\\times(-3) \\\\ &= 12 \\end{aligned}"))+
+    BOX("ex","📝",["Contoh 4: $24 \\div (-6) \\times 2$ (kiri ke kanan!)","Example 4: $24 \\div (-6) \\times 2$ (left to right!)"],
+      STEPS([["$\\div$ dan $\\times$ setara → kerjakan dari KIRI: $24 \\div (-6) = -4$.","$\\div$ and $\\times$ are equal → work from the LEFT: $24 \\div (-6) = -4$."],
+             ["Lalu $(-4) \\times 2 = -8$.","Then $(-4) \\times 2 = -8$."],
+             ["❌ Jangan kerjakan $(-6) \\times 2$ dulu. Itu salah urutan.","❌ Do not do $(-6) \\times 2$ first. That is the wrong order."]]))+
+    BOX("ex","📝",["Contoh 5: $-3 \\times (5 + (-9)) + 10$","Example 5: $-3 \\times (5 + (-9)) + 10$"],
+      STEPS([["KURUNG: $5 + (-9) = -4$.","BRACKETS: $5 + (-9) = -4$."],
+             ["KALI: $-3 \\times (-4) = 12$.","MULTIPLY: $-3 \\times (-4) = 12$."],
+             ["TAMBAH: $12 + 10 = 22$.","ADD: $12 + 10 = 22$."]])+
+      MATH("\\begin{aligned} -3\\times(5+(-9)) + 10 &= -3\\times(-4) + 10 \\\\ &= 12 + 10 \\\\ &= 22 \\end{aligned}"))+
+    BOX("ex","📝",["Contoh 6: Mencari bentuk dengan hasil tertentu","Example 6: Finding expressions with a given result"],
+      P("Untuk soal “pilih semua yang hasilnya …”, hitung SETIAP pilihan satu per satu, lalu bandingkan dengan target.","For “choose all that equal …” questions, calculate EACH option one by one, then compare it with the target.")+
+      STEPS([["Target $-4$: $-2 \\times 2 = -4$ ✔","Target $-4$: $-2 \\times 2 = -4$ ✔"],
+             ["$(-2) \\times (-2) = 4$ ✘ (tanda sama → positif)","$(-2) \\times (-2) = 4$ ✘ (same signs → positive)"],
+             ["$-1 - 3 = -4$ ✔","$-1 - 3 = -4$ ✔"]])),
+  exercises:[
+    { type:"sort", q:["Urutkan langkah-langkah untuk menghitung $6 - 2 \\times (-5)$ (langkah pertama di atas).","Put the steps for calculating $6 - 2 \\times (-5)$ in order (first step on top)."],
+      items:[["Kerjakan perkalian dulu: $2 \\times (-5) = -10$","Do the multiplication first: $2 \\times (-5) = -10$"],
+             ["Tulis ulang: $6 - (-10)$","Rewrite: $6 - (-10)$"],
+             ["Ubah menjadi penjumlahan: $6 + 10$","Change into addition: $6 + 10$"],
+             ["Hasil akhir: $16$","Final answer: $16$"]],
+      hint:["Ingat urutan: kali/bagi dikerjakan sebelum tambah/kurang.","Remember the order: multiply/divide before add/subtract."],
+      exp:[["Perkalian dikerjakan lebih dulu: $2 \\times (-5) = -10$.","Multiplication is done first: $2 \\times (-5) = -10$."],
+           ["Masukkan hasilnya: $6 - (-10)$.","Put the result back: $6 - (-10)$."],
+           ["$-(-10)$ menjadi $+10$: $6 + 10$.","$-(-10)$ becomes $+10$: $6 + 10$."],
+           ["Hasil akhir $16$.","Final answer $16$."]] },
+    { type:"mc", q:["Hasil dari $-4 + 12 \\div (-3)$ adalah ...","The result of $-4 + 12 \\div (-3)$ is ..."], opts:["$-8$","$0$","$8$","$-16$"], ans:0, calc:"-4+12/(-3)",
+      hint:["Kerjakan pembagian dulu, baru penjumlahan.","Do the division first, then the addition."],
+      exp:[["Pembagian dulu: $12 \\div (-3) = -4$ (tanda berbeda → negatif).","Division first: $12 \\div (-3) = -4$ (different signs → negative)."],
+           ["Tulis ulang: $-4 + (-4)$.","Rewrite: $-4 + (-4)$."],
+           ["Tanda sama → jumlahkan: $-8$.","Same signs → add: $-8$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."],
+      blanks:[{pre:"$(-7 + 2) \\times (-6) =$",ans:"30",calc:"(-7+2)*(-6)"}],
+      hint:["Kerjakan yang di dalam kurung lebih dulu.","Work inside the brackets first."],
+      exp:[["Kurung: $-7 + 2 = -5$.","Brackets: $-7 + 2 = -5$."],
+           ["Kali: $(-5) \\times (-6) = 30$ (tanda sama → positif).","Multiply: $(-5) \\times (-6) = 30$ (same signs → positive)."]] },
+    { type:"multi", q:["Pilih SEMUA bentuk yang hasilnya $-6$.","Choose ALL expressions whose result is $-6$."],
+      opts:["$-2 \\times 3$","$18 \\div (-3)$","$(-2) \\times (-3)$","$-10 - 4$","$-3 - 3$","$24 \\div (-6) \\times 2$"], ans:[0,1,4], target:-6,
+      hint:["Hitung setiap pilihan satu per satu.","Calculate each option one by one."],
+      exp:[["$-2 \\times 3 = -6$ ✔","$-2 \\times 3 = -6$ ✔"],
+           ["$18 \\div (-3) = -6$ ✔","$18 \\div (-3) = -6$ ✔"],
+           ["$(-2) \\times (-3) = 6$ ✘ (tanda sama → positif)","$(-2) \\times (-3) = 6$ ✘ (same signs → positive)"],
+           ["$-10 - 4 = -10 + (-4) = -14$ ✘","$-10 - 4 = -10 + (-4) = -14$ ✘"],
+           ["$-3 - 3 = -3 + (-3) = -6$ ✔","$-3 - 3 = -3 + (-3) = -6$ ✔"],
+           ["$24 \\div (-6) \\times 2 = (-4) \\times 2 = -8$ ✘","$24 \\div (-6) \\times 2 = (-4) \\times 2 = -8$ ✘"]] },
+    { type:"mc", q:["Hasil dari $-30 \\div 5 \\times (-2) - 4$ adalah ...","The result of $-30 \\div 5 \\times (-2) - 4$ is ..."], opts:["$8$","$-1$","$16$","$-16$"], ans:0, calc:"-30/5*(-2)-4",
+      hint:["$\\div$ dan $\\times$ dikerjakan dari kiri ke kanan.","$\\div$ and $\\times$ are done from left to right."],
+      exp:[["Dari kiri: $-30 \\div 5 = -6$.","From the left: $-30 \\div 5 = -6$."],
+           ["Lalu $(-6) \\times (-2) = 12$.","Then $(-6) \\times (-2) = 12$."],
+           ["Terakhir $12 - 4 = 8$.","Finally $12 - 4 = 8$."]] }
+  ]
+},
+
+/* ---------- 6. INDEPENDENT PRACTICE ---------- */
+{ key:"independent", time:"00:40–00:55", icon:"✍️",
+  nav:["Latihan Mandiri","Independent Practice"],
+  title:["Latihan Mandiri: Soal Cerita Bilangan Bulat","Independent Practice: Integer Word Problems"],
+  goal:["Saya bisa menyelesaikan soal cerita bilangan bulat dengan strategi 4 langkah.","I can solve integer word problems with the 4-step strategy."],
+  explain:
+    H("🗺️","Strategi 4 Langkah","The 4-Step Strategy")+STRAT+
+    BOX("ex","🌡️",["Tipe A: Selisih suhu","Type A: Temperature difference"],
+      MATH("\\text{Selisih} = \\text{nilai terbesar} - \\text{nilai terkecil}")+
+      CAP("Selisih (beda) = nilai terbesar − nilai terkecil","Difference = greatest value − smallest value")+
+      P("Suhu di Jakarta $32^\\circ\\text{C}$, suhu di Moskow $-8^\\circ\\text{C}$. Berapa selisihnya?","The temperature in Jakarta is $32^\\circ\\text{C}$, in Moscow $-8^\\circ\\text{C}$. What is the difference?")+
+      STEPS([["Nilai terbesar $32$, nilai terkecil $-8$.","Greatest value $32$, smallest value $-8$."],
+             ["$32 - (-8) = 32 + 8 = 40$.","$32 - (-8) = 32 + 8 = 40$."],
+             ["Jawaban: selisihnya $40^\\circ\\text{C}$.","Answer: the difference is $40^\\circ\\text{C}$."]]))+
+    BOX("ex","🏆",["Tipe B: Skor tes","Type B: Test score"],
+      P("Aturan: benar $+4$, salah $-1$, tidak dijawab $0$. Dari $50$ soal, Budi menjawab $38$ benar, $7$ salah, $5$ tidak dijawab.","Rules: correct $+4$, wrong $-1$, not answered $0$. Out of $50$ questions, Budi got $38$ correct, $7$ wrong, $5$ not answered.")+
+      STEPS([["Kalikan setiap jumlah dengan nilainya.","Multiply each amount by its score."],
+             ["$38 \\times 4 + 7 \\times (-1) + 5 \\times 0$","$38 \\times 4 + 7 \\times (-1) + 5 \\times 0$"],
+             ["$= 152 + (-7) + 0 = 145$","$= 152 + (-7) + 0 = 145$"],
+             ["Jawaban: skor Budi $145$.","Answer: Budi's score is $145$."]]))+
+    BOX("ex","🌊",["Tipe C: Jarak di atas dan di bawah permukaan laut","Type C: Distance above and below sea level"],
+      heightFig({min:-10,max:20,items:[{v:15,icon:"🐦"},{v:-6,icon:"🐟"}]})+
+      P("Burung terbang $15$ m di atas permukaan laut. Ikan berenang $6$ m di bawah permukaan laut. Berapa jarak burung dan ikan?","A bird flies $15$ m above sea level. A fish swims $6$ m below sea level. How far apart are the bird and the fish?")+
+      STEPS([["Burung: $+15$. Ikan: $-6$.","Bird: $+15$. Fish: $-6$."],
+             ["Jarak = atas − bawah: $15 - (-6) = 15 + 6 = 21$.","Distance = top − bottom: $15 - (-6) = 15 + 6 = 21$."],
+             ["Jawaban: $21$ m.","Answer: $21$ m."]]))+
+    BOX("ex","⏱️",["Tipe D: Perubahan berulang","Type D: Repeated change"],
+      P("Suhu awal $5^\\circ\\text{C}$. Suhu turun $2^\\circ\\text{C}$ setiap jam selama $6$ jam. Berapa suhu akhirnya?","The starting temperature is $5^\\circ\\text{C}$. It drops $2^\\circ\\text{C}$ every hour for $6$ hours. What is the final temperature?")+
+      MATH("\\text{Suhu akhir} = \\text{suhu awal} + (\\text{banyak jam} \\times \\text{perubahan})")+
+      CAP("Suhu akhir = suhu awal + (banyak jam × perubahan)","Final temperature = starting temperature + (number of hours × change)")+
+      STEPS([["Perubahan: $6 \\times (-2) = -12$.","Change: $6 \\times (-2) = -12$."],
+             ["Suhu akhir: $5 + (-12) = -7$.","Final temperature: $5 + (-12) = -7$."],
+             ["Jawaban: $-7^\\circ\\text{C}$.","Answer: $-7^\\circ\\text{C}$."]]))+
+    BOX("ex","🛗",["Tipe E: Perubahan beruntun (lift)","Type E: Changes one after another (lift)"],
+      P("Lantai dasar $= 0$. Lift ada di lantai $2$, turun $5$ lantai, lalu naik $1$ lantai. Di lantai berapa lift sekarang?","Ground floor $= 0$. A lift is on floor $2$, goes down $5$ floors, then up $1$ floor. Which floor is the lift on now?")+
+      STEPS([["Tulis semua perubahan: $2 + (-5) + 1$.","Write all the changes: $2 + (-5) + 1$."],
+             ["Kiri ke kanan: $2 + (-5) = -3$.","Left to right: $2 + (-5) = -3$."],
+             ["$-3 + 1 = -2$.","$-3 + 1 = -2$."],
+             ["Jawaban: lantai $-2$ (basement 2).","Answer: floor $-2$ (basement 2)."]])),
+  exercises:[
+    { type:"fill", q:["Suhu siang hari di puncak gunung $9^\\circ\\text{C}$. Suhu malam hari $-4^\\circ\\text{C}$. Berapa selisih suhu siang dan malam?","The daytime temperature on a mountain top is $9^\\circ\\text{C}$. The night temperature is $-4^\\circ\\text{C}$. What is the difference between day and night?"],
+      blanks:[{pre:["Selisih suhu =","Difference ="],post:"$^\\circ\\text{C}$",ans:"13",calc:"9-(-4)"}],
+      exp:[["Nilai terbesar $9$, nilai terkecil $-4$.","Greatest value $9$, smallest value $-4$."],
+           ["Selisih $= 9 - (-4) = 9 + 4 = 13$.","Difference $= 9 - (-4) = 9 + 4 = 13$."],
+           ["Jawaban: $13^\\circ\\text{C}$.","Answer: $13^\\circ\\text{C}$."]] },
+    { type:"mc", q:["Aturan skor: benar $+3$, salah $-1$, tidak dijawab $0$. Dari $20$ soal, Rina menjawab $15$ benar, $3$ salah, dan $2$ tidak dijawab. Berapa skor Rina?","Score rules: correct $+3$, wrong $-1$, not answered $0$. Out of $20$ questions, Rina got $15$ correct, $3$ wrong, and $2$ not answered. What is Rina's score?"],
+      opts:["$42$","$45$","$48$","$39$"], ans:0, calc:"15*3+3*(-1)+2*0",
+      exp:[["Benar: $15 \\times 3 = 45$.","Correct: $15 \\times 3 = 45$."],
+           ["Salah: $3 \\times (-1) = -3$. Tidak dijawab: $2 \\times 0 = 0$.","Wrong: $3 \\times (-1) = -3$. Not answered: $2 \\times 0 = 0$."],
+           ["Skor $= 45 + (-3) + 0 = 42$.","Score $= 45 + (-3) + 0 = 42$."]] },
+    { type:"fill", q:["Lantai dasar $= 0$. Sebuah lift berada di lantai $4$. Lift turun $6$ lantai, lalu naik $3$ lantai. Di lantai berapa lift sekarang?","Ground floor $= 0$. A lift is on floor $4$. It goes down $6$ floors, then up $3$ floors. Which floor is the lift on now?"],
+      blanks:[{pre:["Lift sekarang di lantai","The lift is now on floor"],ans:"1",calc:"4+(-6)+3"}],
+      exp:[["Kalimat matematika: $4 + (-6) + 3$.","Number sentence: $4 + (-6) + 3$."],
+           ["Kiri ke kanan: $4 + (-6) = -2$.","Left to right: $4 + (-6) = -2$."],
+           ["$-2 + 3 = 1$. Jawaban: lantai $1$.","$-2 + 3 = 1$. Answer: floor $1$."]] },
+    { type:"mc", q:["Sebuah drone terbang $25$ m di atas permukaan laut. Seorang penyelam berada $8$ m di bawah permukaan laut. Berapa jarak drone dan penyelam?","A drone flies $25$ m above sea level. A diver is $8$ m below sea level. How far apart are the drone and the diver?"],
+      fig:heightFig({min:-10,max:30,items:[{v:25,icon:"🛸"},{v:-8,icon:"🤿"}]}),
+      opts:["$33\\text{ m}$","$17\\text{ m}$","$-33\\text{ m}$","$25\\text{ m}$"], ans:0, calc:"25-(-8)",
+      exp:[["Drone: $+25$. Penyelam: $-8$.","Drone: $+25$. Diver: $-8$."],
+           ["Jarak = atas − bawah: $25 - (-8) = 25 + 8 = 33$.","Distance = top − bottom: $25 - (-8) = 25 + 8 = 33$."],
+           ["Jarak selalu positif. Jawaban: $33$ m.","A distance is always positive. Answer: $33$ m."]] },
+    { type:"fill", q:["Suhu awal $3^\\circ\\text{C}$. Suhu turun $4^\\circ\\text{C}$ setiap jam selama $5$ jam. Berapa suhu akhirnya?","The starting temperature is $3^\\circ\\text{C}$. It drops $4^\\circ\\text{C}$ every hour for $5$ hours. What is the final temperature?"],
+      blanks:[{pre:["Suhu akhir =","Final temperature ="],post:"$^\\circ\\text{C}$",ans:"-17",calc:"3+5*(-4)"}],
+      exp:[["Perubahan: $5 \\times (-4) = -20$.","Change: $5 \\times (-4) = -20$."],
+           ["Suhu akhir: $3 + (-20)$. Tanda berbeda: $20 - 3 = 17$, ikut tanda $20$ (negatif) → $-17$.","Final temperature: $3 + (-20)$. Different signs: $20 - 3 = 17$, take the sign of $20$ (negative) → $-17$."],
+           ["Jawaban: $-17^\\circ\\text{C}$.","Answer: $-17^\\circ\\text{C}$."]] }
+  ]
+},
+
+/* ---------- 7. CONSOLIDATION ---------- */
+{ key:"consol", time:"00:55–01:00", icon:"🏁", custom:"consol",
+  nav:["Konsolidasi & Refleksi","Consolidation & Reflection"],
+  title:["Konsolidasi & Refleksi","Consolidation & Reflection"],
+  goal:["Saya bisa merangkum aturan bilangan bulat dan mengetahui apa yang harus saya latih lagi.","I can summarize the integer rules and know what I need to practise more."],
+  points:[
+    ["📏",["Garis bilangan: semakin ke KANAN semakin BESAR. Contoh: $-8 < -3$.","Number line: further RIGHT means GREATER. Example: $-8 < -3$."]],
+    ["➕",["Tanda SAMA → jumlahkan, tanda tetap: $(-4) + (-3) = -7$.","SAME signs → add, keep the sign: $(-4) + (-3) = -7$."]],
+    ["➖",["Tanda BERBEDA → kurangkan, ikut tanda angka yang lebih besar: $(-9) + 5 = -4$.","DIFFERENT signs → subtract, take the sign of the bigger number: $(-9) + 5 = -4$."]],
+    ["🔄",["Mengurangi = menambah lawan: $a - b = a + (-b)$ dan $a - (-b) = a + b$.","Subtracting = adding the opposite: $a - b = a + (-b)$ and $a - (-b) = a + b$."]],
+    ["✖️",["Kali/bagi: tanda SAMA → $+$, tanda BERBEDA → $-$. Contoh: $(-6) \\times (-4) = 24$, $(-36) \\div 9 = -4$.","Multiply/divide: SAME signs → $+$, DIFFERENT signs → $-$. Example: $(-6) \\times (-4) = 24$, $(-36) \\div 9 = -4$."]],
+    ["📋",["Urutan: $(\\;)$ → $\\times\\,\\div$ (kiri ke kanan) → $+\\,-$ (kiri ke kanan).","Order: $(\\;)$ → $\\times\\,\\div$ (left to right) → $+\\,-$ (left to right)."]],
+    ["🗺️",["Soal cerita: baca → tulis kalimat matematika → hitung → cek. Selisih = terbesar − terkecil.","Word problems: read → write the number sentence → calculate → check. Difference = greatest − smallest."]]
+  ],
+  reflect:[
+    ["Aturan mana yang paling mudah untukmu? Mengapa?","Which rule is the easiest for you? Why?"],
+    ["Bagian mana yang masih membingungkan?","Which part is still confusing?"],
+    ["Langkah apa yang akan kamu lakukan saat mengerjakan unit test?","What steps will you take when doing the unit test?"]
+  ],
+  exit:[
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-9) + 4 =$",ans:"-5",calc:"(-9)+4"}],
+      exp:[["Tanda berbeda: $9 - 4 = 5$. Angka $9$ lebih besar dan negatif → $-5$.","Different signs: $9 - 4 = 5$. The number $9$ is bigger and negative → $-5$."]] },
+    { type:"mc", q:["Hasil dari $(-6) \\times (-7)$ adalah ...","The result of $(-6) \\times (-7)$ is ..."], opts:["$42$","$-42$","$-13$","$13$"], ans:0, calc:"(-6)*(-7)",
+      exp:[["$6 \\times 7 = 42$. Tanda SAMA → positif. Jadi $42$.","$6 \\times 7 = 42$. SAME signs → positive. So $42$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-2 + 8 \\div (-4) =$",ans:"-4",calc:"-2+8/(-4)"}],
+      exp:[["Bagi dulu: $8 \\div (-4) = -2$.","Divide first: $8 \\div (-4) = -2$."],["$-2 + (-2) = -4$.","$-2 + (-2) = -4$."]] }
+  ],
+  follow:[
+    { q:"$(-15) + 9 - (-4)$", steps:[["$(-15) + 9 = -6$","$(-15) + 9 = -6$"],["$-6 - (-4) = -6 + 4 = -2$","$-6 - (-4) = -6 + 4 = -2$"]], ans:"$-2$", calc:"(-15)+9-(-4)", v:-2 },
+    { q:"$(-48) \\div (-6) \\times (-2)$", steps:[["Kiri ke kanan: $(-48) \\div (-6) = 8$","Left to right: $(-48) \\div (-6) = 8$"],["$8 \\times (-2) = -16$","$8 \\times (-2) = -16$"]], ans:"$-16$", calc:"(-48)/(-6)*(-2)", v:-16 },
+    { q:"$(5 - 11) \\times (-2) + (-7)$", steps:[["Kurung: $5 - 11 = -6$","Brackets: $5 - 11 = -6$"],["Kali: $(-6) \\times (-2) = 12$","Multiply: $(-6) \\times (-2) = 12$"],["Tambah: $12 + (-7) = 5$","Add: $12 + (-7) = 5$"]], ans:"$5$", calc:"(5-11)*(-2)+(-7)", v:5 },
+    { q:["Suhu $-6^\\circ\\text{C}$ naik $10^\\circ\\text{C}$, lalu turun $7^\\circ\\text{C}$. Berapa suhu akhirnya?","A temperature of $-6^\\circ\\text{C}$ rises $10^\\circ\\text{C}$, then drops $7^\\circ\\text{C}$. What is the final temperature?"], steps:[["$-6 + 10 = 4$","$-6 + 10 = 4$"],["$4 + (-7) = -3$","$4 + (-7) = -3$"]], ans:"$-3^\\circ\\text{C}$", calc:"-6+10-7", v:-3 }
+  ]
+},
+
+/* ---------- TASKS ---------- */
+{ key:"task1", icon:"📝", task:true, nav:["Task 1","Task 1"], title:["Task 1: Unit Test Latihan","Task 1: Practice Unit Test"],
+  qs:[
+    { type:"mc", q:["Bilangan yang PALING KECIL adalah ...","The SMALLEST number is ..."], opts:["$-9$","$-4$","$0$","$3$"], ans:0,
+      exp:[["Bilangan paling kecil berada paling KIRI pada garis bilangan.","The smallest number is furthest to the LEFT on the number line."],["Urutan: $-9 < -4 < 0 < 3$. Jadi yang paling kecil $-9$.","Order: $-9 < -4 < 0 < 3$. So the smallest is $-9$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-15 + 8 =$",ans:"-7",calc:"-15+8"}],
+      exp:[["Tanda berbeda → kurangkan: $15 - 8 = 7$.","Different signs → subtract: $15 - 8 = 7$."],["Angka $15$ lebih besar dan negatif → $-7$.","The number $15$ is bigger and negative → $-7$."]] },
+    { type:"mc", q:["Hasil dari $7 - (-5)$ adalah ...","The result of $7 - (-5)$ is ..."], opts:["$12$","$2$","$-2$","$-12$"], ans:0, calc:"7-(-5)",
+      exp:[["Mengurangi negatif = menambah positif: $7 - (-5) = 7 + 5$.","Subtracting a negative = adding a positive: $7 - (-5) = 7 + 5$."],["$7 + 5 = 12$.","$7 + 5 = 12$."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."], items:[{s:"$(-4) \\times (-5) = 20$",a:true},{s:"$-36 \\div 4 = 9$",a:false},{s:"$-8 < -3$",a:true}],
+      exp:[["$(-4) \\times (-5)$: tanda sama → positif, $4 \\times 5 = 20$. BENAR.","$(-4) \\times (-5)$: same signs → positive, $4 \\times 5 = 20$. TRUE."],["$-36 \\div 4$: tanda berbeda → negatif, hasilnya $-9$. SALAH.","$-36 \\div 4$: different signs → negative, the result is $-9$. FALSE."],["$-8$ di KIRI $-3$, jadi $-8 < -3$. BENAR.","$-8$ is LEFT of $-3$, so $-8 < -3$. TRUE."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-9) \\times 6 =$",ans:"-54",calc:"(-9)*6"}],
+      exp:[["$9 \\times 6 = 54$.","$9 \\times 6 = 54$."],["Tanda berbeda → negatif. Jadi $-54$.","Different signs → negative. So $-54$."]] },
+    { type:"mc", q:["Hasil dari $(-63) \\div (-9)$ adalah ...","The result of $(-63) \\div (-9)$ is ..."], opts:["$7$","$-7$","$8$","$-8$"], ans:0, calc:"(-63)/(-9)",
+      exp:[["$63 \\div 9 = 7$.","$63 \\div 9 = 7$."],["Tanda sama → positif. Jadi $7$.","Same signs → positive. So $7$."]] },
+    { type:"sort", dir:"desc", q:["Urutkan dari yang TERBESAR (atas) ke yang TERKECIL (bawah).","Order from the GREATEST (top) to the SMALLEST (bottom)."], items:["$5$","$1$","$0$","$-2$","$-11$"],
+      exp:[["Dari TERBESAR → baca garis bilangan dari KANAN ke KIRI.","From the GREATEST → read the number line from RIGHT to LEFT."],["$5 > 1 > 0 > -2 > -11$","$5 > 1 > 0 > -2 > -11$"]] },
+    { type:"mc", q:["Hasil dari $-6 + 4 \\times (-3)$ adalah ...","The result of $-6 + 4 \\times (-3)$ is ..."], opts:["$-18$","$6$","$18$","$-6$"], ans:0, calc:"-6+4*(-3)",
+      exp:[["Kali dulu: $4 \\times (-3) = -12$.","Multiply first: $4 \\times (-3) = -12$."],["$-6 + (-12) = -18$ (tanda sama → jumlahkan).","$-6 + (-12) = -18$ (same signs → add)."]] },
+    { type:"fill", q:["Suhu kota A pada pagi hari $-5^\\circ\\text{C}$. Pada siang hari suhu naik $9^\\circ\\text{C}$. Berapa suhu pada siang hari?","The morning temperature in city A is $-5^\\circ\\text{C}$. At noon it rises by $9^\\circ\\text{C}$. What is the temperature at noon?"],
+      blanks:[{pre:["Suhu siang =","Noon temperature ="],post:"$^\\circ\\text{C}$",ans:"4",calc:"-5+9"}],
+      exp:[["Kalimat matematika: $-5 + 9$.","Number sentence: $-5 + 9$."],["Tanda berbeda: $9 - 5 = 4$, ikut tanda $9$ (positif) → $4$.","Different signs: $9 - 5 = 4$, take the sign of $9$ (positive) → $4$."],["Jawaban: $4^\\circ\\text{C}$.","Answer: $4^\\circ\\text{C}$."]] },
+    { type:"drag", q:["Kelompokkan berdasarkan tanda hasilnya.","Group them by the sign of the result."], bins:[["Hasil POSITIF","POSITIVE result"],["Hasil NEGATIF","NEGATIVE result"]],
+      items:[{t:"$(-3) \\times 4$",b:1},{t:"$(-10) \\div (-2)$",b:0},{t:"$-7 + 10$",b:0},{t:"$2 - 9$",b:1}],
+      exp:[["$(-3) \\times 4 = -12$ → negatif.","$(-3) \\times 4 = -12$ → negative."],["$(-10) \\div (-2) = 5$ → positif.","$(-10) \\div (-2) = 5$ → positive."],["$-7 + 10 = 3$ → positif.","$-7 + 10 = 3$ → positive."],["$2 - 9 = -7$ → negatif.","$2 - 9 = -7$ → negative."]] }
+  ]},
+
+{ key:"task2", icon:"📝", task:true, nav:["Task 2","Task 2"], title:["Task 2: Unit Test Latihan","Task 2: Practice Unit Test"],
+  qs:[
+    { type:"mc", q:["Berapa satuan jarak titik $P$ dan titik $Q$?","How many units apart are point $P$ and point $Q$?"], fig:numLine({from:-7,to:3,show:[0],points:[{v:-6,l:"P",c:"#C0392B"},{v:2,l:"Q"}]}),
+      opts:["$8$","$4$","$-8$","$6$"], ans:0, calc:"2-(-6)",
+      exp:[["Dari $0$, P ada $6$ loncatan ke kiri → $P = -6$. Q ada $2$ loncatan ke kanan → $Q = 2$.","From $0$, P is $6$ jumps to the left → $P = -6$. Q is $2$ jumps to the right → $Q = 2$."],["Jarak = kanan − kiri: $2 - (-6) = 2 + 6 = 8$.","Distance = right − left: $2 - (-6) = 2 + 6 = 8$."],["Jarak selalu positif. Jawaban: $8$ satuan.","A distance is always positive. Answer: $8$ units."]] },
+    { type:"mc", q:["Hasil dari $(-8) + (-7)$ adalah ...","The result of $(-8) + (-7)$ is ..."], opts:["$-15$","$15$","$-1$","$1$"], ans:0, calc:"(-8)+(-7)",
+      exp:[["Tanda sama (negatif) → jumlahkan: $8 + 7 = 15$.","Same signs (negative) → add: $8 + 7 = 15$."],["Tanda tetap negatif → $-15$.","The sign stays negative → $-15$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-4 - 10 =$",ans:"-14",calc:"-4-10"},{pre:"$-4 - (-10) =$",ans:"6",calc:"-4-(-10)"}],
+      exp:[["$-4 - 10 = -4 + (-10) = -14$ (tanda sama → jumlahkan).","$-4 - 10 = -4 + (-10) = -14$ (same signs → add)."],["$-4 - (-10) = -4 + 10 = 6$ (tanda berbeda: $10 - 4 = 6$, ikut tanda $10$).","$-4 - (-10) = -4 + 10 = 6$ (different signs: $10 - 4 = 6$, sign of $10$)."]] },
+    { type:"pair", q:["Pasangkan setiap soal dengan hasilnya.","Match each problem with its result."], pairs:[["$(-2) \\times 9$","$-18$"],["$(-27) \\div (-3)$","$9$"],["$(-3) \\times (-6)$","$18$"],["$27 \\div (-3)$","$-9$"]],
+      exp:[["$(-2) \\times 9 = -18$ (tanda berbeda).","$(-2) \\times 9 = -18$ (different signs)."],["$(-27) \\div (-3) = 9$ (tanda sama).","$(-27) \\div (-3) = 9$ (same signs)."],["$(-3) \\times (-6) = 18$ (tanda sama).","$(-3) \\times (-6) = 18$ (same signs)."],["$27 \\div (-3) = -9$ (tanda berbeda).","$27 \\div (-3) = -9$ (different signs)."]] },
+    { type:"multi", q:["Pilih SEMUA pernyataan yang BENAR.","Choose ALL the TRUE statements."], opts:["$-5 > -6$","$-1 < -10$","$0 > -3$","$-12 > 2$","$4 > -4$"], ans:[0,2,4],
+      exp:[["$-5$ di KANAN $-6$ → $-5 > -6$ ✔","$-5$ is RIGHT of $-6$ → $-5 > -6$ ✔"],["$-1$ di KANAN $-10$ → $-1 > -10$, jadi $-1 < -10$ ✘","$-1$ is RIGHT of $-10$ → $-1 > -10$, so $-1 < -10$ ✘"],["$0 > -3$ ✔","$0 > -3$ ✔"],["Bilangan negatif selalu lebih kecil dari bilangan positif → $-12 < 2$ ✘","A negative number is always smaller than a positive number → $-12 < 2$ ✘"],["$4 > -4$ ✔","$4 > -4$ ✔"]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-2) \\times (-5) \\times (-3) =$",ans:"-30",calc:"(-2)*(-5)*(-3)"}],
+      exp:[["Ada 3 tanda negatif (ganjil) → hasil negatif.","There are 3 negative signs (odd) → negative result."],["$2 \\times 5 \\times 3 = 30$ → $-30$.","$2 \\times 5 \\times 3 = 30$ → $-30$."]] },
+    { type:"mc", q:["Hasil dari $(10 - 16) \\div (-2)$ adalah ...","The result of $(10 - 16) \\div (-2)$ is ..."], opts:["$3$","$-3$","$18$","$-18$"], ans:0, calc:"(10-16)/(-2)",
+      exp:[["Kurung dulu: $10 - 16 = -6$.","Brackets first: $10 - 16 = -6$."],["$(-6) \\div (-2) = 3$ (tanda sama → positif).","$(-6) \\div (-2) = 3$ (same signs → positive)."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."], items:[{s:"$-20 \\div 5 \\times 2 = -8$",a:true},{s:"$-20 \\div 5 \\times 2 = -2$",a:false},{s:"$3 - 5 + 4 = 2$",a:true}],
+      exp:[["Kiri ke kanan: $-20 \\div 5 = -4$, lalu $(-4) \\times 2 = -8$. Jadi pernyataan pertama BENAR.","Left to right: $-20 \\div 5 = -4$, then $(-4) \\times 2 = -8$. So the first statement is TRUE."],["$-2$ didapat jika $5 \\times 2$ dikerjakan dulu (salah urutan). SALAH.","$-2$ comes from doing $5 \\times 2$ first (wrong order). FALSE."],["Kiri ke kanan: $3 - 5 = -2$, lalu $-2 + 4 = 2$. BENAR.","Left to right: $3 - 5 = -2$, then $-2 + 4 = 2$. TRUE."]] },
+    { type:"mc", q:["Aturan skor: benar $+4$, salah $-2$, tidak dijawab $0$. Dari $25$ soal, Andi menjawab $18$ benar, $5$ salah, dan $2$ tidak dijawab. Berapa skor Andi?","Score rules: correct $+4$, wrong $-2$, not answered $0$. Out of $25$ questions, Andi got $18$ correct, $5$ wrong, and $2$ not answered. What is Andi's score?"],
+      opts:["$62$","$72$","$82$","$67$"], ans:0, calc:"18*4+5*(-2)+2*0",
+      exp:[["Benar: $18 \\times 4 = 72$.","Correct: $18 \\times 4 = 72$."],["Salah: $5 \\times (-2) = -10$. Tidak dijawab: $2 \\times 0 = 0$.","Wrong: $5 \\times (-2) = -10$. Not answered: $2 \\times 0 = 0$."],["Skor $= 72 + (-10) + 0 = 62$.","Score $= 72 + (-10) + 0 = 62$."]] },
+    { type:"fill", q:["Seorang penyelam berada di $-30$ m. Ia naik $12$ m, lalu turun $5$ m. Di mana posisinya sekarang?","A diver is at $-30$ m. He goes up $12$ m, then down $5$ m. Where is he now?"], blanks:[{pre:["Posisi =","Position ="],post:"$\\text{m}$",ans:"-23",calc:"-30+12-5"}],
+      exp:[["Kalimat matematika: $-30 + 12 + (-5)$.","Number sentence: $-30 + 12 + (-5)$."],["$-30 + 12 = -18$.","$-30 + 12 = -18$."],["$-18 + (-5) = -23$. Jawaban: $-23$ m.","$-18 + (-5) = -23$. Answer: $-23$ m."]] }
+  ]},
+
+{ key:"task3", icon:"📝", task:true, nav:["Task 3","Task 3"], title:["Task 3: Unit Test Latihan","Task 3: Practice Unit Test"],
+  qs:[
+    { type:"sort", dir:"asc", q:["Urutkan dari yang TERKECIL (atas) ke yang TERBESAR (bawah).","Order from the SMALLEST (top) to the GREATEST (bottom)."], items:["$-14$","$-4$","$-1$","$7$","$10$"],
+      exp:[["Baca garis bilangan dari KIRI ke KANAN.","Read the number line from LEFT to RIGHT."],["$-14 < -4 < -1 < 7 < 10$","$-14 < -4 < -1 < 7 < 10$"]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$23 + (-31) =$",ans:"-8",calc:"23+(-31)"}],
+      exp:[["Tanda berbeda: $31 - 23 = 8$.","Different signs: $31 - 23 = 8$."],["Angka $31$ lebih besar dan negatif → $-8$.","The number $31$ is bigger and negative → $-8$."]] },
+    { type:"mc", q:["Hasil dari $-11 - 9$ adalah ...","The result of $-11 - 9$ is ..."], opts:["$-20$","$-2$","$2$","$20$"], ans:0, calc:"-11-9",
+      exp:[["$-11 - 9 = -11 + (-9)$.","$-11 - 9 = -11 + (-9)$."],["Tanda sama → jumlahkan: $11 + 9 = 20$ → $-20$.","Same signs → add: $11 + 9 = 20$ → $-20$."]] },
+    { type:"mc", q:["Hasil dari $(-12) \\times (-5)$ adalah ...","The result of $(-12) \\times (-5)$ is ..."], opts:["$60$","$-60$","$-17$","$17$"], ans:0, calc:"(-12)*(-5)",
+      exp:[["$12 \\times 5 = 60$.","$12 \\times 5 = 60$."],["Tanda sama → positif. Jadi $60$.","Same signs → positive. So $60$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-81 \\div 9 =$",ans:"-9",calc:"-81/9"},{pre:"$-81 \\div (-9) =$",ans:"9",calc:"-81/(-9)"}],
+      exp:[["$81 \\div 9 = 9$.","$81 \\div 9 = 9$."],["$-81 \\div 9$: tanda berbeda → $-9$.","$-81 \\div 9$: different signs → $-9$."],["$-81 \\div (-9)$: tanda sama → $9$.","$-81 \\div (-9)$: same signs → $9$."]] },
+    { type:"drag", q:["Kelompokkan berdasarkan hasilnya.","Group them by their result."], bins:[["Hasilnya $-10$","Result is $-10$"],["Hasilnya $10$","Result is $10$"]],
+      items:[{t:"$(-2) \\times 5$",b:0},{t:"$-20 \\div (-2)$",b:1},{t:"$-4 - 6$",b:0},{t:"$3 - (-7)$",b:1},{t:"$(-5) \\times (-2)$",b:1},{t:"$40 \\div (-4)$",b:0}],
+      exp:[["$(-2) \\times 5 = -10$; $-4 - 6 = -10$; $40 \\div (-4) = -10$.","$(-2) \\times 5 = -10$; $-4 - 6 = -10$; $40 \\div (-4) = -10$."],["$-20 \\div (-2) = 10$; $3 - (-7) = 3 + 7 = 10$; $(-5) \\times (-2) = 10$.","$-20 \\div (-2) = 10$; $3 - (-7) = 3 + 7 = 10$; $(-5) \\times (-2) = 10$."]] },
+    { type:"mc", q:["Hasil dari $15 - 3 \\times (-4)$ adalah ...","The result of $15 - 3 \\times (-4)$ is ..."], opts:["$27$","$-48$","$3$","$48$"], ans:0, calc:"15-3*(-4)",
+      exp:[["Kali dulu: $3 \\times (-4) = -12$.","Multiply first: $3 \\times (-4) = -12$."],["$15 - (-12) = 15 + 12 = 27$.","$15 - (-12) = 15 + 12 = 27$."],["⚠️ $-48$ salah karena mengerjakan $15 - 3$ dulu.","⚠️ $-48$ is wrong because it does $15 - 3$ first."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-36) \\div (4 - 13) =$",ans:"4",calc:"(-36)/(4-13)"}],
+      exp:[["Kurung dulu: $4 - 13 = -9$.","Brackets first: $4 - 13 = -9$."],["$(-36) \\div (-9) = 4$ (tanda sama → positif).","$(-36) \\div (-9) = 4$ (same signs → positive)."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."],
+      items:[{s:["Hasil kali dua bilangan negatif selalu positif.","The product of two negative numbers is always positive."],a:true},
+             {s:["Bilangan positif dibagi bilangan negatif hasilnya positif.","A positive number divided by a negative number is positive."],a:false},
+             {s:"$0 \\div (-7) = 0$",a:true}],
+      exp:[["Negatif × negatif: tanda sama → positif. Contoh: $(-2) \\times (-3) = 6$. BENAR.","Negative × negative: same signs → positive. Example: $(-2) \\times (-3) = 6$. TRUE."],["Positif ÷ negatif: tanda berbeda → negatif. Contoh: $12 \\div (-3) = -4$. SALAH.","Positive ÷ negative: different signs → negative. Example: $12 \\div (-3) = -4$. FALSE."],["$0$ dibagi bilangan apa pun (bukan nol) hasilnya $0$. BENAR.","$0$ divided by any non-zero number is $0$. TRUE."]] },
+    { type:"mc", q:["Suhu di dalam ruang pembeku $-18^\\circ\\text{C}$. Suhu di luar ruangan $27^\\circ\\text{C}$. Berapa selisih kedua suhu tersebut?","The temperature inside a freezer room is $-18^\\circ\\text{C}$. The temperature outside is $27^\\circ\\text{C}$. What is the difference between the two temperatures?"],
+      fig:'<div class="pic-row"><div class="pic">❄️<b>$-18^\\circ\\text{C}$</b></div><div class="pic-vs">↔ ?</div><div class="pic">☀️<b>$27^\\circ\\text{C}$</b></div></div>',
+      opts:["$45^\\circ\\text{C}$","$9^\\circ\\text{C}$","$-45^\\circ\\text{C}$","$-9^\\circ\\text{C}$"], ans:0, calc:"27-(-18)",
+      exp:[["Selisih = terbesar − terkecil.","Difference = greatest − smallest."],["$27 - (-18) = 27 + 18 = 45$.","$27 - (-18) = 27 + 18 = 45$."],["Jawaban: $45^\\circ\\text{C}$.","Answer: $45^\\circ\\text{C}$."]] }
+  ]},
+
+{ key:"task4", icon:"📝", task:true, nav:["Task 4","Task 4"], title:["Task 4: Unit Test Latihan","Task 4: Practice Unit Test"],
+  qs:[
+    { type:"mc", q:["Lawan dari $-13$ adalah ...","The opposite of $-13$ is ..."], opts:["$13$","$-13$","$0$","$\\frac{1}{13}$"], ans:0,
+      exp:[["$-13$ berjarak $13$ dari $0$ di sisi kiri.","$-13$ is $13$ away from $0$ on the left side."],["Lawannya berjarak sama di sisi kanan: $13$.","Its opposite is the same distance on the right side: $13$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-25) + (-17) =$",ans:"-42",calc:"(-25)+(-17)"}],
+      exp:[["Tanda sama → jumlahkan: $25 + 17 = 42$.","Same signs → add: $25 + 17 = 42$."],["Tanda tetap negatif → $-42$.","The sign stays negative → $-42$."]] },
+    { type:"pair", q:["Pasangkan setiap soal dengan hasilnya.","Match each problem with its result."], pairs:[["$-6 + 2$","$-4$"],["$-6 - 2$","$-8$"],["$6 - (-2)$","$8$"],["$-2 - (-6)$","$4$"]],
+      exp:[["$-6 + 2 = -4$ (tanda berbeda: $6 - 2 = 4$, ikut tanda $6$).","$-6 + 2 = -4$ (different signs: $6 - 2 = 4$, sign of $6$)."],["$-6 - 2 = -6 + (-2) = -8$.","$-6 - 2 = -6 + (-2) = -8$."],["$6 - (-2) = 6 + 2 = 8$.","$6 - (-2) = 6 + 2 = 8$."],["$-2 - (-6) = -2 + 6 = 4$.","$-2 - (-6) = -2 + 6 = 4$."]] },
+    { type:"mc", q:["Hasil dari $(-7) \\times (-8)$ adalah ...","The result of $(-7) \\times (-8)$ is ..."], opts:["$56$","$-56$","$-15$","$1$"], ans:0, calc:"(-7)*(-8)",
+      exp:[["$7 \\times 8 = 56$.","$7 \\times 8 = 56$."],["Tanda sama → positif. Jadi $56$.","Same signs → positive. So $56$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$144 \\div (-12) =$",ans:"-12",calc:"144/(-12)"}],
+      exp:[["$144 \\div 12 = 12$.","$144 \\div 12 = 12$."],["Tanda berbeda → negatif. Jadi $-12$.","Different signs → negative. So $-12$."]] },
+    { type:"multi", q:["Pilih SEMUA bentuk yang hasilnya NEGATIF.","Choose ALL expressions whose result is NEGATIVE."], opts:["$(-3) \\times (-3) \\times (-3)$","$(-1) \\times (-1)$","$-50 \\div 10$","$(-4) \\times 0$","$-9 + 15$","$5 - 12$"], ans:[0,2,5], neg:true,
+      exp:[["$(-3) \\times (-3) \\times (-3) = -27$ ✔ (3 negatif, ganjil)","$(-3) \\times (-3) \\times (-3) = -27$ ✔ (3 negatives, odd)"],["$(-1) \\times (-1) = 1$ ✘","$(-1) \\times (-1) = 1$ ✘"],["$-50 \\div 10 = -5$ ✔","$-50 \\div 10 = -5$ ✔"],["$(-4) \\times 0 = 0$ ✘ ($0$ bukan negatif)","$(-4) \\times 0 = 0$ ✘ ($0$ is not negative)"],["$-9 + 15 = 6$ ✘","$-9 + 15 = 6$ ✘"],["$5 - 12 = -7$ ✔","$5 - 12 = -7$ ✔"]] },
+    { type:"sort", q:["Urutkan langkah-langkah untuk menghitung $(-24) \\div (2 - 8) + 5$ (langkah pertama di atas).","Put the steps for calculating $(-24) \\div (2 - 8) + 5$ in order (first step on top)."],
+      items:[["Kurung: $2 - 8 = -6$","Brackets: $2 - 8 = -6$"],["Bagi: $(-24) \\div (-6) = 4$","Divide: $(-24) \\div (-6) = 4$"],["Tambah: $4 + 5 = 9$","Add: $4 + 5 = 9$"],["Jawaban akhir: $9$","Final answer: $9$"]],
+      exp:[["Urutan: kurung → bagi → tambah.","Order: brackets → divide → add."],["$2 - 8 = -6$; $(-24) \\div (-6) = 4$; $4 + 5 = 9$.","$2 - 8 = -6$; $(-24) \\div (-6) = 4$; $4 + 5 = 9$."]] },
+    { type:"mc", q:["Hasil dari $-2 \\times (-6) + 18 \\div (-3)$ adalah ...","The result of $-2 \\times (-6) + 18 \\div (-3)$ is ..."], opts:["$6$","$18$","$-6$","$-18$"], ans:0, calc:"-2*(-6)+18/(-3)",
+      exp:[["Kali: $-2 \\times (-6) = 12$.","Multiply: $-2 \\times (-6) = 12$."],["Bagi: $18 \\div (-3) = -6$.","Divide: $18 \\div (-3) = -6$."],["Tambah: $12 + (-6) = 6$.","Add: $12 + (-6) = 6$."]] },
+    { type:"fill", q:["Suhu awal $6^\\circ\\text{C}$. Suhu turun $3^\\circ\\text{C}$ setiap jam selama $4$ jam. Berapa suhu akhirnya?","The starting temperature is $6^\\circ\\text{C}$. It drops $3^\\circ\\text{C}$ every hour for $4$ hours. What is the final temperature?"],
+      blanks:[{pre:["Suhu akhir =","Final temperature ="],post:"$^\\circ\\text{C}$",ans:"-6",calc:"6+4*(-3)"}],
+      exp:[["Perubahan: $4 \\times (-3) = -12$.","Change: $4 \\times (-3) = -12$."],["Suhu akhir: $6 + (-12) = -6$.","Final temperature: $6 + (-12) = -6$."],["Jawaban: $-6^\\circ\\text{C}$.","Answer: $-6^\\circ\\text{C}$."]] },
+    { type:"mc", q:["Sebuah toko: hari Senin UNTUNG Rp15.000, hari Selasa RUGI Rp20.000, hari Rabu UNTUNG Rp8.000. Bagaimana hasil totalnya?","A shop: Monday PROFIT Rp15,000, Tuesday LOSS Rp20,000, Wednesday PROFIT Rp8,000. What is the total result?"],
+      opts:[["Untung Rp3.000","Profit of Rp3,000"],["Rugi Rp3.000","Loss of Rp3,000"],["Untung Rp43.000","Profit of Rp43,000"],["Rugi Rp13.000","Loss of Rp13,000"]], ans:0,
+      exp:[["Untung → $+$, rugi → $-$: $15.000 + (-20.000) + 8.000$.","Profit → $+$, loss → $-$: $15.000 + (-20.000) + 8.000$."],["$15.000 + (-20.000) = -5.000$.","$15.000 + (-20.000) = -5.000$."],["$-5.000 + 8.000 = 3.000$ → positif, artinya UNTUNG Rp3.000.","$-5.000 + 8.000 = 3.000$ → positive, which means a PROFIT of Rp3,000."]] }
+  ]},
+
+{ key:"task5", icon:"📝", task:true, nav:["Task 5","Task 5"], title:["Task 5: Unit Test Latihan","Task 5: Practice Unit Test"],
+  qs:[
+    { type:"mc", q:["Lompatan dimulai dari $-3$ dan bergerak $7$ langkah ke KANAN. Kalimat matematika yang tepat adalah ...","The jump starts at $-3$ and moves $7$ steps to the RIGHT. The correct number sentence is ..."],
+      fig:numLine({from:-5,to:6,points:[{v:-3}],jumps:[{a:-3,b:4,label:"7",c:"#1D6F8B"}]}),
+      opts:["$-3 + 7 = 4$","$3 + 7 = 10$","$-3 - 7 = -10$","$-3 + (-7) = -10$"], ans:0,
+      exp:[["Titik awal $-3$.","The starting point is $-3$."],["Ke KANAN berarti menambah bilangan positif: $+7$.","To the RIGHT means adding a positive number: $+7$."],["Lompatan berhenti di $4$. Jadi $-3 + 7 = 4$.","The jump stops at $4$. So $-3 + 7 = 4$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-19 + 19 =$",ans:"0",calc:"-19+19"},{pre:"$-19 - 19 =$",ans:"-38",calc:"-19-19"}],
+      exp:[["Bilangan ditambah lawannya hasilnya $0$: $-19 + 19 = 0$.","A number plus its opposite is $0$: $-19 + 19 = 0$."],["$-19 - 19 = -19 + (-19) = -38$ (tanda sama → jumlahkan).","$-19 - 19 = -19 + (-19) = -38$ (same signs → add)."]] },
+    { type:"tf", q:["Tentukan Benar atau Salah.","Decide True or False."], items:[{s:"$-15 < -51$",a:false},{s:"$-100 < 1$",a:true},{s:"$-7 > -8$",a:true}],
+      exp:[["$-51$ ada di KIRI $-15$, jadi $-51 < -15$. Pernyataan $-15 < -51$ SALAH.","$-51$ is LEFT of $-15$, so $-51 < -15$. The statement $-15 < -51$ is FALSE."],["Negatif selalu lebih kecil dari positif: $-100 < 1$. BENAR.","A negative is always smaller than a positive: $-100 < 1$. TRUE."],["$-7$ ada di KANAN $-8$: $-7 > -8$. BENAR.","$-7$ is RIGHT of $-8$: $-7 > -8$. TRUE."]] },
+    { type:"mc", q:["Hasil dari $(-4) \\times 25$ adalah ...","The result of $(-4) \\times 25$ is ..."], opts:["$-100$","$100$","$-21$","$21$"], ans:0, calc:"(-4)*25",
+      exp:[["$4 \\times 25 = 100$.","$4 \\times 25 = 100$."],["Tanda berbeda → negatif. Jadi $-100$.","Different signs → negative. So $-100$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$(-56) \\div (-7) =$",ans:"8",calc:"(-56)/(-7)"}],
+      exp:[["$56 \\div 7 = 8$.","$56 \\div 7 = 8$."],["Tanda sama → positif. Jadi $8$.","Same signs → positive. So $8$."]] },
+    { type:"drag", q:["Kelompokkan berdasarkan hasilnya: positif, nol, atau negatif.","Group them by their result: positive, zero, or negative."], bins:[["POSITIF","POSITIVE"],["NOL ($0$)","ZERO ($0$)"],["NEGATIF","NEGATIVE"]],
+      items:[{t:"$-8 + 8$",b:1},{t:"$(-3) \\times (-9)$",b:0},{t:"$0 \\div (-4)$",b:1},{t:"$-14 \\div 2$",b:2},{t:"$6 - 11$",b:2},{t:"$-1 - (-6)$",b:0}],
+      exp:[["Positif: $(-3) \\times (-9) = 27$; $-1 - (-6) = -1 + 6 = 5$.","Positive: $(-3) \\times (-9) = 27$; $-1 - (-6) = -1 + 6 = 5$."],["Nol: $-8 + 8 = 0$; $0 \\div (-4) = 0$.","Zero: $-8 + 8 = 0$; $0 \\div (-4) = 0$."],["Negatif: $-14 \\div 2 = -7$; $6 - 11 = -5$.","Negative: $-14 \\div 2 = -7$; $6 - 11 = -5$."]] },
+    { type:"fill", q:["Hitunglah.","Calculate."], blanks:[{pre:"$-8 + 6 \\times (-2) - (-10) =$",ans:"-10",calc:"-8+6*(-2)-(-10)"}],
+      exp:[["Kali dulu: $6 \\times (-2) = -12$.","Multiply first: $6 \\times (-2) = -12$."],["Tulis ulang: $-8 + (-12) - (-10)$.","Rewrite: $-8 + (-12) - (-10)$."],["Kiri ke kanan: $-8 + (-12) = -20$; $-20 - (-10) = -20 + 10 = -10$.","Left to right: $-8 + (-12) = -20$; $-20 - (-10) = -20 + 10 = -10$."]] },
+    { type:"mc", q:["Hasil dari $(-5 + 9) \\times (-3 - 2)$ adalah ...","The result of $(-5 + 9) \\times (-3 - 2)$ is ..."], opts:["$-20$","$20$","$-10$","$10$"], ans:0, calc:"(-5+9)*(-3-2)",
+      exp:[["Kurung pertama: $-5 + 9 = 4$.","First brackets: $-5 + 9 = 4$."],["Kurung kedua: $-3 - 2 = -5$.","Second brackets: $-3 - 2 = -5$."],["$4 \\times (-5) = -20$.","$4 \\times (-5) = -20$."]] },
+    { type:"sort", dir:"asc", q:["Urutkan berdasarkan HASILNYA, dari yang TERKECIL (atas) ke yang TERBESAR (bawah).","Order by the RESULT, from the SMALLEST (top) to the GREATEST (bottom)."], items:["$(-2) \\times 6$","$-20 \\div 4$","$-7 + 7$","$(-3) \\times (-1)$"],
+      exp:[["Hitung semua: $(-2) \\times 6 = -12$; $-20 \\div 4 = -5$; $-7 + 7 = 0$; $(-3) \\times (-1) = 3$.","Calculate all: $(-2) \\times 6 = -12$; $-20 \\div 4 = -5$; $-7 + 7 = 0$; $(-3) \\times (-1) = 3$."],["$-12 < -5 < 0 < 3$","$-12 < -5 < 0 < 3$"]] },
+    { type:"mc", q:["Aturan ujian: benar $+4$, salah $-1$, tidak dijawab $0$. Dari $40$ soal, Doni menjawab $30$ benar, $6$ salah, dan $4$ tidak dijawab. Berapa skor Doni?","Exam rules: correct $+4$, wrong $-1$, not answered $0$. Out of $40$ questions, Doni got $30$ correct, $6$ wrong, and $4$ not answered. What is Doni's score?"],
+      opts:["$114$","$120$","$126$","$110$"], ans:0, calc:"30*4+6*(-1)+4*0",
+      exp:[["Benar: $30 \\times 4 = 120$.","Correct: $30 \\times 4 = 120$."],["Salah: $6 \\times (-1) = -6$. Tidak dijawab: $4 \\times 0 = 0$.","Wrong: $6 \\times (-1) = -6$. Not answered: $4 \\times 0 = 0$."],["Skor $= 120 + (-6) + 0 = 114$.","Score $= 120 + (-6) + 0 = 114$."]] }
+  ]}
+]};
+if(typeof module!=="undefined") module.exports={LESSON:LESSON,bi:bi,STEPS:STEPS};
+
+</script>
+<script>
+(function(){
+"use strict";
+var SECS = LESSON.sections;
+var main = document.getElementById("main"), nav = document.getElementById("nav");
+var built = {}, progress = {}, current = 0, uidc = 0;
+function uid(){ return "u"+(++uidc); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function range(n){ var a=[]; for(var i=0;i<n;i++) a.push(i); return a; }
+function el(html){ var d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstChild; }
+function renderMath(node){
+  if(window.renderMathInElement){
+    renderMathInElement(node,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","code","option","input"]});
+  }
+}
+function norm(s){ s=String(s).replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/^\+/,"").replace(",","."); return s; }
+function same(a,b){ var x=norm(a), y=norm(b); if(x==="" ) return false; if(!isNaN(Number(x)) && !isNaN(Number(y))) return Number(x)===Number(y); return x.toLowerCase()===y.toLowerCase(); }
+
+var TYPEINFO = {
+  mc:["🔘","Pilih SATU jawaban yang benar.","Choose ONE correct answer."],
+  multi:["☑️","Pilih SEMUA jawaban yang benar (bisa lebih dari satu).","Choose ALL correct answers (there can be more than one)."],
+  fill:["⌨️","Ketik jawabanmu di kotak. Untuk bilangan negatif, ketik tanda minus, contoh: -5","Type your answer in the box. For negative numbers, type a minus sign, e.g. -5"],
+  tf:["⚖️","Pilih BENAR atau SALAH untuk setiap pernyataan.","Choose TRUE or FALSE for each statement."],
+  sort:["↕️","Atur urutan dengan tombol ▲ ▼ (atau seret kartunya).","Arrange the order with the ▲ ▼ buttons (or drag the cards)."],
+  drag:["🧺","Klik sebuah kartu, lalu klik kotak tujuan. (Bisa juga diseret.)","Click a card, then click the target box. (You can also drag it.)"],
+  pair:["🔗","Klik kartu jawaban, lalu klik kotak kosong di sebelah soal yang cocok.","Click an answer card, then click the empty box next to the matching problem."]
+};
+var FB = {
+  ok:["✅ Benar! Kerja bagus.","Correct! Great work."],
+  bad:["❌ Belum tepat. Tidak apa-apa. Buka pembahasan, lalu coba lagi.","Not quite yet. That is okay. Open the solution, then try again."],
+  warn:["⚠️ Jawab semua bagian dulu, ya.","Please answer all parts first."]
+};
+
+/* ============ QUESTION BUILDER ============ */
+function buildQ(q, num, onResult){
+  var ti = TYPEINFO[q.type];
+  var box = el('<div class="q card"></div>');
+  box.innerHTML =
+    '<div class="q-head"><span class="q-num">'+num+'</span><div class="q-text">'+bi(q.q)+'</div></div>'+
+    '<div class="q-type"><span class="ic" aria-hidden="true">'+ti[0]+'</span><span>'+bi([ti[1],ti[2]])+'</span></div>'+
+    (q.fig||"")+'<div class="q-body"></div>'+
+    (q.hint?'<details class="hint"><summary>💡 <span>'+bi(["Petunjuk","Hint"])+'</span></summary><div>'+bi(q.hint)+'</div></details>':"")+
+    '<div class="q-actions"><button class="btn btn-primary b-check">✔ '+bi(["Periksa","Check"])+'</button><button class="btn b-reset">↺ '+bi(["Ulangi","Reset"])+'</button></div>'+
+    '<div class="fb" aria-live="polite"></div>'+
+    '<details class="sol"><summary>📘 <span>'+bi(["Lihat Pembahasan","See Solution"])+'</span></summary><div>'+STEPS(q.exp)+(q.expFig||"")+'</div></details>';
+  var body = box.querySelector(".q-body"), fb = box.querySelector(".fb");
+  var H = HANDLERS[q.type](q, body, box);
+  var api = { el:box, result:null };
+  function clearMarks(){ box.querySelectorAll(".good,.wrong").forEach(function(n){ n.classList.remove("good","wrong"); }); }
+  api.check = function(){
+    clearMarks();
+    var r = H.check();
+    fb.className = "fb "+(r===null?"warn":(r?"ok":"bad"));
+    fb.innerHTML = bi(r===null?FB.warn:(r?FB.ok:FB.bad));
+    api.result = r;
+    if(onResult) onResult(r);
+    return r;
+  };
+  api.reset = function(){ clearMarks(); H.reset(); fb.className="fb"; fb.innerHTML=""; api.result=null; if(onResult) onResult(null); renderMath(body); };
+  box.querySelector(".b-check").addEventListener("click", api.check);
+  box.querySelector(".b-reset").addEventListener("click", api.reset);
+  box.addEventListener("change", function(){ clearMarks(); fb.className="fb"; fb.innerHTML=""; });
+  return api;
+}
+
+var HANDLERS = {};
+/* ---- multiple choice / checkbox ---- */
+function choice(multi){
+  return function(q, body){
+    var name = uid();
+    var textOpts = q.opts.some(function(o){ return Array.isArray(o); });
+    function draw(){
+      var order = shuffle(range(q.opts.length));
+      body.innerHTML = '<div class="opts'+(textOpts?" one":"")+'">'+order.map(function(i,k){
+        return '<label class="opt"><input type="'+(multi?"checkbox":"radio")+'" name="'+name+'" value="'+i+'"><span class="opt-l">'+String.fromCharCode(65+k)+'</span><span class="opt-t">'+bi(q.opts[i])+'</span></label>';
+      }).join("")+'</div>';
+    }
+    draw();
+    return {
+      check:function(){
+        var ins=[].slice.call(body.querySelectorAll("input")), sel=ins.filter(function(i){return i.checked;}).map(function(i){return +i.value;});
+        if(!sel.length) return null;
+        ins.forEach(function(i){ if(i.checked){ var g = multi ? q.ans.indexOf(+i.value)>=0 : +i.value===q.ans; i.closest(".opt").classList.add(g?"good":"wrong"); } });
+        if(!multi) return sel[0]===q.ans;
+        return sel.length===q.ans.length && sel.every(function(v){ return q.ans.indexOf(v)>=0; });
+      },
+      reset:function(){ draw(); }
+    };
+  };
+}
+HANDLERS.mc = choice(false);
+HANDLERS.multi = choice(true);
+
+/* ---- fill in the blank ---- */
+HANDLERS.fill = function(q, body){
+  body.innerHTML = q.blanks.map(function(b,i){
+    return '<div class="blank"><span class="bl-pre">'+bi(b.pre)+'</span><input type="text" class="fill-in" autocomplete="off" spellcheck="false" aria-label="jawaban '+(i+1)+'"><span class="bl-post">'+(b.post?bi(b.post):"")+'</span></div>';
+  }).join("");
+  body.querySelectorAll(".fill-in").forEach(function(inp){
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); body.closest(".q").querySelector(".b-check").click(); } });
+  });
+  return {
+    check:function(){
+      var ins=[].slice.call(body.querySelectorAll(".fill-in"));
+      if(ins.some(function(i){ return norm(i.value)===""; })) return null;
+      var all=true;
+      ins.forEach(function(inp,i){ var g=same(inp.value,q.blanks[i].ans); inp.closest(".blank").classList.add(g?"good":"wrong"); if(!g) all=false; });
+      return all;
+    },
+    reset:function(){ body.querySelectorAll(".fill-in").forEach(function(i){ i.value=""; }); }
+  };
+};
+
+/* ---- true / false ---- */
+HANDLERS.tf = function(q, body){
+  var name = uid();
+  function draw(){
+    var order = shuffle(range(q.items.length));
+    body.innerHTML = order.map(function(i,k){
+      return '<div class="tf-row" data-i="'+i+'"><div class="tf-s"><b>'+(k+1)+'.</b> '+bi(q.items[i].s)+'</div><div class="tf-btns">'+
+        '<label class="tfb"><input type="radio" name="'+name+'_'+i+'" value="1">✔ '+bi(["Benar","True"])+'</label>'+
+        '<label class="tfb"><input type="radio" name="'+name+'_'+i+'" value="0">✖ '+bi(["Salah","False"])+'</label></div></div>';
+    }).join("");
+  }
+  draw();
+  return {
+    check:function(){
+      var rows=[].slice.call(body.querySelectorAll(".tf-row")), all=true;
+      for(var r=0;r<rows.length;r++){ if(!rows[r].querySelector("input:checked")) return null; }
+      rows.forEach(function(row){ var i=+row.dataset.i, v=row.querySelector("input:checked").value==="1", g=(v===q.items[i].a); row.classList.add(g?"good":"wrong"); if(!g) all=false; });
+      return all;
+    },
+    reset:function(){ draw(); }
+  };
+};
+
+/* ---- sorting ---- */
+HANDLERS.sort = function(q, body){
+  var dragEl=null;
+  function renumber(){ body.querySelectorAll(".s-pos").forEach(function(s,k){ s.textContent=k+1; }); }
+  function draw(){
+    var order = shuffle(range(q.items.length)), tries=0;
+    while(order.every(function(v,i){return v===i;}) && tries++<20) order=shuffle(order);
+    body.innerHTML = '<ul class="sortlist">'+order.map(function(i){
+      return '<li draggable="true" data-i="'+i+'"><span class="s-pos"></span><span class="s-txt">'+bi(q.items[i])+'</span>'+
+        '<button class="s-btn s-up" aria-label="naik / up">▲</button><button class="s-btn s-dn" aria-label="turun / down">▼</button></li>';
+    }).join("")+'</ul>';
+    renumber();
+  }
+  draw();
+  body.addEventListener("click",function(e){
+    var b=e.target.closest(".s-btn"); if(!b) return;
+    var li=b.closest("li"), ul=li.parentNode;
+    if(b.classList.contains("s-up") && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+    if(b.classList.contains("s-dn") && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+    renumber(); body.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  body.addEventListener("dragstart",function(e){ var li=e.target.closest("li"); if(!li) return; dragEl=li; li.classList.add("dragging"); try{e.dataTransfer.setData("text/plain","x");}catch(_){} });
+  body.addEventListener("dragend",function(){ if(dragEl) dragEl.classList.remove("dragging"); dragEl=null; renumber(); body.dispatchEvent(new Event("change",{bubbles:true})); });
+  body.addEventListener("dragover",function(e){
+    if(!dragEl) return; e.preventDefault();
+    var li=e.target.closest("li"); if(!li||li===dragEl) return;
+    var r=li.getBoundingClientRect(), after=(e.clientY-r.top)>r.height/2;
+    li.parentNode.insertBefore(dragEl, after?li.nextSibling:li);
+  });
+  return {
+    check:function(){
+      var lis=[].slice.call(body.querySelectorAll("li")), all=true;
+      lis.forEach(function(li,k){ var g=(+li.dataset.i===k); li.classList.add(g?"good":"wrong"); if(!g) all=false; });
+      return all;
+    },
+    reset:function(){ draw(); }
+  };
+};
+
+/* ---- drag & drop categories / pairing ---- */
+function bucket(isPair){
+  return function(q, body){
+    var items = isPair ? q.pairs.map(function(p,i){ return {t:p[1],b:i}; }) : q.items;
+    var bins = isPair ? q.pairs.map(function(p){ return p[0]; }) : q.bins;
+    var sel=null;
+    function draw(){
+      var io=shuffle(range(items.length)), bo=isPair?shuffle(range(bins.length)):range(bins.length);
+      var chips=io.map(function(i){ return '<button type="button" class="chip" draggable="true" data-i="'+i+'">'+bi(items[i].t)+'</button>'; }).join("");
+      var pool='<div class="pool"><div class="pool-lbl">🃏 '+bi(["Kartu jawaban","Answer cards"])+'</div><div class="chips zone-pool">'+chips+'</div></div>';
+      var zones = isPair
+        ? bo.map(function(b){ return '<div class="pair-row"><div class="pair-l">'+bi(bins[b])+'</div><div class="zone" tabindex="0" data-bin="'+b+'"></div></div>'; }).join("")
+        : '<div class="bins">'+bo.map(function(b){ return '<div class="bin"><div class="bin-h">'+bi(bins[b])+'</div><div class="zone" tabindex="0" data-bin="'+b+'"></div></div>'; }).join("")+'</div>';
+      body.innerHTML = pool + zones; sel=null;
+    }
+    draw();
+    function pool(){ return body.querySelector(".zone-pool"); }
+    function place(chip, zone){
+      if(isPair && zone!==pool()){ var ex=zone.querySelector(".chip"); if(ex && ex!==chip) pool().appendChild(ex); }
+      zone.appendChild(chip); if(sel) sel.classList.remove("sel"); sel=null;
+      body.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    body.addEventListener("click",function(e){
+      var chip=e.target.closest(".chip");
+      if(chip){ e.stopPropagation(); if(sel===chip){ chip.classList.remove("sel"); sel=null; return; } if(sel) sel.classList.remove("sel"); sel=chip; chip.classList.add("sel"); return; }
+      var zone=e.target.closest(".zone, .pool");
+      if(zone && sel){ place(sel, zone.classList.contains("pool")?pool():zone); }
+    });
+    body.addEventListener("keydown",function(e){ var z=e.target.closest(".zone"); if(z && (e.key==="Enter"||e.key===" ") && sel){ e.preventDefault(); place(sel,z); } });
+    body.addEventListener("dragstart",function(e){ var c=e.target.closest(".chip"); if(!c) return; if(sel) sel.classList.remove("sel"); sel=c; try{e.dataTransfer.setData("text/plain",c.dataset.i);}catch(_){} });
+    body.addEventListener("dragover",function(e){ var z=e.target.closest(".zone, .pool"); if(z&&sel){ e.preventDefault(); z.classList.add("over"); } });
+    body.addEventListener("dragleave",function(e){ var z=e.target.closest(".zone, .pool"); if(z) z.classList.remove("over"); });
+    body.addEventListener("drop",function(e){ var z=e.target.closest(".zone, .pool"); if(z&&sel){ e.preventDefault(); z.classList.remove("over"); place(sel, z.classList.contains("pool")?pool():z); } });
+    return {
+      check:function(){
+        if(pool().querySelector(".chip")) return null;
+        var all=true;
+        body.querySelectorAll(".zone .chip").forEach(function(c){ var g=(+c.closest(".zone").dataset.bin===items[+c.dataset.i].b); c.classList.add(g?"good":"wrong"); if(!g) all=false; });
+        return all;
+      },
+      reset:function(){ draw(); }
+    };
+  };
+}
+HANDLERS.drag = bucket(false);
+HANDLERS.pair = bucket(true);
+
+/* ============ NAV ============ */
+function navHTML(){
+  var h='<div class="nav-h">'+bi(["Jadwal Pelajaran","Lesson Schedule"])+'</div>';
+  SECS.forEach(function(s,i){
+    if(i===7) h+='<div class="nav-sep"></div><div class="nav-h">'+bi(["Latihan Unit Test","Unit Test Practice"])+'</div>';
+    h+='<button class="nav-item" data-i="'+i+'"><span class="nav-ic" aria-hidden="true">'+s.icon+'</span><span class="nav-txt">'+(s.time?'<span class="nav-time">'+s.time+'</span>':"")+'<span class="nav-sub">'+bi(s.nav)+'</span></span><span class="nav-badge" id="badge-'+s.key+'"></span></button>';
+  });
+  nav.innerHTML=h;
+  nav.addEventListener("click",function(e){ var b=e.target.closest(".nav-item"); if(b) show(+b.dataset.i); });
+}
+function setBadge(key,total){
+  var p=progress[key]||{}, n=0; for(var k in p) if(p[k]) n++;
+  var b=document.getElementById("badge-"+key); if(!b) return;
+  b.textContent = n? ("✓ "+n+"/"+total) : "";
+  b.classList.toggle("full", n===total);
+}
+function tracker(key,total,idx){ return function(r){ progress[key]=progress[key]||{}; progress[key][idx]=(r===true); setBadge(key,total); }; }
+
+/* ============ SECTIONS ============ */
+function headCard(s){
+  return '<div class="card"><div class="sec-head"><div class="sec-ic" aria-hidden="true">'+s.icon+'</div><div style="flex:1">'+
+    (s.time?'<span class="time-badge">⏱ '+s.time+'</span>':"")+'<h2>'+bi(s.title)+'</h2></div></div>'+
+    (s.goal?'<div class="goal"><b>🎯 '+bi(["Tujuan","Goal"])+'</b> '+bi(s.goal)+'</div>':"")+'</div>';
+}
+function navButtons(i){
+  var prev=SECS[i-1], next=SECS[i+1];
+  return '<div class="sec-nav">'+(prev?'<button class="btn go" data-go="'+(i-1)+'">◀ '+bi(["Sebelumnya","Previous"])+'</button>':'<span></span>')+
+    (next?'<button class="btn btn-primary go" data-go="'+(i+1)+'">'+bi(["Berikutnya","Next"])+' ▶</button>':'<span></span>')+'</div>';
+}
+function buildStandard(s,i,wrap){
+  wrap.insertAdjacentHTML("beforeend", headCard(s)+'<div class="card">'+H("📖","Penjelasan","Explanation")+s.explain+'</div>'+
+    '<h3 class="ex-title">✏️ '+bi(["Latihan ("+s.exercises.length+" soal)","Exercises ("+s.exercises.length+" questions)"])+'</h3>');
+  s.exercises.forEach(function(q,k){ wrap.appendChild(buildQ(q,k+1,tracker(s.key,s.exercises.length,k)).el); });
+  wrap.insertAdjacentHTML("beforeend", navButtons(i));
+}
+function buildTask(s,i,wrap){
+  wrap.insertAdjacentHTML("beforeend", headCard(s)+
+    '<div class="card">'+BOX("target","🎯",["Target: minimal 7 dari 10 benar","Target: at least 7 out of 10 correct"],
+      targetCard()+STEPS([["Kerjakan soal satu per satu, dari nomor 1 sampai 10.","Do the questions one by one, from number 1 to 10."],
+        ["Tekan “Periksa” di setiap soal, atau tekan “Periksa Semua” di bawah.","Press “Check” on each question, or press “Check All” at the bottom."],
+        ["Jika belum tepat, buka “Lihat Pembahasan”, lalu coba lagi.","If it is not correct yet, open “See Solution”, then try again."]]))+'</div>');
+  var apis=s.qs.map(function(q,k){ var a=buildQ(q,k+1,tracker(s.key,s.qs.length,k)); wrap.appendChild(a.el); return a; });
+  var res=el('<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary b-all">✔ '+bi(["Periksa Semua","Check All"])+'</button><button class="btn b-allreset">↺ '+bi(["Ulangi Semua","Reset All"])+'</button></div><div class="result"><div class="target-dots res-dots"></div><div class="res-msg"></div></div></div>');
+  wrap.appendChild(res);
+  res.querySelector(".b-all").addEventListener("click",function(){
+    var score=0, dots="";
+    apis.forEach(function(a,k){ var r=a.check(); if(r) score++; dots+='<span class="dot '+(r?"dot-on":"dot-bad")+'">'+(k+1)+'</span>'; });
+    var box=res.querySelector(".result"); box.classList.add("show");
+    box.querySelector(".res-dots").innerHTML=dots;
+    box.querySelector(".res-msg").innerHTML = (score>=7
+      ? bi(["🎉 Skor kamu "+score+"/10. Target tercapai! Hebat!","🎉 Your score is "+score+"/10. Target reached! Great job!"])
+      : bi(["💪 Skor kamu "+score+"/10. Target 7. Buka pembahasan soal yang merah, lalu coba lagi.","💪 Your score is "+score+"/10. The target is 7. Open the solutions for the red questions, then try again."]));
+    box.querySelector(".res-msg").style.color = score>=7 ? "var(--ok)" : "var(--warn)";
+  });
+  res.querySelector(".b-allreset").addEventListener("click",function(){ apis.forEach(function(a){ a.reset(); }); res.querySelector(".result").classList.remove("show"); });
+  wrap.insertAdjacentHTML("beforeend", navButtons(i));
+}
+function buildConsol(s,i,wrap){
+  wrap.insertAdjacentHTML("beforeend", headCard(s));
+  // key points
+  wrap.insertAdjacentHTML("beforeend",'<div class="card">'+H("⭐","Poin Penting","Key Points")+'<div class="pt-list">'+
+    s.points.map(function(p){ return '<div class="pt"><div class="pt-ic" aria-hidden="true">'+p[0]+'</div><div>'+bi(p[1])+'</div></div>'; }).join("")+'</div></div>');
+  // reflection
+  var fname=uid();
+  wrap.insertAdjacentHTML("beforeend",'<div class="card">'+H("🪞","Pertanyaan Refleksi","Reflection Questions")+
+    P("Bagaimana perasaanmu tentang materi hari ini? Pilih satu.","How do you feel about today's lesson? Choose one.")+
+    '<div class="feel">'+
+      '<label><input type="radio" name="'+fname+'"><span class="em">😀</span>'+bi(["Saya paham","I understand"])+'</label>'+
+      '<label><input type="radio" name="'+fname+'"><span class="em">🙂</span>'+bi(["Sebagian besar paham","I mostly understand"])+'</label>'+
+      '<label><input type="radio" name="'+fname+'"><span class="em">😐</span>'+bi(["Masih bingung","I am still confused"])+'</label></div>'+
+    s.reflect.map(function(r,k){ return '<div style="margin-top:12px"><b>'+(k+1)+'.</b> '+bi(r)+'<textarea aria-label="refleksi '+(k+1)+'" placeholder="Tulis jawabanmu di sini... / Write your answer here..."></textarea></div>'; }).join("")+'</div>');
+  // exit ticket
+  wrap.insertAdjacentHTML("beforeend",'<h3 class="ex-title">🎫 '+bi(["Exit Ticket (3 soal)","Exit Ticket (3 questions)"])+'</h3>');
+  var apis=s.exit.map(function(q,k){ var a=buildQ(q,k+1,tracker(s.key,s.exit.length,k)); wrap.appendChild(a.el); return a; });
+  var et=el('<div class="card"><button class="btn btn-primary b-et">✔ '+bi(["Periksa Exit Ticket","Check Exit Ticket"])+'</button><div class="rec"></div></div>');
+  wrap.appendChild(et);
+  et.querySelector(".b-et").addEventListener("click",function(){
+    var sc=0; apis.forEach(function(a){ if(a.check()) sc++; });
+    var msg = sc===3 ? ["🎉 Skor "+sc+"/3. Kamu siap! Lanjutkan ke Task 1 sampai Task 5.","🎉 Score "+sc+"/3. You are ready! Continue to Task 1 to Task 5."]
+      : sc===2 ? ["👍 Skor "+sc+"/3. Baca lagi pembahasan soal yang salah, lalu kerjakan Task 1 dan Task 2.","👍 Score "+sc+"/3. Read the solution for the wrong question again, then do Task 1 and Task 2."]
+      : ["💪 Skor "+sc+"/3. Ulangi Latihan Terbimbing bersama tutor, lalu kerjakan Task 1.","💪 Score "+sc+"/3. Repeat the Guided Practice with your tutor, then do Task 1."];
+    var r=et.querySelector(".rec"); r.innerHTML='<div class="box box-'+(sc===3?"target":"warn")+'"><b>'+bi(msg)+'</b></div>'; renderMath(r);
+  });
+  // follow up
+  var f='<div class="card">'+H("🔁","Latihan Lanjutan (Follow-Up Practice)","Follow-Up Practice")+
+    TABLE([["Skor Exit Ticket","Exit Ticket score"],["Yang harus dilakukan","What to do"]],[
+      ["$3/3$",["Kerjakan Task 1 – Task 5. Target minimal 7 benar di setiap task.","Do Task 1 – Task 5. Target: at least 7 correct in every task."]],
+      ["$2/3$",["Baca ulang Poin Penting, lalu kerjakan Task 1 dan Task 2.","Re-read the Key Points, then do Task 1 and Task 2."]],
+      ["$0/3$ – $1/3$",["Ulangi Latihan Terbimbing bersama tutor, lalu kerjakan Task 1.","Repeat the Guided Practice with your tutor, then do Task 1."]]])+
+    P("Coba 4 soal tambahan ini. Tulis jawabanmu di kertas, lalu buka kunci jawabannya.","Try these 4 extra questions. Write your answers on paper, then open the answer key.")+
+    s.follow.map(function(x,k){ return '<div class="box box-ex"><div class="box-t"><span class="ic">'+(k+1)+'.</span><span>'+(Array.isArray(x.q)?bi(x.q):bi(["Hitunglah "+x.q+".","Calculate "+x.q+"."]))+'</span></div>'+
+      '<details class="sol"><summary>📘 <span>'+bi(["Lihat Jawaban","See Answer"])+'</span></summary><div>'+STEPS(x.steps)+'<b>'+bi(["Jawaban: "+x.ans,"Answer: "+x.ans])+'</b></div></details></div>'; }).join("")+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+[7,8,9,10,11].map(function(t){ return '<button class="btn go" data-go="'+t+'">📝 '+SECS[t].nav[0]+'</button>'; }).join("")+'</div></div>';
+  wrap.insertAdjacentHTML("beforeend", f+navButtons(i));
+}
+
+function nowNext(i){
+  var nx=SECS[i+1];
+  return '<div class="nownext"><div class="nn nn-now"><span class="nn-lbl">'+bi(["Sekarang","Now"])+'</span><span>'+SECS[i].icon+' '+bi(SECS[i].nav)+'</span></div>'+
+    '<div class="nn"><span class="nn-lbl">'+bi(["Berikutnya","Next"])+'</span><span>'+(nx?nx.icon+" "+bi(nx.nav):"🎉 "+bi(["Selesai!","Finished!"]))+'</span></div></div>';
+}
+function show(i){
+  current=i;
+  main.querySelectorAll(".sec").forEach(function(n){ n.hidden=true; });
+  if(!built[i]){
+    var s=SECS[i], wrap=document.createElement("div"); wrap.className="sec";
+    wrap.innerHTML=nowNext(i);
+    if(s.task) buildTask(s,i,wrap); else if(s.custom==="consol") buildConsol(s,i,wrap); else buildStandard(s,i,wrap);
+    main.appendChild(wrap); renderMath(wrap); built[i]=wrap;
+    wrap.addEventListener("click",function(e){ var g=e.target.closest(".go"); if(g) show(+g.dataset.go); });
+  }
+  built[i].hidden=false;
+  nav.querySelectorAll(".nav-item").forEach(function(b){ b.classList.toggle("active", +b.dataset.i===i); if(+b.dataset.i===i) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+
+/* ============ HEADER CONTROLS ============ */
+function setupHeader(){
+  var lang=document.getElementById("btnLang"), on=true;
+  lang.addEventListener("click",function(){
+    on=!on; document.body.classList.toggle("no-en",!on);
+    lang.classList.toggle("btn-on",on); lang.classList.toggle("btn-off",!on); lang.setAttribute("aria-pressed",on);
+    document.getElementById("langTxt").textContent = on ? "Terjemahan: AKTIF / Translation: ON" : "Terjemahan: MATI / Translation: OFF";
+  });
+  var sizes=[["S",16],["M",18],["L",20],["XL",22]], si=1;
+  document.getElementById("btnFont").addEventListener("click",function(){
+    si=(si+1)%sizes.length; document.documentElement.style.setProperty("--fs",sizes[si][1]+"px"); document.getElementById("fontLbl").textContent=sizes[si][0];
+  });
+  function openM(id){ document.getElementById(id).classList.add("open"); var b=document.querySelector("#"+id+" [data-close]"); if(b) b.focus(); }
+  document.getElementById("btnRules").addEventListener("click",function(){ openM("mRules"); });
+  document.getElementById("btnBreak").addEventListener("click",function(){ openM("mBreak"); });
+  document.querySelectorAll(".modal-bg").forEach(function(m){
+    m.addEventListener("click",function(e){ if(e.target===m || e.target.closest("[data-close]")) m.classList.remove("open"); });
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") document.querySelectorAll(".modal-bg.open").forEach(function(m){ m.classList.remove("open"); }); });
+  var tmr=null;
+  document.getElementById("btnTimer").addEventListener("click",function(){
+    var left=60, t=document.getElementById("timer"); clearInterval(tmr); t.textContent="1:00";
+    tmr=setInterval(function(){ left--; t.textContent="0:"+(left<10?"0":"")+left; if(left<=0){ clearInterval(tmr); t.textContent="✔"; } },1000);
+  });
+}
+
+function init(){ navHTML(); setupHeader(); show(0); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+
+</script>
+</body>
+</html>
