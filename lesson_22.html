@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengenal Pecahan dan Bilangan Rasional | Math Tutoring by Deni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --ink:#24323b; --muted:#5b6b78; --line:#d5dde3;
+  --pri:#3b6e8f; --pri-soft:#e6eff5; --teal:#4f9d9a; --teal-soft:#e5f3f2;
+  --ok:#2e7d32; --ok-soft:#e8f5e9; --warn:#a35f00; --warn-soft:#fff3df;
+  --sel:#fbe9a6; --fs:18px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;line-height:1.6}
+button{font-family:inherit;font-size:.9rem;cursor:pointer}
+.en{display:block;font-style:italic;font-size:.85em;color:var(--muted);font-weight:400}
+.en-i{font-style:italic;color:inherit;opacity:.85;font-weight:400}
+.en-fixed{display:block;font-style:italic;font-size:.85em;color:var(--muted)}
+body.no-en .en, body.no-en .en-i{display:none !important}
+
+/* HEADER */
+header{background:#fff;border-bottom:3px solid var(--pri);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{font-weight:700;font-size:1.15rem;color:var(--pri)}
+.topic{font-size:.95rem}
+.topic .en-fixed{font-size:.85rem}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--pri);background:#fff;color:var(--pri);padding:8px 14px;border-radius:10px;font-weight:700}
+.btn:hover{background:var(--pri-soft)}
+.btn.solid{background:var(--pri);color:#fff}
+.btn.solid:hover{background:#2f5b77}
+.btn.small{padding:5px 10px;font-size:.8rem}
+.btn:focus-visible, .nav a:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+
+/* LAYOUT 1:3 */
+.wrap{display:grid;grid-template-columns:1fr 3fr;gap:20px;padding:20px;max-width:1500px;margin:0 auto}
+nav.nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;align-self:start;position:sticky;top:96px;max-height:calc(100vh - 115px);overflow:auto}
+.nav h4{margin:4px 8px 8px;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.nav a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;border:2px solid transparent;margin-bottom:4px}
+.nav a:hover{background:var(--pri-soft)}
+.nav a.active{background:var(--pri-soft);border-color:var(--pri)}
+.nav a.done .nicon{background:var(--ok);color:#fff}
+.nicon{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.nlabel{font-size:.88rem;line-height:1.3;font-weight:700}
+.nlabel .en{font-size:.78rem}
+.ntime{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
+.nav hr{border:0;border-top:1px dashed var(--line);margin:10px 4px}
+main{min-width:0}
+.sec{display:none}
+.sec.show{display:block}
+
+/* CARDS */
+.sec-head{background:var(--pri);color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:16px}
+.sec-head h2{margin:0;font-size:1.35rem}
+.sec-head .en{color:#dbe8f1}
+.time{display:inline-block;background:#fff;color:var(--pri);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin:0 0 10px;color:var(--pri);font-size:1.1rem}
+.card h3 .en{font-size:.82em}
+.plan{background:#fffdf4;border-color:#ecdca0}
+.plan ol{margin:6px 0 0;padding-left:24px}
+.plan li{margin-bottom:6px}
+.box{border-radius:12px;padding:12px 16px;margin:10px 0}
+.box.def{background:var(--teal-soft);border-left:6px solid var(--teal)}
+.box.formula{background:#f1eefb;border-left:6px solid #6a5acd}
+.box.tip{background:#fff6e3;border-left:6px solid #e0a030}
+.box.ex{background:#f7f9fb;border:1px dashed #b8c6d1}
+.box h4{margin:0 0 6px}
+.steps{counter-reset:st;list-style:none;padding:0;margin:8px 0}
+.steps>li{counter-increment:st;position:relative;padding:8px 10px 8px 48px;margin-bottom:8px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.steps>li::before{content:counter(st);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.ans{display:inline-block;background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:8px;padding:2px 10px;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.fig{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:120px;text-align:center}
+.fig .cap{font-size:.85rem;max-width:220px}
+.figq{margin:8px 0}
+svg{display:block;max-width:100%;height:auto}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0}
+.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+.tb th{background:var(--pri-soft)}
+.big{font-size:1.25rem}
+
+/* QUESTIONS */
+.qhdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+.qhdr h3{margin:0;color:var(--pri)}
+.q{border-left:6px solid var(--teal)}
+.q-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.q-num{background:var(--teal);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.q-type{background:var(--pri-soft);color:var(--pri);border-radius:8px;padding:2px 10px;font-size:.8rem}
+.q-text{font-size:1.02rem;margin-bottom:6px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts.figs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--pri)}
+.opt input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--pri)}
+.opt.picked{border-color:var(--pri);background:var(--pri-soft)}
+.opt .ol{font-weight:700;color:var(--muted)}
+.fillline{margin:10px 0;font-size:1.05rem}
+.fillline input{width:90px;font-size:1.05rem;padding:6px 8px;border:2px solid var(--pri);border-radius:8px;text-align:center;font-family:inherit;margin:0 4px}
+.fillline input.bad{border-color:var(--warn);background:var(--warn-soft)}
+.fillline input.good{border-color:var(--ok);background:var(--ok-soft)}
+.sortlist{list-style:none;padding:0;margin:10px 0;max-width:560px}
+.sortlist li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.sortlist .pos{width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 28px}
+.sortlist .itm{flex:1}
+.sortlist button{border:2px solid var(--pri);background:#fff;color:var(--pri);border-radius:8px;width:36px;height:32px;font-weight:700}
+.pairwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+.pcol h5{margin:0 0 6px;color:var(--muted);font-size:.85rem}
+.pitem{border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px}
+.pitem.sel{border-color:#d9a400;background:var(--sel)}
+.pitem .slot{margin-left:auto;min-width:70px;min-height:34px;border:2px dashed #9fb3c2;border-radius:8px;padding:2px 8px;display:flex;align-items:center;justify-content:center;background:#fafcfd}
+.pitem.r.used{opacity:.45}
+.badge{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:.75rem;align-items:center;justify-content:center;flex:0 0 24px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed #9fb3c2;border-radius:12px;min-height:56px;background:#fafcfd;margin:8px 0}
+.chip{padding:6px 12px;border:2px solid var(--pri);border-radius:10px;background:#fff;cursor:grab;user-select:none}
+.chip.sel{background:var(--sel);border-color:#d9a400}
+.zones{display:grid;gap:10px;margin:10px 0}
+.zone{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.drop{min-width:110px;min-height:44px;border:2px dashed var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px;background:var(--teal-soft)}
+.drop.over{background:var(--sel)}
+.drop.bad{border-color:var(--warn);background:var(--warn-soft)}
+.drop.good{border-color:var(--ok);background:var(--ok-soft)}
+.q-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fb{margin-top:10px;border-radius:10px;padding:0;font-weight:700}
+.fb.ok{background:var(--ok-soft);color:var(--ok);padding:10px 14px}
+.fb.no{background:var(--warn-soft);color:var(--warn);padding:10px 14px}
+details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+details summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--pri);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";display:inline-block;margin-right:8px;font-size:.75em;transition:none}
+details[open] summary::before{content:"▼"}
+details .dbody{padding:4px 16px 14px}
+details.hint summary{color:#9a6a00}
+.score{background:#fff;border:2px solid var(--pri);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px;display:none}
+.score.show{display:block}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px}
+.reflect-q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.emo{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.emo button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}
+.emo button.on{border-color:var(--pri);background:var(--pri-soft)}
+textarea{width:100%;min-height:60px;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:8px;margin-top:6px}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(20,30,40,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px 24px;border-top:6px solid var(--pri)}
+.modal h3{margin-top:0;color:var(--pri)}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rule .ri{font-size:1.5rem;flex:0 0 36px;text-align:center}
+.calm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:12px 0}
+.calm-steps div{background:var(--teal-soft);border-radius:12px;padding:10px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav.nav{position:static;max-height:none}
+  header{position:static}
+  .pairwrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">Math Tutoring by Deni</div>
+    <div class="topic"><b>Topik:</b> Mengenal Pecahan dan Bilangan Rasional
+      <span class="en-fixed"><b>Topic:</b> Getting to Know Fractions and Rational Numbers</span></div>
+  </div>
+  <div class="hdr-btns">
+    <button class="btn" id="btnFsm" title="Perkecil huruf / Smaller text">A−</button>
+    <button class="btn" id="btnFsp" title="Perbesar huruf / Larger text">A+</button>
+    <button class="btn" id="btnTr" aria-pressed="true">🌐 Terjemahan: AKTIF <span class="en-i">(Translation: ON)</span></button>
+    <button class="btn solid" id="btnRules">📋 Class rules</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="nav" id="nav">
+    <h4>Jadwal Belajar <span class="en-i">/ Lesson Schedule</span></h4>
+    <a href="#s1" data-s="s1"><span class="nicon">1</span><span class="nlabel">Pemanasan: Review Spiral<span class="en">Spiral Review Warm-up</span><span class="ntime">00:00 – 00:10</span></span></a>
+    <a href="#s2" data-s="s2"><span class="nicon">2</span><span class="nlabel">Pengenalan &amp; Kehidupan Sehari-hari<span class="en">Introduction &amp; Real-World Connection</span><span class="ntime">00:10 – 00:15</span></span></a>
+    <a href="#s3" data-s="s3"><span class="nicon">3</span><span class="nlabel">Mengingat Materi Sebelumnya<span class="en">Review of Prior Knowledge</span><span class="ntime">00:15 – 00:20</span></span></a>
+    <a href="#s4" data-s="s4"><span class="nicon">4</span><span class="nlabel">Pengenalan Masalah<span class="en">Problem Introduction</span><span class="ntime">00:20 – 00:25</span></span></a>
+    <a href="#s5" data-s="s5"><span class="nicon">5</span><span class="nlabel">Latihan Terbimbing<span class="en">Guided Practice</span><span class="ntime">00:25 – 00:40</span></span></a>
+    <a href="#s6" data-s="s6"><span class="nicon">6</span><span class="nlabel">Latihan Mandiri<span class="en">Independent Practice</span><span class="ntime">00:40 – 00:55</span></span></a>
+    <a href="#s7" data-s="s7"><span class="nicon">7</span><span class="nlabel">Penguatan &amp; Refleksi<span class="en">Consolidation &amp; Reflection</span><span class="ntime">00:55 – 01:00</span></span></a>
+    <hr>
+    <h4>Tugas <span class="en-i">/ Tasks</span></h4>
+    <a href="#t1" data-s="t1"><span class="nicon">T1</span><span class="nlabel">Tugas 1: Pembilang &amp; Penyebut<span class="en">Task 1: Numerator &amp; Denominator</span></span></a>
+    <a href="#t2" data-s="t2"><span class="nicon">T2</span><span class="nlabel">Tugas 2: Membaca Pecahan dari Gambar<span class="en">Task 2: Reading Fractions from Pictures</span></span></a>
+    <a href="#t3" data-s="t3"><span class="nicon">T3</span><span class="nlabel">Tugas 3: Arti ½, ¼, ¾<span class="en">Task 3: Meaning of ½, ¼, ¾</span></span></a>
+    <a href="#t4" data-s="t4"><span class="nicon">T4</span><span class="nlabel">Tugas 4: Pecahan dari Banyak Benda<span class="en">Task 4: Fractions of a Quantity</span></span></a>
+    <a href="#t5" data-s="t5"><span class="nicon">T5</span><span class="nlabel">Tugas 5: Soal Cerita<span class="en">Task 5: Word Problems</span></span></a>
+    <hr>
+    <button class="btn small" id="btnCalm" style="width:100%">🌿 Istirahat Sejenak <span class="en-i">(Calm Break)</span></button>
+  </nav>
+
+  <main id="main">
+
+<!-- ===================== S1 ===================== -->
+<section class="sec" id="s1">
+  <div class="sec-head"><span class="time">⏱ 00:00 – 00:10</span>
+    <h2>Pemanasan: Review Spiral<span class="en">Spiral Review Warm-up</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Melihat bentuk yang dibagi <b>sama besar</b> dan yang <b>tidak sama besar</b>.<span class="en">Look at shapes divided into <b>equal</b> parts and <b>unequal</b> parts.</span></li>
+      <li>Menghitung banyak bagian.<span class="en">Count the number of parts.</span></li>
+      <li>Membagi rata dengan pembagian.<span class="en">Share equally using division.</span></li>
+      <li>Mengerjakan 5 soal latihan.<span class="en">Do 5 practice questions.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>① Bagian yang Sama Besar<span class="en">Equal Parts</span></h3>
+    <div class="box def">Sebuah benda <b>dibagi sama besar</b> jika <b>semua bagian ukurannya sama</b>.<span class="en">A shape is <b>divided equally</b> when <b>all parts are the same size</b>.</span></div>
+    <div class="row">
+      <div class="fig" data-fig="bar:4:0"><span class="cap">✔ Sama besar (4 bagian)<span class="en">✔ Equal (4 parts)</span></span></div>
+      <div class="fig" data-fig="ubar:1-2-1:"><span class="cap">✘ Tidak sama besar<span class="en">✘ Not equal</span></span></div>
+      <div class="fig" data-fig="pie:4:0"><span class="cap">✔ Sama besar (4 bagian)<span class="en">✔ Equal (4 parts)</span></span></div>
+      <div class="fig" data-fig="upie:60-120-180:"><span class="cap">✘ Tidak sama besar<span class="en">✘ Not equal</span></span></div>
+    </div>
+  </div>
+
+  <div class="card"><h3>② Menghitung Banyak Bagian<span class="en">Counting the Parts</span></h3>
+    <p>Tunjuk setiap bagian dengan jari, lalu hitung: 1, 2, 3, … sampai habis.<span class="en">Point to each part with your finger, then count: 1, 2, 3, … until all parts are counted.</span></p>
+  </div>
+
+  <div class="card"><h3>③ Membagi Rata<span class="en">Sharing Equally</span></h3>
+    <p>Membagi rata artinya setiap orang mendapat <b>jumlah yang sama</b>. Kita memakai <b>pembagian</b>.<span class="en">Sharing equally means everyone gets the <b>same amount</b>. We use <b>division</b>.</span></p>
+    <div class="box formula"><h4>Rumus <span class="en-i">/ Formula</span></h4>
+      \[\text{bagian tiap orang} = \text{banyak benda} : \text{banyak orang}\]
+      <span class="en">\[\text{share per person} = \text{number of objects} : \text{number of people}\]</span>
+      Cek dengan perkalian: \(\text{hasil} \times \text{banyak orang} = \text{banyak benda}\)
+      <span class="en">Check with multiplication: \(\text{result} \times \text{number of people} = \text{number of objects}\)</span>
+    </div>
+  </div>
+
+  <div class="card"><h3>✏️ Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+    <div class="box ex"><h4>Contoh 1 <span class="en-i">/ Example 1</span></h4>
+      <p>Apakah persegi panjang ini dibagi sama besar?<span class="en">Is this rectangle divided equally?</span></p>
+      <div class="fig" data-fig="bar:3:0"></div>
+      <ol class="steps">
+        <li>Lihat setiap bagian.<span class="en">Look at each part.</span></li>
+        <li>Bandingkan ukurannya. Ketiga bagian sama lebar.<span class="en">Compare the sizes. All three parts have the same width.</span></li>
+        <li>Kesimpulan: <span class="ans">Ya, sama besar</span><span class="en">Conclusion: Yes, the parts are equal.</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2 <span class="en-i">/ Example 2</span></h4>
+      <p>Lingkaran ini dibagi menjadi berapa bagian sama besar?<span class="en">Into how many equal parts is this circle divided?</span></p>
+      <div class="fig" data-fig="pie:6:0"></div>
+      <ol class="steps">
+        <li>Tunjuk bagian pertama, hitung "1".<span class="en">Point to the first part, count "1".</span></li>
+        <li>Lanjutkan searah jarum jam: 2, 3, 4, 5, 6.<span class="en">Continue clockwise: 2, 3, 4, 5, 6.</span></li>
+        <li>Jawaban: <span class="ans">6 bagian</span><span class="en">Answer: 6 parts.</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3 <span class="en-i">/ Example 3</span></h4>
+      <p>12 permen dibagi rata untuk 4 anak. Berapa permen untuk setiap anak?<span class="en">12 candies are shared equally among 4 children. How many candies does each child get?</span></p>
+      <ol class="steps">
+        <li>Banyak benda = 12, banyak orang = 4.<span class="en">Number of objects = 12, number of people = 4.</span></li>
+        <li>Bagi: \(12 : 4 = 3\)<span class="en">Divide: \(12 : 4 = 3\)</span></li>
+        <li>Cek: \(3 \times 4 = 12\) ✔<span class="en">Check: \(3 \times 4 = 12\) ✔</span></li>
+        <li>Jawaban: <span class="ans">3 permen</span><span class="en">Answer: 3 candies.</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 4 <span class="en-i">/ Example 4</span></h4>
+      <p>Berapa hasil \(8 : 2\)?<span class="en">What is \(8 : 2\)?</span></p>
+      <ol class="steps">
+        <li>Cari bilangan yang jika dikali 2 hasilnya 8.<span class="en">Find the number that gives 8 when multiplied by 2.</span></li>
+        <li>\(4 \times 2 = 8\), jadi \(8 : 2 = 4\).<span class="en">\(4 \times 2 = 8\), so \(8 : 2 = 4\).</span></li>
+        <li>Jawaban: <span class="ans">4</span><span class="en">Answer: 4</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan (5 soal)<span class="en">Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s1" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S2 ===================== -->
+<section class="sec" id="s2">
+  <div class="sec-head"><span class="time">⏱ 00:10 – 00:15</span>
+    <h2>Pengenalan &amp; Kehidupan Sehari-hari<span class="en">Introduction &amp; Real-World Connection</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Melihat pecahan pada makanan dan benda sehari-hari.<span class="en">See fractions in food and everyday objects.</span></li>
+      <li>Belajar menulis dan membaca pecahan.<span class="en">Learn to write and read fractions.</span></li>
+      <li>Mengenal bilangan rasional.<span class="en">Get to know rational numbers.</span></li>
+      <li>Mengerjakan 5 soal latihan.<span class="en">Do 5 practice questions.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>🍕 Pecahan di Sekitar Kita<span class="en">Fractions Around Us</span></h3>
+    <div class="row">
+      <div class="fig" data-fig="pie:4:1:pz"><span class="cap">Pizza dipotong 4 sama besar. Dimakan 1 potong → \(\frac{1}{4}\)<span class="en">A pizza cut into 4 equal slices. 1 slice eaten → \(\frac{1}{4}\)</span></span></div>
+      <div class="fig" data-fig="bar:2:1:pz"><span class="cap">Roti dibagi 2 sama besar. Diambil 1 → \(\frac{1}{2}\)<span class="en">Bread cut into 2 equal parts. 1 taken → \(\frac{1}{2}\)</span></span></div>
+      <div class="fig" data-fig="bar:4:3:ch"><span class="cap">Cokelat 4 kotak. Dimakan 3 kotak → \(\frac{3}{4}\)<span class="en">A chocolate bar with 4 pieces. 3 eaten → \(\frac{3}{4}\)</span></span></div>
+      <div class="fig" data-fig="vbar:2:1:w"><span class="cap">Gelas terisi setengah → \(\frac{1}{2}\)<span class="en">A glass half full → \(\frac{1}{2}\)</span></span></div>
+    </div>
+  </div>
+
+  <div class="card"><h3>📘 Apa itu Pecahan?<span class="en">What is a Fraction?</span></h3>
+    <div class="box def"><b>Pecahan</b> adalah bilangan yang menunjukkan <b>bagian dari satu keseluruhan</b> yang sudah <b>dibagi sama besar</b>.<span class="en">A <b>fraction</b> is a number that shows <b>part of a whole</b> that has been <b>divided into equal parts</b>.</span></div>
+    <div class="box formula"><h4>Bentuk pecahan <span class="en-i">/ Fraction form</span></h4>
+      \[\frac{a}{b} = \frac{\text{bagian yang diambil}}{\text{banyak semua bagian}}\]
+      <span class="en">\[\frac{a}{b} = \frac{\text{parts taken}}{\text{total number of parts}}\]</span>
+    </div>
+    <table class="tb">
+      <tr><th>Pecahan<span class="en">Fraction</span></th><th>Cara membaca<span class="en">How to read</span></th><th>Gambar<span class="en">Picture</span></th></tr>
+      <tr><td class="big">\(\frac{1}{2}\)</td><td>satu per dua / <b>setengah</b><span class="en">one half</span></td><td><div class="fig" data-fig="pie:2:1"></div></td></tr>
+      <tr><td class="big">\(\frac{1}{4}\)</td><td>satu per empat / <b>seperempat</b><span class="en">one quarter (one fourth)</span></td><td><div class="fig" data-fig="pie:4:1"></div></td></tr>
+      <tr><td class="big">\(\frac{3}{4}\)</td><td>tiga per empat / <b>tiga perempat</b><span class="en">three quarters (three fourths)</span></td><td><div class="fig" data-fig="pie:4:3"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h3>🔢 Apa itu Bilangan Rasional?<span class="en">What is a Rational Number?</span></h3>
+    <div class="box def"><b>Bilangan rasional</b> adalah bilangan yang <b>dapat ditulis</b> dalam bentuk \(\frac{a}{b}\), dengan \(a\) dan \(b\) bilangan bulat dan \(b \neq 0\) (penyebut <b>tidak boleh nol</b>).<span class="en">A <b>rational number</b> is a number that <b>can be written</b> as \(\frac{a}{b}\), where \(a\) and \(b\) are integers and \(b \neq 0\) (the bottom number <b>cannot be zero</b>).</span></div>
+    <ul>
+      <li>\(\frac{1}{2}, \frac{1}{4}, \frac{3}{4}\) → bilangan rasional ✔<span class="en">rational numbers ✔</span></li>
+      <li>\(5 = \frac{5}{1}\) → bilangan rasional ✔ (bilangan bulat juga rasional)<span class="en">rational number ✔ (whole numbers are rational too)</span></li>
+      <li>\(\frac{7}{0}\) → <b>bukan</b> bilangan rasional ✘, karena penyebutnya 0.<span class="en"><b>not</b> a rational number ✘, because the bottom number is 0.</span></li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>✏️ Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+    <div class="box ex"><h4>Contoh 1 <span class="en-i">/ Example 1</span></h4>
+      <p>Kue dipotong 4 sama besar. Ani makan 1 potong. Pecahan kue yang dimakan Ani?<span class="en">A cake is cut into 4 equal pieces. Ani eats 1 piece. What fraction of the cake did Ani eat?</span></p>
+      <div class="fig" data-fig="pie:4:1:pz"></div>
+      <ol class="steps">
+        <li>Banyak semua potongan = 4 (ditulis di <b>bawah</b>).<span class="en">Total pieces = 4 (written at the <b>bottom</b>).</span></li>
+        <li>Potongan yang dimakan = 1 (ditulis di <b>atas</b>).<span class="en">Pieces eaten = 1 (written at the <b>top</b>).</span></li>
+        <li>Jawaban: <span class="ans">\(\frac{1}{4}\)</span><span class="en">Answer: \(\frac{1}{4}\)</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2 <span class="en-i">/ Example 2</span></h4>
+      <p>Cokelat batang punya 4 kotak sama besar. Budi makan 3 kotak. Tulis pecahannya.<span class="en">A chocolate bar has 4 equal pieces. Budi eats 3 pieces. Write the fraction.</span></p>
+      <div class="fig" data-fig="bar:4:3:ch"></div>
+      <ol class="steps">
+        <li>Semua kotak = 4 → angka bawah.<span class="en">All pieces = 4 → bottom number.</span></li>
+        <li>Kotak dimakan = 3 → angka atas.<span class="en">Pieces eaten = 3 → top number.</span></li>
+        <li>Jawaban: <span class="ans">\(\frac{3}{4}\)</span> dibaca "tiga perempat".<span class="en">Answer: \(\frac{3}{4}\), read as "three quarters".</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3 <span class="en-i">/ Example 3</span></h4>
+      <p>Apakah \(\frac{2}{3}\) bilangan rasional? Apakah \(\frac{4}{0}\) bilangan rasional?<span class="en">Is \(\frac{2}{3}\) a rational number? Is \(\frac{4}{0}\) a rational number?</span></p>
+      <ol class="steps">
+        <li>Lihat penyebut (angka bawah). Pada \(\frac{2}{3}\) penyebutnya 3, bukan 0 → <b>rasional</b> ✔<span class="en">Look at the bottom number. In \(\frac{2}{3}\) it is 3, not 0 → <b>rational</b> ✔</span></li>
+        <li>Pada \(\frac{4}{0}\) penyebutnya 0 → <b>bukan rasional</b> ✘<span class="en">In \(\frac{4}{0}\) the bottom number is 0 → <b>not rational</b> ✘</span></li>
+        <li>Bilangan bulat seperti 6 juga rasional, karena \(6 = \frac{6}{1}\).<span class="en">A whole number like 6 is also rational, because \(6 = \frac{6}{1}\).</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan (5 soal)<span class="en">Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s2" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S3 ===================== -->
+<section class="sec" id="s3">
+  <div class="sec-head"><span class="time">⏱ 00:15 – 00:20</span>
+    <h2>Mengingat Materi Sebelumnya<span class="en">Review of Prior Knowledge</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Menghitung semua bagian dan bagian yang berwarna.<span class="en">Count all parts and the coloured parts.</span></li>
+      <li>Mengenal "satu utuh".<span class="en">Learn about "one whole".</span></li>
+      <li>Mengulang pembagian dan perkalian.<span class="en">Review division and multiplication.</span></li>
+      <li>Mengerjakan 5 soal latihan.<span class="en">Do 5 practice questions.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>① Bagian Berwarna dan Semua Bagian<span class="en">Coloured Parts and All Parts</span></h3>
+    <div class="row">
+      <div class="fig" data-fig="bar:4:3"><span class="cap">Semua bagian = 4<br>Bagian berwarna = 3<span class="en">All parts = 4<br>Coloured parts = 3</span></span></div>
+      <div class="fig" data-fig="pie:6:2"><span class="cap">Semua bagian = 6<br>Bagian berwarna = 2<span class="en">All parts = 6<br>Coloured parts = 2</span></span></div>
+    </div>
+    <div class="box tip">💡 Hitung <b>semua</b> bagian dulu (berwarna + putih). Lalu hitung bagian <b>berwarna</b> saja.<span class="en">💡 Count <b>all</b> parts first (coloured + white). Then count only the <b>coloured</b> parts.</span></div>
+  </div>
+
+  <div class="card"><h3>② Satu Utuh<span class="en">One Whole</span></h3>
+    <p>Jika <b>semua</b> bagian diwarnai, kita mendapat <b>satu utuh</b>.<span class="en">If <b>all</b> parts are coloured, we have <b>one whole</b>.</span></p>
+    <div class="row">
+      <div class="fig" data-fig="pie:2:2"><span class="cap">\(\frac{2}{2} = 1\)</span></div>
+      <div class="fig" data-fig="bar:4:4"><span class="cap">\(\frac{4}{4} = 1\)</span></div>
+    </div>
+  </div>
+
+  <div class="card"><h3>③ Pembagian dan Perkalian<span class="en">Division and Multiplication</span></h3>
+    <p>Pembagian dan perkalian adalah "pasangan".<span class="en">Division and multiplication are "partners".</span></p>
+    <div class="box formula">\[12 : 4 = 3 \quad\Longleftrightarrow\quad 3 \times 4 = 12\]</div>
+  </div>
+
+  <div class="card"><h3>✏️ Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+    <div class="box ex"><h4>Contoh 1 <span class="en-i">/ Example 1</span></h4>
+      <p>Berapa banyak semua bagian dan bagian berwarna?<span class="en">How many parts are there in total, and how many are coloured?</span></p>
+      <div class="fig" data-fig="pie:5:3"></div>
+      <ol class="steps">
+        <li>Hitung semua bagian: 1, 2, 3, 4, 5 → <b>5</b>.<span class="en">Count all parts: 1, 2, 3, 4, 5 → <b>5</b>.</span></li>
+        <li>Hitung bagian berwarna: 1, 2, 3 → <b>3</b>.<span class="en">Count coloured parts: 1, 2, 3 → <b>3</b>.</span></li>
+        <li>Jawaban: <span class="ans">semua = 5, berwarna = 3</span><span class="en">Answer: all = 5, coloured = 3</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2 <span class="en-i">/ Example 2</span></h4>
+      <p>Semua bagian lingkaran ini berwarna. Berapa nilainya?<span class="en">All parts of this circle are coloured. What is its value?</span></p>
+      <div class="fig" data-fig="pie:3:3"></div>
+      <ol class="steps">
+        <li>Semua bagian = 3, berwarna = 3 → \(\frac{3}{3}\).<span class="en">All parts = 3, coloured = 3 → \(\frac{3}{3}\).</span></li>
+        <li>Semua bagian berwarna artinya satu utuh: \(\frac{3}{3} = 1\).<span class="en">All parts coloured means one whole: \(\frac{3}{3} = 1\).</span></li>
+        <li>Jawaban: <span class="ans">1 (satu utuh)</span><span class="en">Answer: 1 (one whole)</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3 <span class="en-i">/ Example 3</span></h4>
+      <p>Hitung \(20 : 4\) dan \(5 \times 3\).<span class="en">Calculate \(20 : 4\) and \(5 \times 3\).</span></p>
+      <ol class="steps">
+        <li>\(20 : 4 = 5\), karena \(5 \times 4 = 20\).<span class="en">\(20 : 4 = 5\), because \(5 \times 4 = 20\).</span></li>
+        <li>\(5 \times 3 = 5 + 5 + 5 = 15\).<span class="en">\(5 \times 3 = 5 + 5 + 5 = 15\).</span></li>
+        <li>Jawaban: <span class="ans">5 dan 15</span><span class="en">Answer: 5 and 15</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 4 <span class="en-i">/ Example 4</span></h4>
+      <p>Urutkan hasilnya dari yang terkecil: \(8 : 2\), \(2 : 2\), \(6 : 2\).<span class="en">Order the results from smallest: \(8 : 2\), \(2 : 2\), \(6 : 2\).</span></p>
+      <ol class="steps">
+        <li>Hitung dulu: \(8 : 2 = 4\), \(2 : 2 = 1\), \(6 : 2 = 3\).<span class="en">Calculate first: \(8 : 2 = 4\), \(2 : 2 = 1\), \(6 : 2 = 3\).</span></li>
+        <li>Urutkan hasil: 1, 3, 4.<span class="en">Order the results: 1, 3, 4.</span></li>
+        <li>Jawaban: <span class="ans">\(2 : 2,\; 6 : 2,\; 8 : 2\)</span><span class="en">Answer: \(2 : 2,\; 6 : 2,\; 8 : 2\)</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan (5 soal)<span class="en">Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s3" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S4 ===================== -->
+<section class="sec" id="s4">
+  <div class="sec-head"><span class="time">⏱ 00:20 – 00:25</span>
+    <h2>Pengenalan Masalah: Pembilang dan Penyebut<span class="en">Problem Introduction: Numerator and Denominator</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Membaca sebuah masalah tentang pita.<span class="en">Read a problem about a ribbon.</span></li>
+      <li>Mengenal <b>pembilang</b> dan <b>penyebut</b>.<span class="en">Learn the <b>numerator</b> and the <b>denominator</b>.</span></li>
+      <li>Mengerjakan 5 soal latihan.<span class="en">Do 5 practice questions.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>❓ Masalah<span class="en">The Problem</span></h3>
+    <p>Dina punya pita yang dibagi menjadi 5 bagian sama besar. Dina mewarnai 3 bagian. Bagaimana cara menulis bagian berwarna sebagai pecahan?<span class="en">Dina has a ribbon divided into 5 equal parts. Dina colours 3 parts. How do we write the coloured part as a fraction?</span></p>
+    <div class="fig" data-fig="bar:5:3"></div>
+    <ol class="steps">
+      <li>Hitung semua bagian: <b>5</b> → ini <b>penyebut</b> (bawah).<span class="en">Count all parts: <b>5</b> → this is the <b>denominator</b> (bottom).</span></li>
+      <li>Hitung bagian berwarna: <b>3</b> → ini <b>pembilang</b> (atas).<span class="en">Count the coloured parts: <b>3</b> → this is the <b>numerator</b> (top).</span></li>
+      <li>Tulis pecahan: <span class="ans">\(\frac{3}{5}\)</span> dibaca "tiga per lima".<span class="en">Write the fraction: \(\frac{3}{5}\), read as "three fifths".</span></li>
+    </ol>
+  </div>
+
+  <div class="card"><h3>📘 Bagian-Bagian Pecahan<span class="en">Parts of a Fraction</span></h3>
+    <div class="row" style="align-items:center">
+      <div class="fig" data-fig="fracparts"></div>
+      <div style="flex:1;min-width:240px">
+        <div class="box def"><b>Pembilang</b> = angka di <b>atas</b> garis. Menunjukkan <b>banyak bagian yang diambil / diwarnai</b>.<span class="en"><b>Numerator</b> = the number <b>above</b> the line. It shows <b>how many parts are taken / coloured</b>.</span></div>
+        <div class="box def"><b>Penyebut</b> = angka di <b>bawah</b> garis. Menunjukkan <b>banyak semua bagian yang sama besar</b>.<span class="en"><b>Denominator</b> = the number <b>below</b> the line. It shows <b>how many equal parts there are in total</b>.</span></div>
+        <div class="box def"><b>Garis pecahan</b> = garis di tengah. Artinya "dibagi".<span class="en"><b>Fraction bar</b> = the line in the middle. It means "divided by".</span></div>
+      </div>
+    </div>
+    <div class="box formula"><h4>Rumus <span class="en-i">/ Formula</span></h4>
+      \[\frac{\text{pembilang}}{\text{penyebut}} = \frac{\text{bagian yang diambil}}{\text{banyak semua bagian}}\]
+      <span class="en">\[\frac{\text{numerator}}{\text{denominator}} = \frac{\text{parts taken}}{\text{total equal parts}}\]</span>
+    </div>
+    <div class="box tip">💡 Cara mengingat: <b>Pe-NYE-but</b> di ba-<b>wah</b> → "di bawah = dasar = semua bagian". <b>Pem-BILANG</b> di atas → "bilang berapa yang diambil".<span class="en">💡 Memory tip: the <b>D</b>enominator is <b>D</b>own (bottom). The numerator tells the "number taken".</span></div>
+  </div>
+
+  <div class="card"><h3>✏️ Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+    <div class="box ex"><h4>Contoh 1 <span class="en-i">/ Example 1</span></h4>
+      <p>Tentukan pembilang dan penyebut dari \(\frac{4}{9}\).<span class="en">Find the numerator and denominator of \(\frac{4}{9}\).</span></p>
+      <ol class="steps">
+        <li>Angka di atas garis = 4 → <b>pembilang</b>.<span class="en">Number above the line = 4 → <b>numerator</b>.</span></li>
+        <li>Angka di bawah garis = 9 → <b>penyebut</b>.<span class="en">Number below the line = 9 → <b>denominator</b>.</span></li>
+        <li>Jawaban: <span class="ans">pembilang 4, penyebut 9</span><span class="en">Answer: numerator 4, denominator 9</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2 <span class="en-i">/ Example 2</span></h4>
+      <p>Tulis pecahan bagian berwarna, lalu sebutkan pembilang dan penyebutnya.<span class="en">Write the fraction of the coloured part, then name its numerator and denominator.</span></p>
+      <div class="fig" data-fig="pie:6:1"></div>
+      <ol class="steps">
+        <li>Semua bagian = 6 → penyebut = 6.<span class="en">All parts = 6 → denominator = 6.</span></li>
+        <li>Bagian berwarna = 1 → pembilang = 1.<span class="en">Coloured parts = 1 → numerator = 1.</span></li>
+        <li>Jawaban: <span class="ans">\(\frac{1}{6}\)</span><span class="en">Answer: \(\frac{1}{6}\)</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3 <span class="en-i">/ Example 3</span></h4>
+      <p>Benar atau salah: "Pembilang adalah banyak semua bagian."<span class="en">True or false: "The numerator is the total number of parts."</span></p>
+      <ol class="steps">
+        <li>Ingat: banyak <b>semua</b> bagian = <b>penyebut</b>.<span class="en">Remember: the <b>total</b> number of parts = the <b>denominator</b>.</span></li>
+        <li>Pembilang = bagian yang diambil.<span class="en">Numerator = parts taken.</span></li>
+        <li>Jawaban: <span class="ans">Salah</span><span class="en">Answer: False</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan (5 soal)<span class="en">Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s4" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S5 ===================== -->
+<section class="sec" id="s5">
+  <div class="sec-head"><span class="time">⏱ 00:25 – 00:40</span>
+    <h2>Latihan Terbimbing: Arti ½, ¼, dan ¾<span class="en">Guided Practice: Meaning of ½, ¼, and ¾</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Memahami arti \(\frac{1}{2}\), \(\frac{1}{4}\), \(\frac{3}{4}\) dengan gambar.<span class="en">Understand the meaning of \(\frac{1}{2}\), \(\frac{1}{4}\), \(\frac{3}{4}\) with pictures.</span></li>
+      <li>Mencari pecahan dari banyak benda.<span class="en">Find a fraction of a number of objects.</span></li>
+      <li>Mengerjakan 5 soal dengan bantuan petunjuk.<span class="en">Do 5 questions with hints.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>① Arti \(\frac{1}{2}\), \(\frac{1}{4}\), \(\frac{3}{4}\)<span class="en">Meaning of \(\frac{1}{2}\), \(\frac{1}{4}\), \(\frac{3}{4}\)</span></h3>
+    <table class="tb">
+      <tr><th>Pecahan<span class="en">Fraction</span></th><th>Gambar<span class="en">Picture</span></th><th>Artinya<span class="en">Meaning</span></th></tr>
+      <tr><td class="big">\(\frac{1}{2}\)<br><small>setengah</small></td><td><div class="row"><div class="fig" data-fig="pie:2:1"></div><div class="fig" data-fig="bar:2:1"></div></div></td>
+        <td>Satu utuh dibagi menjadi <b>2</b> bagian sama besar, diambil <b>1</b> bagian.<span class="en">One whole divided into <b>2</b> equal parts, <b>1</b> part taken.</span></td></tr>
+      <tr><td class="big">\(\frac{1}{4}\)<br><small>seperempat</small></td><td><div class="row"><div class="fig" data-fig="pie:4:1"></div><div class="fig" data-fig="bar:4:1"></div></div></td>
+        <td>Satu utuh dibagi menjadi <b>4</b> bagian sama besar, diambil <b>1</b> bagian.<span class="en">One whole divided into <b>4</b> equal parts, <b>1</b> part taken.</span></td></tr>
+      <tr><td class="big">\(\frac{3}{4}\)<br><small>tiga perempat</small></td><td><div class="row"><div class="fig" data-fig="pie:4:3"></div><div class="fig" data-fig="bar:4:3"></div></div></td>
+        <td>Satu utuh dibagi menjadi <b>4</b> bagian sama besar, diambil <b>3</b> bagian.<br>\(\frac{3}{4} = \frac{1}{4} + \frac{1}{4} + \frac{1}{4}\)<span class="en">One whole divided into <b>4</b> equal parts, <b>3</b> parts taken.</span></td></tr>
+    </table>
+    <div class="box tip">💡 \(\frac{1}{2}\) sama besar dengan \(\frac{2}{4}\). Lihat: 2 dari 4 kotak sama dengan setengah.<span class="en">💡 \(\frac{1}{2}\) is the same amount as \(\frac{2}{4}\). Look: 2 out of 4 boxes equals one half.</span>
+      <div class="row" style="margin-top:8px"><div class="fig" data-fig="bar:2:1"><span class="cap">\(\frac{1}{2}\)</span></div><div class="fig" data-fig="bar:4:2"><span class="cap">\(\frac{2}{4}\)</span></div></div></div>
+  </div>
+
+  <div class="card"><h3>② Pecahan dari Banyak Benda<span class="en">Fraction of a Number of Objects</span></h3>
+    <div class="box formula"><h4>Rumus <span class="en-i">/ Formula</span></h4>
+      \[\frac{a}{b} \text{ dari } n = (n : b) \times a\]
+      <span class="en">\[\frac{a}{b} \text{ of } n = (n : b) \times a\]</span>
+      Langkah 1: bagi dengan <b>penyebut</b>. Langkah 2: kali dengan <b>pembilang</b>.<span class="en">Step 1: divide by the <b>denominator</b>. Step 2: multiply by the <b>numerator</b>.</span>
+    </div>
+    <div class="box ex"><h4>Contoh 1: \(\frac{1}{2}\) dari 8 <span class="en-i">/ Example 1: \(\frac{1}{2}\) of 8</span></h4>
+      <div class="fig" data-fig="set:8:4:c"></div>
+      <ol class="steps">
+        <li>Bagi 8 benda menjadi 2 kelompok sama: \(8 : 2 = 4\).<span class="en">Split 8 objects into 2 equal groups: \(8 : 2 = 4\).</span></li>
+        <li>Ambil 1 kelompok: \(4 \times 1 = 4\).<span class="en">Take 1 group: \(4 \times 1 = 4\).</span></li>
+        <li>Jawaban: <span class="ans">4</span><span class="en">Answer: 4</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2: \(\frac{1}{4}\) dari 8 <span class="en-i">/ Example 2: \(\frac{1}{4}\) of 8</span></h4>
+      <div class="fig" data-fig="set:8:2:c"></div>
+      <ol class="steps">
+        <li>Bagi 8 menjadi 4 kelompok sama: \(8 : 4 = 2\).<span class="en">Split 8 into 4 equal groups: \(8 : 4 = 2\).</span></li>
+        <li>Ambil 1 kelompok: \(2 \times 1 = 2\).<span class="en">Take 1 group: \(2 \times 1 = 2\).</span></li>
+        <li>Jawaban: <span class="ans">2</span><span class="en">Answer: 2</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3: \(\frac{3}{4}\) dari 12 <span class="en-i">/ Example 3: \(\frac{3}{4}\) of 12</span></h4>
+      <div class="fig" data-fig="set:12:9:c"></div>
+      <ol class="steps">
+        <li>Bagi dengan penyebut: \(12 : 4 = 3\). (Ini \(\frac{1}{4}\) dari 12.)<span class="en">Divide by the denominator: \(12 : 4 = 3\). (This is \(\frac{1}{4}\) of 12.)</span></li>
+        <li>Kali dengan pembilang: \(3 \times 3 = 9\).<span class="en">Multiply by the numerator: \(3 \times 3 = 9\).</span></li>
+        <li>Jawaban: <span class="ans">9</span><span class="en">Answer: 9</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 4: Memilih gambar \(\frac{1}{4}\) <span class="en-i">/ Example 4: Choosing the picture of \(\frac{1}{4}\)</span></h4>
+      <div class="row"><div class="fig" data-fig="bar:4:1"><span class="cap">✔</span></div><div class="fig" data-fig="bar:3:1"><span class="cap">✘</span></div><div class="fig" data-fig="ubar:1-3:0"><span class="cap">✘</span></div></div>
+      <ol class="steps">
+        <li>Cek penyebut: harus ada <b>4</b> bagian.<span class="en">Check the denominator: there must be <b>4</b> parts.</span></li>
+        <li>Cek bagian <b>sama besar</b>.<span class="en">Check that the parts are <b>equal</b>.</span></li>
+        <li>Cek pembilang: <b>1</b> bagian berwarna. Gambar pertama benar.<span class="en">Check the numerator: <b>1</b> coloured part. The first picture is correct.</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan Terbimbing (5 soal)<span class="en">Guided Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s5" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S6 ===================== -->
+<section class="sec" id="s6">
+  <div class="sec-head"><span class="time">⏱ 00:40 – 00:55</span>
+    <h2>Latihan Mandiri<span class="en">Independent Practice</span></h2></div>
+
+  <div class="card plan"><h3>🗂️ Yang akan kita lakukan<span class="en">What we will do</span></h3>
+    <ol>
+      <li>Mengingat strategi 3 langkah.<span class="en">Remember the 3-step strategy.</span></li>
+      <li>Membandingkan \(\frac{1}{4}\), \(\frac{1}{2}\), \(\frac{3}{4}\).<span class="en">Compare \(\frac{1}{4}\), \(\frac{1}{2}\), \(\frac{3}{4}\).</span></li>
+      <li>Mengerjakan 5 soal sendiri.<span class="en">Do 5 questions on your own.</span></li>
+    </ol></div>
+
+  <div class="card"><h3>🧭 Strategi 3 Langkah<span class="en">3-Step Strategy</span></h3>
+    <ol class="steps">
+      <li><b>Hitung semua bagian</b> → penyebut.<span class="en"><b>Count all parts</b> → denominator.</span></li>
+      <li><b>Hitung bagian yang diambil</b> → pembilang.<span class="en"><b>Count the parts taken</b> → numerator.</span></li>
+      <li><b>Tulis</b> \(\frac{\text{pembilang}}{\text{penyebut}}\).<span class="en"><b>Write</b> \(\frac{\text{numerator}}{\text{denominator}}\).</span></li>
+    </ol></div>
+
+  <div class="card"><h3>⚖️ Membandingkan Pecahan<span class="en">Comparing Fractions</span></h3>
+    <div class="row">
+      <div class="fig" data-fig="bar:4:1"><span class="cap">\(\frac{1}{4}\) = 1 kotak<span class="en">1 box</span></span></div>
+      <div class="fig" data-fig="bar:4:2"><span class="cap">\(\frac{1}{2} = \frac{2}{4}\) = 2 kotak<span class="en">2 boxes</span></span></div>
+      <div class="fig" data-fig="bar:4:3"><span class="cap">\(\frac{3}{4}\) = 3 kotak<span class="en">3 boxes</span></span></div>
+    </div>
+    <div class="box formula">\[\frac{1}{4} < \frac{1}{2} < \frac{3}{4} < 1\]
+      Makin banyak kotak berwarna, makin besar pecahannya.<span class="en">The more boxes coloured, the bigger the fraction.</span></div>
+    <h3 style="margin-top:14px">📏 Pecahan pada Garis Bilangan<span class="en">Fractions on a Number Line</span></h3>
+    <div class="fig" data-fig="nlfull"></div>
+    <p>Jarak 0 ke 1 dibagi 4 bagian sama besar. Tanda pertama = \(\frac{1}{4}\), tanda kedua = \(\frac{2}{4} = \frac{1}{2}\), tanda ketiga = \(\frac{3}{4}\).<span class="en">The distance from 0 to 1 is split into 4 equal parts. First mark = \(\frac{1}{4}\), second mark = \(\frac{2}{4} = \frac{1}{2}\), third mark = \(\frac{3}{4}\).</span></p>
+  </div>
+
+  <div class="card"><h3>✏️ Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+    <div class="box ex"><h4>Contoh 1: Sisa <span class="en-i">/ Example 1: What is left</span></h4>
+      <p>Roti dipotong 4 sama besar. Dimakan 1 potong. Berapa pecahan roti yang tersisa?<span class="en">Bread is cut into 4 equal pieces. 1 piece is eaten. What fraction of the bread is left?</span></p>
+      <div class="fig" data-fig="pie:4:1:pz"></div>
+      <ol class="steps">
+        <li>Semua potong = 4. Dimakan = 1.<span class="en">All pieces = 4. Eaten = 1.</span></li>
+        <li>Sisa potong: \(4 - 1 = 3\).<span class="en">Pieces left: \(4 - 1 = 3\).</span></li>
+        <li>Sisa = \(\frac{3}{4}\). (Cek: \(\frac{4}{4} - \frac{1}{4} = \frac{3}{4}\))<span class="en">Left = \(\frac{3}{4}\). (Check: \(\frac{4}{4} - \frac{1}{4} = \frac{3}{4}\))</span></li>
+        <li>Jawaban: <span class="ans">\(\frac{3}{4}\)</span><span class="en">Answer: \(\frac{3}{4}\)</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 2: Soal cerita <span class="en-i">/ Example 2: Word problem</span></h4>
+      <p>Ibu punya 12 kue. \(\frac{3}{4}\) kue diberikan ke tetangga. Berapa kue yang diberikan?<span class="en">Mother has 12 cakes. She gives \(\frac{3}{4}\) of the cakes to the neighbours. How many cakes does she give?</span></p>
+      <ol class="steps">
+        <li>Bagi dengan penyebut: \(12 : 4 = 3\).<span class="en">Divide by the denominator: \(12 : 4 = 3\).</span></li>
+        <li>Kali dengan pembilang: \(3 \times 3 = 9\).<span class="en">Multiply by the numerator: \(3 \times 3 = 9\).</span></li>
+        <li>Jawaban: <span class="ans">9 kue</span><span class="en">Answer: 9 cakes</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 3: Mengurutkan <span class="en-i">/ Example 3: Ordering</span></h4>
+      <p>Urutkan dari terkecil: \(\frac{3}{4}, \frac{1}{4}, \frac{1}{2}\).<span class="en">Order from smallest: \(\frac{3}{4}, \frac{1}{4}, \frac{1}{2}\).</span></p>
+      <ol class="steps">
+        <li>Ubah \(\frac{1}{2}\) menjadi per empat: \(\frac{1}{2} = \frac{2}{4}\).<span class="en">Change \(\frac{1}{2}\) into fourths: \(\frac{1}{2} = \frac{2}{4}\).</span></li>
+        <li>Bandingkan pembilang (penyebut sama 4): 1, 2, 3.<span class="en">Compare numerators (same denominator 4): 1, 2, 3.</span></li>
+        <li>Jawaban: <span class="ans">\(\frac{1}{4}, \frac{1}{2}, \frac{3}{4}\)</span><span class="en">Answer: \(\frac{1}{4}, \frac{1}{2}, \frac{3}{4}\)</span></li>
+      </ol></div>
+    <div class="box ex"><h4>Contoh 4: Mencocokkan gambar <span class="en-i">/ Example 4: Matching pictures</span></h4>
+      <p>Gambar mana yang menunjukkan \(\frac{1}{2}\)?<span class="en">Which pictures show \(\frac{1}{2}\)?</span></p>
+      <div class="row"><div class="fig" data-fig="pie:2:1"><span class="cap">✔ \(\frac{1}{2}\)</span></div><div class="fig" data-fig="bar:4:2"><span class="cap">✔ \(\frac{2}{4} = \frac{1}{2}\)</span></div><div class="fig" data-fig="pie:4:1"><span class="cap">✘ \(\frac{1}{4}\)</span></div></div>
+      <ol class="steps">
+        <li>Tulis pecahan setiap gambar.<span class="en">Write the fraction for each picture.</span></li>
+        <li>Pilih yang nilainya setengah (berwarna tepat separuh).<span class="en">Choose those equal to one half (exactly half is coloured).</span></li>
+      </ol></div>
+  </div>
+
+  <div class="qhdr"><h3>📝 Latihan Mandiri (5 soal)<span class="en">Independent Exercises (5 questions)</span></h3></div>
+  <div class="qset" data-set="s6" data-kind="ex"></div>
+</section>
+
+<!-- ===================== S7 ===================== -->
+<section class="sec" id="s7">
+  <div class="sec-head"><span class="time">⏱ 00:55 – 01:00</span>
+    <h2>Penguatan &amp; Refleksi<span class="en">Consolidation &amp; Reflection</span></h2></div>
+
+  <div class="card"><h3>⭐ Poin Penting<span class="en">Key Points</span></h3>
+    <ol class="steps">
+      <li>Pecahan menunjukkan bagian dari satu utuh yang dibagi <b>sama besar</b>.<span class="en">A fraction shows part of a whole divided into <b>equal parts</b>.</span></li>
+      <li>\(\frac{a}{b}\): <b>pembilang</b> \(a\) di atas = bagian yang diambil; <b>penyebut</b> \(b\) di bawah = banyak semua bagian.<span class="en">\(\frac{a}{b}\): the <b>numerator</b> \(a\) on top = parts taken; the <b>denominator</b> \(b\) at the bottom = total number of parts.</span></li>
+      <li>\(\frac{1}{2}\) = 1 dari 2 bagian; \(\frac{1}{4}\) = 1 dari 4 bagian; \(\frac{3}{4}\) = 3 dari 4 bagian.<span class="en">\(\frac{1}{2}\) = 1 of 2 parts; \(\frac{1}{4}\) = 1 of 4 parts; \(\frac{3}{4}\) = 3 of 4 parts.</span></li>
+      <li>\(\frac{1}{4} < \frac{1}{2} < \frac{3}{4}\), dan \(\frac{1}{2} = \frac{2}{4}\).<span class="en">\(\frac{1}{4} < \frac{1}{2} < \frac{3}{4}\), and \(\frac{1}{2} = \frac{2}{4}\).</span></li>
+      <li>\(\frac{a}{b}\) dari \(n = (n : b) \times a\).<span class="en">\(\frac{a}{b}\) of \(n = (n : b) \times a\).</span></li>
+      <li>Bilangan rasional dapat ditulis \(\frac{a}{b}\) dengan \(b \neq 0\).<span class="en">A rational number can be written as \(\frac{a}{b}\) with \(b \neq 0\).</span></li>
+    </ol></div>
+
+  <div class="card"><h3>💭 Pertanyaan Refleksi<span class="en">Reflection Questions</span></h3>
+    <p>Pilih wajah yang sesuai, lalu tulis jawabanmu jika mau.<span class="en">Choose the face that fits, then write your answer if you want.</span></p>
+    <div id="reflect"></div>
+  </div>
+
+  <div class="card"><h3>🎟️ Exit Ticket<span class="en">Exit Ticket</span></h3>
+    <p>Jawab 3 soal ini sebelum kelas selesai.<span class="en">Answer these 3 questions before class ends.</span></p>
+  </div>
+  <div class="qset" data-set="x" data-kind="ex"></div>
+
+  <div class="card"><h3>🏠 Latihan Lanjutan (di rumah)<span class="en">Follow-Up Practice (at home)</span></h3>
+    <div id="follow"></div>
+  </div>
+</section>
+
+<!-- ===================== TASKS ===================== -->
+<section class="sec" id="t1"><div class="sec-head"><span class="time">📋 10 soal</span><h2>Tugas 1: Pembilang dan Penyebut<span class="en">Task 1: Numerator and Denominator</span></h2></div>
+  <div class="card plan">Ingat: pembilang di <b>atas</b> (bagian diambil), penyebut di <b>bawah</b> (semua bagian).<span class="en">Remember: numerator on <b>top</b> (parts taken), denominator at the <b>bottom</b> (all parts).</span></div>
+  <div class="qset" data-set="t1" data-kind="task"></div></section>
+<section class="sec" id="t2"><div class="sec-head"><span class="time">📋 10 soal</span><h2>Tugas 2: Membaca Pecahan dari Gambar<span class="en">Task 2: Reading Fractions from Pictures</span></h2></div>
+  <div class="card plan">Hitung semua bagian (penyebut), lalu hitung bagian berwarna (pembilang).<span class="en">Count all parts (denominator), then count the coloured parts (numerator).</span></div>
+  <div class="qset" data-set="t2" data-kind="task"></div></section>
+<section class="sec" id="t3"><div class="sec-head"><span class="time">📋 10 soal</span><h2>Tugas 3: Arti ½, ¼, dan ¾<span class="en">Task 3: Meaning of ½, ¼, and ¾</span></h2></div>
+  <div class="card plan">\(\frac{1}{2}\) = 1 dari 2, \(\frac{1}{4}\) = 1 dari 4, \(\frac{3}{4}\) = 3 dari 4 bagian sama besar.<span class="en">\(\frac{1}{2}\) = 1 of 2, \(\frac{1}{4}\) = 1 of 4, \(\frac{3}{4}\) = 3 of 4 equal parts.</span></div>
+  <div class="qset" data-set="t3" data-kind="task"></div></section>
+<section class="sec" id="t4"><div class="sec-head"><span class="time">📋 10 soal</span><h2>Tugas 4: Pecahan dari Banyak Benda<span class="en">Task 4: Fractions of a Quantity</span></h2></div>
+  <div class="card plan">\(\frac{a}{b}\) dari \(n = (n : b) \times a\)<span class="en">\(\frac{a}{b}\) of \(n = (n : b) \times a\)</span></div>
+  <div class="qset" data-set="t4" data-kind="task"></div></section>
+<section class="sec" id="t5"><div class="sec-head"><span class="time">📋 10 soal</span><h2>Tugas 5: Soal Cerita<span class="en">Task 5: Word Problems</span></h2></div>
+  <div class="card plan">Baca pelan-pelan. Cari angka penting. Pakai strategi 3 langkah.<span class="en">Read slowly. Find the important numbers. Use the 3-step strategy.</span></div>
+  <div class="qset" data-set="t5" data-kind="task"></div></section>
+
+  <div class="navbtns">
+    <button class="btn" id="prevBtn">◀ Sebelumnya <span class="en-i">/ Previous</span></button>
+    <button class="btn solid" id="nextBtn">Berikutnya <span class="en-i">/ Next</span> ▶</button>
+  </div>
+  </main>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="mRules" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>📋 Class Rules <span style="font-weight:400">/ Aturan Kelas</span></h3>
+    <div class="rule"><span class="ri">🗣️</span><div><b>Berbicara secara bergantian.</b><span class="en-fixed">Take turns when speaking.</span></div></div>
+    <div class="rule"><span class="ri">🙋</span><div><b>Meminta izin jika ingin meninggalkan kelas.</b><span class="en-fixed">Ask for permission if you want to leave the class.</span></div></div>
+    <div class="rule"><span class="ri">🎥</span><div><b>Menyalakan microphone dan camera jika diperlukan.</b><span class="en-fixed">Turn on your microphone and camera when needed.</span></div></div>
+    <div style="text-align:right;margin-top:14px"><button class="btn solid" data-close="mRules">Tutup <span class="en-i">/ Close</span></button></div>
+  </div>
+</div>
+<div class="modal-bg" id="mCalm" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>🌿 Istirahat Sejenak<span class="en-fixed">Calm Break</span></h3>
+    <p>Tidak apa-apa beristirahat. Ikuti langkah ini 3 kali.<span class="en-fixed">It is okay to take a break. Follow these steps 3 times.</span></p>
+    <div class="calm-steps">
+      <div>1️⃣<br><b>Tarik napas</b><br>4 hitungan<span class="en-fixed">Breathe in, 4 counts</span></div>
+      <div>2️⃣<br><b>Tahan</b><br>4 hitungan<span class="en-fixed">Hold, 4 counts</span></div>
+      <div>3️⃣<br><b>Hembuskan</b><br>4 hitungan<span class="en-fixed">Breathe out, 4 counts</span></div>
+    </div>
+    <div style="text-align:right"><button class="btn solid" data-close="mCalm">Saya siap lagi <span class="en-i">/ I am ready again</span></button></div>
+  </div>
+</div>
+
+<script>
+/* ============ SVG FIGURES ============ */
+const COL={def:['#5fa8a4','#ffffff'],pz:['#f2b84b','#fff6df'],ch:['#8d5a3b','#f3e6dc'],w:['#7fb6e0','#ffffff']};
+const STK='#37474f';
+function pie(n,s,th){const [c1,c0]=COL[th]||COL.def;const r=50,cx=56,cy=56;let g='';
+  if(n===1){g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${s?c1:c0}" stroke="${STK}" stroke-width="2"/>`;}
+  else for(let i=0;i<n;i++){const a0=-Math.PI/2+2*Math.PI*i/n,a1=-Math.PI/2+2*Math.PI*(i+1)/n;
+    g+=`<path d="M${cx} ${cy} L${(cx+r*Math.cos(a0)).toFixed(2)} ${(cy+r*Math.sin(a0)).toFixed(2)} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${(cx+r*Math.cos(a1)).toFixed(2)} ${(cy+r*Math.sin(a1)).toFixed(2)} Z" fill="${i<s?c1:c0}" stroke="${STK}" stroke-width="2"/>`;}
+  return `<svg width="112" height="112" viewBox="0 0 112 112" role="img">${g}</svg>`;}
+function upie(angles,sh){const [c1,c0]=COL.def;const r=50,cx=56,cy=56;let g='',acc=-90;
+  angles.forEach((a,i)=>{const a0=acc*Math.PI/180,a1=(acc+a)*Math.PI/180;acc+=a;
+    g+=`<path d="M${cx} ${cy} L${(cx+r*Math.cos(a0)).toFixed(2)} ${(cy+r*Math.sin(a0)).toFixed(2)} A${r} ${r} 0 ${a>180?1:0} 1 ${(cx+r*Math.cos(a1)).toFixed(2)} ${(cy+r*Math.sin(a1)).toFixed(2)} Z" fill="${sh.includes(i)?c1:c0}" stroke="${STK}" stroke-width="2"/>`;});
+  return `<svg width="112" height="112" viewBox="0 0 112 112" role="img">${g}</svg>`;}
+function bar(n,s,th){const [c1,c0]=COL[th]||COL.def;const W=200,H=56,w=W/n;let g='';
+  for(let i=0;i<n;i++)g+=`<rect x="${(4+i*w).toFixed(2)}" y="4" width="${w.toFixed(2)}" height="${H}" fill="${i<s?c1:c0}" stroke="${STK}" stroke-width="2"/>`;
+  return `<svg width="208" height="64" viewBox="0 0 208 64" role="img">${g}</svg>`;}
+function ubar(ws,sh){const [c1,c0]=COL.def;const W=200,H=56,tot=ws.reduce((a,b)=>a+b,0);let x=4,g='';
+  ws.forEach((v,i)=>{const w=W*v/tot;g+=`<rect x="${x.toFixed(2)}" y="4" width="${w.toFixed(2)}" height="${H}" fill="${sh.includes(i)?c1:c0}" stroke="${STK}" stroke-width="2"/>`;x+=w;});
+  return `<svg width="208" height="64" viewBox="0 0 208 64" role="img">${g}</svg>`;}
+function vbar(n,s,th){const [c1,c0]=COL[th]||COL.def;const H=120,h=H/n;let g='';
+  for(let i=0;i<n;i++){const fromBottom=n-1-i;g+=`<rect x="10" y="${(6+i*h).toFixed(2)}" width="60" height="${h.toFixed(2)}" fill="${fromBottom<s?c1:c0}" stroke="${STK}" stroke-width="2"/>`;}
+  return `<svg width="80" height="132" viewBox="0 0 80 132" role="img">${g}</svg>`;}
+function grid(r,c,s){const [c1,c0]=COL.def;const z=34;let g='';
+  for(let i=0;i<r;i++)for(let j=0;j<c;j++){const k=i*c+j;g+=`<rect x="${4+j*z}" y="${4+i*z}" width="${z}" height="${z}" fill="${k<s?c1:c0}" stroke="${STK}" stroke-width="2"/>`;}
+  return `<svg width="${c*z+8}" height="${r*z+8}" viewBox="0 0 ${c*z+8} ${r*z+8}" role="img">${g}</svg>`;}
+function set(n,s,kind){const per=n>10?6:5,z=40,rows=Math.ceil(n/per),W=Math.min(n,per)*z+8,H=rows*z+8;let g='';
+  for(let k=0;k<n;k++){const cx=4+(k%per)*z+z/2,cy=4+Math.floor(k/per)*z+z/2,on=k<s;
+    if(kind==='a'){g+=`<circle cx="${cx}" cy="${cy+2}" r="14" fill="${on?'#5fa8a4':'#e57368'}" stroke="${STK}" stroke-width="1.5"/><path d="M${cx} ${cy-12} q3 -6 8 -6" stroke="#5d4037" stroke-width="2" fill="none"/>`;}
+    else if(kind==='s'){let p='';for(let t=0;t<10;t++){const rr=t%2?7:16,a=-Math.PI/2+t*Math.PI/5;p+=`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)} `;}g+=`<polygon points="${p}" fill="${on?'#f2b84b':'#ffffff'}" stroke="${STK}" stroke-width="1.5"/>`;}
+    else{g+=`<circle cx="${cx}" cy="${cy}" r="15" fill="${on?'#5fa8a4':'#ffffff'}" stroke="${STK}" stroke-width="2"/>`;}}
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;}
+function nl(n,k){const x0=20,x1=260,y=40;let g=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${STK}" stroke-width="3"/>`;
+  for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;g+=`<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y+10}" stroke="${STK}" stroke-width="2"/>`;}
+  g+=`<text x="${x0}" y="${y+30}" text-anchor="middle" font-size="16" fill="${STK}">0</text><text x="${x1}" y="${y+30}" text-anchor="middle" font-size="16" fill="${STK}">1</text>`;
+  if(k>=0){const x=x0+(x1-x0)*k/n;g+=`<circle cx="${x}" cy="${y}" r="8" fill="#e0a030" stroke="${STK}" stroke-width="2"/><text x="${x}" y="${y-16}" text-anchor="middle" font-size="16" font-weight="700" fill="#a35f00">?</text>`;}
+  return `<svg width="280" height="80" viewBox="0 0 280 80" role="img">${g}</svg>`;}
+function nlfull(){const x0=20,x1=380,y=40;let g=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${STK}" stroke-width="3"/>`;
+  const lab=['0','1/4','1/2','3/4','1'];
+  for(let i=0;i<=4;i++){const x=x0+(x1-x0)*i/4;g+=`<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y+10}" stroke="${STK}" stroke-width="2"/>`;
+    const t=lab[i];if(t.includes('/')){const [a,b]=t.split('/');g+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-size="15" fill="${STK}">${a}</text><line x1="${x-8}" y1="${y+33}" x2="${x+8}" y2="${y+33}" stroke="${STK}"/><text x="${x}" y="${y+50}" text-anchor="middle" font-size="15" fill="${STK}">${b}</text>`;}
+    else g+=`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="16" fill="${STK}">${t}</text>`;}
+  return `<svg width="400" height="100" viewBox="0 0 400 100" role="img">${g}</svg>`;}
+function fracparts(){return `<svg width="260" height="170" viewBox="0 0 260 170" role="img">
+  <text x="60" y="60" font-size="52" text-anchor="middle" fill="#2f6f6c" font-weight="700">3</text>
+  <line x1="30" y1="80" x2="90" y2="80" stroke="${STK}" stroke-width="4"/>
+  <text x="60" y="140" font-size="52" text-anchor="middle" fill="#3b6e8f" font-weight="700">5</text>
+  <line x1="95" y1="45" x2="140" y2="38" stroke="#2f6f6c" stroke-width="2"/><text x="145" y="38" font-size="16" fill="#2f6f6c" font-weight="700">Pembilang</text><text x="145" y="56" font-size="13" fill="#5b6b78" font-style="italic">numerator</text>
+  <line x1="95" y1="80" x2="140" y2="88" stroke="${STK}" stroke-width="2"/><text x="145" y="92" font-size="16" fill="${STK}" font-weight="700">Garis pecahan</text><text x="145" y="108" font-size="13" fill="#5b6b78" font-style="italic">fraction bar</text>
+  <line x1="95" y1="122" x2="140" y2="135" stroke="#3b6e8f" stroke-width="2"/><text x="145" y="140" font-size="16" fill="#3b6e8f" font-weight="700">Penyebut</text><text x="145" y="156" font-size="13" fill="#5b6b78" font-style="italic">denominator</text></svg>`;}
+function fig(spec){const p=spec.split(':');const nums=x=>x?x.split('-').filter(v=>v!=='').map(Number):[];
+  switch(p[0]){
+    case 'pie':return pie(+p[1],+p[2],p[3]);
+    case 'bar':return bar(+p[1],+p[2],p[3]);
+    case 'vbar':return vbar(+p[1],+p[2],p[3]);
+    case 'upie':return upie(nums(p[1]),nums(p[2]));
+    case 'ubar':return ubar(nums(p[1]),nums(p[2]));
+    case 'grid':return grid(+p[1],+p[2],+p[3]);
+    case 'set':return set(+p[1],+p[2],p[3]);
+    case 'nl':return nl(+p[1],+p[2]);
+    case 'nlfull':return nlfull();
+    case 'fracparts':return fracparts();}
+  return '';}
+
+/* ============ TEXT FORMAT ============ */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mathConv(m){return esc(m.replace(/(\d+|[a-z])\/(\d+|[a-z])/g,'\\frac{$1}{$2}'));}
+function fmt(s){if(s==null)return '';s=String(s);
+  s=s.replace(/\[fig:([^\]]+)\]/g,(_,sp)=>`<span class="figq">${fig(sp)}</span>`);
+  s=s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>'\\['+mathConv(m)+'\\]');
+  s=s.replace(/\$([^$]+)\$/g,(_,m)=>'\\('+mathConv(m)+'\\)');
+  return s;}
+function bi(x){if(Array.isArray(x))return `<span class="tid">${fmt(x[0])}</span><span class="en">${fmt(x[1])}</span>`;return fmt(x);}
+function keyOf(x){return Array.isArray(x)?x[0]:x;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const B=(id,en)=>`${id} <span class="en-i">/ ${en}</span>`;
+
+/* ============ DATA ============ */
+const D={};
+D.s1=[
+{t:'tf',fig:'bar:4:0',q:['Persegi panjang ini dibagi menjadi 4 bagian <b>sama besar</b>.','This rectangle is divided into 4 <b>equal</b> parts.'],a:true,
+ sol:[['Lihat setiap bagian pada persegi panjang.','Look at each part of the rectangle.'],['Keempat bagian sama lebar (ukurannya sama).','All four parts have the same width (same size).'],['Jadi pernyataan ini <b>Benar</b>.','So the statement is <b>True</b>.']]},
+{t:'mc',q:['Gambar mana yang dibagi menjadi bagian <b>sama besar</b>?','Which picture is divided into <b>equal</b> parts?'],opts:['[fig:pie:4:0]','[fig:upie:60-120-180:]','[fig:ubar:1-3:]','[fig:ubar:1-1-2:]'],a:0,
+ sol:[['Periksa setiap gambar: apakah semua bagian ukurannya sama?','Check each picture: are all parts the same size?'],['Lingkaran dengan 4 bagian: semua bagian sama besar ✔.','The circle with 4 parts: all parts are equal ✔.'],['Gambar lainnya punya bagian besar dan kecil ✘.','The other pictures have big and small parts ✘.'],['Jawaban: lingkaran dengan 4 bagian sama besar.','Answer: the circle with 4 equal parts.']]},
+{t:'fill',fig:'pie:8:0',q:['Lingkaran ini dibagi menjadi berapa bagian sama besar?','Into how many equal parts is this circle divided?'],tpl:['Banyak bagian = [_]','Number of parts = [_]'],a:['8'],
+ sol:[['Tunjuk bagian paling atas, hitung "1".','Point to the top part, count "1".'],['Lanjutkan searah jarum jam: 2, 3, 4, 5, 6, 7, 8.','Continue clockwise: 2, 3, 4, 5, 6, 7, 8.'],['Jawaban: <b>8</b> bagian.','Answer: <b>8</b> parts.']]},
+{t:'fill',fig:'set:10:0:a',q:['10 apel dibagi rata untuk 2 anak.','10 apples are shared equally between 2 children.'],tpl:['Setiap anak mendapat [_] apel.','Each child gets [_] apples.'],a:['5'],
+ sol:[['Banyak benda = 10, banyak orang = 2.','Number of objects = 10, number of people = 2.'],['Bagi: $10 : 2 = 5$.','Divide: $10 : 2 = 5$.'],['Cek: $5 × 2 = 10$ ✔.','Check: $5 × 2 = 10$ ✔.'],['Jawaban: <b>5</b> apel.','Answer: <b>5</b> apples.']]},
+{t:'pair',q:['Pasangkan pembagian dengan hasilnya.','Match each division with its result.'],pairs:[['$6 : 2$','$3$'],['$8 : 4$','$2$'],['$12 : 3$','$4$'],['$5 : 5$','$1$']],
+ sol:[['$6 : 2 = 3$ karena $3 × 2 = 6$.','$6 : 2 = 3$ because $3 × 2 = 6$.'],['$8 : 4 = 2$ karena $2 × 4 = 8$.','$8 : 4 = 2$ because $2 × 4 = 8$.'],['$12 : 3 = 4$ karena $4 × 3 = 12$.','$12 : 3 = 4$ because $4 × 3 = 12$.'],['$5 : 5 = 1$ karena $1 × 5 = 5$.','$5 : 5 = 1$ because $1 × 5 = 5$.']]}
+];
+D.s2=[
+{t:'mc',fig:'pie:4:1:pz',q:['Pizza dipotong 4 sama besar. Andi makan 1 potong (yang berwarna). Pecahan pizza yang dimakan Andi adalah ...','A pizza is cut into 4 equal slices. Andi eats 1 slice (the coloured one). The fraction of pizza Andi eats is ...'],opts:['$1/4$','$1/2$','$3/4$','$4/1$'],a:0,
+ sol:[['Semua potongan = 4 → angka bawah.','All slices = 4 → bottom number.'],['Potongan dimakan = 1 → angka atas.','Slices eaten = 1 → top number.'],['Jawaban: $1/4$.','Answer: $1/4$.']]},
+{t:'pair',q:['Pasangkan pecahan dengan cara membacanya.','Match each fraction with how to read it.'],pairs:[['$1/2$',['setengah','one half']],['$1/4$',['seperempat','one quarter']],['$3/4$',['tiga perempat','three quarters']]],
+ sol:[['$1/2$ dibaca "satu per dua" atau "setengah".','$1/2$ is read "one half".'],['$1/4$ dibaca "satu per empat" atau "seperempat".','$1/4$ is read "one quarter" or "one fourth".'],['$3/4$ dibaca "tiga per empat" atau "tiga perempat".','$3/4$ is read "three quarters" or "three fourths".']]},
+{t:'tf',fig:'vbar:2:1:w',q:['Gelas ini terisi air setengahnya. Bagian berisi air dapat ditulis $1/2$.','This glass is half full of water. The part with water can be written as $1/2$.'],a:true,
+ sol:[['Gelas dibagi 2 bagian sama besar → penyebut 2.','The glass is split into 2 equal parts → denominator 2.'],['Bagian berisi air = 1 → pembilang 1.','Part with water = 1 → numerator 1.'],['Pecahannya $1/2$, jadi pernyataan <b>Benar</b>.','The fraction is $1/2$, so the statement is <b>True</b>.']]},
+{t:'cb',q:['Pilih <b>semua</b> bilangan rasional.','Choose <b>all</b> the rational numbers.'],opts:['$1/2$','$3/4$','$5$','$7/0$','$1/4$'],a:[0,1,2,4],
+ sol:[['Bilangan rasional dapat ditulis $a/b$ dengan penyebut $b ≠ 0$.','A rational number can be written as $a/b$ with denominator $b ≠ 0$.'],['$1/2$, $3/4$, $1/4$: penyebut bukan 0 → rasional ✔.','$1/2$, $3/4$, $1/4$: denominator is not 0 → rational ✔.'],['$5 = 5/1$ → rasional ✔.','$5 = 5/1$ → rational ✔.'],['$7/0$: penyebut 0 → <b>bukan</b> rasional ✘.','$7/0$: denominator is 0 → <b>not</b> rational ✘.']]},
+{t:'fill',fig:'bar:4:3:ch',q:['Cokelat punya 4 kotak sama besar. Sinta makan 3 kotak (berwarna). Tulis pecahan cokelat yang dimakan.','A chocolate bar has 4 equal pieces. Sinta eats 3 pieces (coloured). Write the fraction of chocolate eaten.'],tpl:['Angka atas = [_], angka bawah = [_]','Top number = [_], bottom number = [_]'],a:['3','4'],
+ sol:[['Kotak dimakan = 3 → angka atas.','Pieces eaten = 3 → top number.'],['Semua kotak = 4 → angka bawah.','All pieces = 4 → bottom number.'],['Pecahan: $3/4$.','Fraction: $3/4$.']]}
+];
+D.s3=[
+{t:'fill',fig:'pie:6:2',q:['Lihat lingkaran ini.','Look at this circle.'],tpl:['Banyak semua bagian = [_]. Banyak bagian berwarna = [_].','Number of all parts = [_]. Number of coloured parts = [_].'],a:['6','2'],
+ sol:[['Hitung semua bagian (berwarna + putih): 6.','Count all parts (coloured + white): 6.'],['Hitung bagian berwarna saja: 2.','Count only the coloured parts: 2.'],['Jawaban: 6 dan 2.','Answer: 6 and 2.']]},
+{t:'mc',fig:'bar:4:4',q:['Semua bagian persegi panjang ini berwarna. Nilai pecahannya adalah ...','All parts of this rectangle are coloured. The value of the fraction is ...'],opts:['$1$',"$1/4$",'$0$','$3/4$'],a:0,
+ sol:[['Semua bagian = 4, berwarna = 4 → $4/4$.','All parts = 4, coloured = 4 → $4/4$.'],['Semua bagian berwarna = satu utuh.','All parts coloured = one whole.'],['$4/4 = 1$. Jawaban: $1$.','$4/4 = 1$. Answer: $1$.']]},
+{t:'fill',q:['Hitung pembagian ini.','Calculate this division.'],tpl:'$16 : 4 =$ [_]',a:['4'],
+ sol:[['Cari bilangan yang dikali 4 hasilnya 16.','Find the number that gives 16 when multiplied by 4.'],['$4 × 4 = 16$.','$4 × 4 = 16$.'],['Jadi $16 : 4 = 4$.','So $16 : 4 = 4$.']]},
+{t:'fill',q:['Hitung perkalian ini.','Calculate this multiplication.'],tpl:'$4 × 3 =$ [_]',a:['12'],
+ sol:[['$4 × 3$ artinya 4 ditambah 3 kali.','$4 × 3$ means adding 4 three times.'],['$4 + 4 + 4 = 12$.','$4 + 4 + 4 = 12$.'],['Jawaban: 12.','Answer: 12.']]},
+{t:'sort',q:['Urutkan dari hasil yang <b>terkecil</b> ke <b>terbesar</b>.','Order from the <b>smallest</b> result to the <b>largest</b>.'],items:['$3 : 3$','$6 : 3$','$9 : 3$','$12 : 3$'],
+ sol:[['Hitung setiap pembagian: $3 : 3 = 1$, $6 : 3 = 2$, $9 : 3 = 3$, $12 : 3 = 4$.','Calculate each: $3 : 3 = 1$, $6 : 3 = 2$, $9 : 3 = 3$, $12 : 3 = 4$.'],['Urutkan hasilnya: 1, 2, 3, 4.','Order the results: 1, 2, 3, 4.'],['Jawaban: $3 : 3$, $6 : 3$, $9 : 3$, $12 : 3$.','Answer: $3 : 3$, $6 : 3$, $9 : 3$, $12 : 3$.']]}
+];
+D.s4=[
+{t:'mc',q:['Pada pecahan $2/7$, <b>pembilangnya</b> adalah ...','In the fraction $2/7$, the <b>numerator</b> is ...'],opts:['$2$','$7$','$9$','$5$'],a:0,
+ sol:[['Pembilang = angka di <b>atas</b> garis.','Numerator = the number <b>above</b> the line.'],['Angka di atas pada $2/7$ adalah 2.','The top number in $2/7$ is 2.'],['Jawaban: 2.','Answer: 2.']]},
+{t:'mc',q:['Pada pecahan $5/8$, <b>penyebutnya</b> adalah ...','In the fraction $5/8$, the <b>denominator</b> is ...'],opts:['$8$','$5$','$13$','$3$'],a:0,
+ sol:[['Penyebut = angka di <b>bawah</b> garis.','Denominator = the number <b>below</b> the line.'],['Angka di bawah pada $5/8$ adalah 8.','The bottom number in $5/8$ is 8.'],['Jawaban: 8.','Answer: 8.']]},
+{t:'dd',q:['Seret kata ke kotak yang benar untuk pecahan $3/4$.','Drag the words into the correct boxes for the fraction $3/4$.'],
+ zones:[{l:['Angka 3 adalah','The number 3 is the'],a:'Pembilang'},{l:['Angka 4 adalah','The number 4 is the'],a:'Penyebut'}],
+ chips:[['Pembilang','numerator'],['Penyebut','denominator'],['Garis pecahan','fraction bar']],
+ sol:[['3 ada di atas garis → <b>pembilang</b>.','3 is above the line → <b>numerator</b>.'],['4 ada di bawah garis → <b>penyebut</b>.','4 is below the line → <b>denominator</b>.'],['"Garis pecahan" adalah garisnya, bukan angka.','"Fraction bar" is the line, not a number.']]},
+{t:'fill',fig:'pie:5:2',q:['Tulis pecahan untuk bagian berwarna.','Write the fraction for the coloured part.'],tpl:['Pembilang = [_], penyebut = [_]','Numerator = [_], denominator = [_]'],a:['2','5'],
+ sol:[['Semua bagian = 5 → penyebut = 5.','All parts = 5 → denominator = 5.'],['Bagian berwarna = 2 → pembilang = 2.','Coloured parts = 2 → numerator = 2.'],['Pecahan: $2/5$.','Fraction: $2/5$.']]},
+{t:'tf',q:['"Penyebut adalah banyak bagian yang <b>diwarnai</b>."','"The denominator is the number of <b>coloured</b> parts."'],a:false,
+ sol:[['Penyebut = banyak <b>semua</b> bagian sama besar.','Denominator = the number of <b>all</b> equal parts.'],['Banyak bagian diwarnai = <b>pembilang</b>.','The number of coloured parts = the <b>numerator</b>.'],['Jadi pernyataan ini <b>Salah</b>.','So the statement is <b>False</b>.']]}
+];
+D.s5=[
+{t:'mc',fig:'pie:2:1',q:['Bagian berwarna menunjukkan pecahan ...','The coloured part shows the fraction ...'],opts:['$1/2$','$1/4$','$3/4$','$2/1$'],a:0,
+ hint:['Hitung semua bagian dulu, lalu bagian berwarna.','Count all parts first, then the coloured parts.'],
+ sol:[['Semua bagian = 2 → penyebut 2.','All parts = 2 → denominator 2.'],['Berwarna = 1 → pembilang 1.','Coloured = 1 → numerator 1.'],['Jawaban: $1/2$ (setengah).','Answer: $1/2$ (one half).']]},
+{t:'mc',q:['Pilih gambar yang menunjukkan $3/4$.','Choose the picture that shows $3/4$.'],opts:['[fig:bar:4:3]','[fig:bar:4:1]','[fig:bar:2:1]','[fig:bar:3:2]'],a:0,
+ hint:['Penyebut 4 → cari gambar dengan 4 bagian. Pembilang 3 → 3 bagian berwarna.','Denominator 4 → find a picture with 4 parts. Numerator 3 → 3 coloured parts.'],
+ sol:[['$3/4$ artinya 4 bagian sama besar, 3 berwarna.','$3/4$ means 4 equal parts, 3 coloured.'],['Gambar dengan 4 bagian dan 1 berwarna = $1/4$ ✘. Gambar 2 bagian = $1/2$ ✘. Gambar 3 bagian = $2/3$ ✘.','Picture with 4 parts and 1 coloured = $1/4$ ✘. 2 parts = $1/2$ ✘. 3 parts = $2/3$ ✘.'],['Jawaban: gambar 4 bagian dengan 3 bagian berwarna.','Answer: the picture with 4 parts and 3 coloured.']]},
+{t:'fill',fig:'set:10:5:c',q:['Berapa $1/2$ dari 10 kelereng?','What is $1/2$ of 10 marbles?'],tpl:['$1/2$ dari 10 = [_]','$1/2$ of 10 = [_]'],a:['5'],
+ hint:['Bagi 10 dengan penyebut 2.','Divide 10 by the denominator 2.'],
+ sol:[['Bagi dengan penyebut: $10 : 2 = 5$.','Divide by the denominator: $10 : 2 = 5$.'],['Kali dengan pembilang: $5 × 1 = 5$.','Multiply by the numerator: $5 × 1 = 5$.'],['Jawaban: 5 kelereng.','Answer: 5 marbles.']]},
+{t:'fill',fig:'set:12:3:s',q:['Berapa $1/4$ dari 12 bintang?','What is $1/4$ of 12 stars?'],tpl:['$1/4$ dari 12 = [_]','$1/4$ of 12 = [_]'],a:['3'],
+ hint:['Bagi 12 menjadi 4 kelompok sama besar.','Split 12 into 4 equal groups.'],
+ sol:[['Bagi dengan penyebut: $12 : 4 = 3$.','Divide by the denominator: $12 : 4 = 3$.'],['Kali dengan pembilang: $3 × 1 = 3$.','Multiply by the numerator: $3 × 1 = 3$.'],['Jawaban: 3 bintang.','Answer: 3 stars.']]},
+{t:'fill',q:['Hitung $3/4$ dari 8 dengan 2 langkah.','Find $3/4$ of 8 in 2 steps.'],tpl:['Langkah 1: $8 : 4 =$ [_]. Langkah 2: $2 × 3 =$ [_].','Step 1: $8 : 4 =$ [_]. Step 2: $2 × 3 =$ [_].'],a:['2','6'],
+ hint:['Langkah 1 bagi dengan penyebut (4). Langkah 2 kali dengan pembilang (3).','Step 1 divide by the denominator (4). Step 2 multiply by the numerator (3).'],
+ sol:[['Langkah 1: $8 : 4 = 2$ (ini $1/4$ dari 8).','Step 1: $8 : 4 = 2$ (this is $1/4$ of 8).'],['Langkah 2: $2 × 3 = 6$.','Step 2: $2 × 3 = 6$.'],['Jadi $3/4$ dari 8 = 6.','So $3/4$ of 8 = 6.']]}
+];
+D.s6=[
+{t:'dd',q:['Seret pecahan ke gambar yang cocok.','Drag each fraction to the matching picture.'],
+ zones:[{l:'[fig:pie:2:1]',a:'$1/2$'},{l:'[fig:pie:4:1]',a:'$1/4$'},{l:'[fig:pie:4:3]',a:'$3/4$'}],chips:['$1/2$','$1/4$','$3/4$'],
+ sol:[['Lingkaran 2 bagian, 1 berwarna → $1/2$.','Circle with 2 parts, 1 coloured → $1/2$.'],['Lingkaran 4 bagian, 1 berwarna → $1/4$.','Circle with 4 parts, 1 coloured → $1/4$.'],['Lingkaran 4 bagian, 3 berwarna → $3/4$.','Circle with 4 parts, 3 coloured → $3/4$.']]},
+{t:'sort',q:['Urutkan pecahan dari yang <b>terkecil</b> ke <b>terbesar</b>.','Order the fractions from <b>smallest</b> to <b>largest</b>.'],items:['$1/4$','$1/2$','$3/4$'],
+ sol:[['Ubah ke per empat: $1/2 = 2/4$.','Change to fourths: $1/2 = 2/4$.'],['Bandingkan pembilang: $1/4$, $2/4$, $3/4$ → 1, 2, 3.','Compare numerators: $1/4$, $2/4$, $3/4$ → 1, 2, 3.'],['Jawaban: $1/4$, $1/2$, $3/4$.','Answer: $1/4$, $1/2$, $3/4$.']]},
+{t:'fill',q:['Rina punya 16 stiker. Ia memberikan $3/4$ stikernya kepada adik. Berapa stiker yang diberikan?','Rina has 16 stickers. She gives $3/4$ of her stickers to her sister. How many stickers does she give?'],tpl:['Stiker yang diberikan = [_]','Stickers given = [_]'],a:['12'],
+ sol:[['Bagi dengan penyebut: $16 : 4 = 4$.','Divide by the denominator: $16 : 4 = 4$.'],['Kali dengan pembilang: $4 × 3 = 12$.','Multiply by the numerator: $4 × 3 = 12$.'],['Jawaban: 12 stiker.','Answer: 12 stickers.']]},
+{t:'mc',fig:'pie:4:1:pz',q:['Pizza dipotong 4 sama besar. 1 potong (berwarna) sudah dimakan. Berapa pecahan pizza yang <b>tersisa</b>?','A pizza is cut into 4 equal slices. 1 slice (coloured) has been eaten. What fraction of the pizza is <b>left</b>?'],opts:['$3/4$','$1/4$','$1/2$','$4/4$'],a:0,
+ sol:[['Semua potong = 4, dimakan = 1.','All slices = 4, eaten = 1.'],['Sisa: $4 - 1 = 3$ potong.','Left: $4 - 1 = 3$ slices.'],['Pecahan sisa: $3/4$ (cek: $4/4 - 1/4 = 3/4$).','Fraction left: $3/4$ (check: $4/4 - 1/4 = 3/4$).']]},
+{t:'cb',q:['Pilih <b>semua</b> gambar yang menunjukkan $1/2$.','Choose <b>all</b> pictures that show $1/2$.'],opts:['[fig:pie:2:1]','[fig:bar:4:2]','[fig:bar:4:1]','[fig:pie:4:3]','[fig:vbar:2:1:w]'],a:[0,1,4],
+ sol:[['Lingkaran 2 bagian, 1 berwarna = $1/2$ ✔.','Circle 2 parts, 1 coloured = $1/2$ ✔.'],['Persegi panjang 4 bagian, 2 berwarna = $2/4 = 1/2$ ✔.','Rectangle 4 parts, 2 coloured = $2/4 = 1/2$ ✔.'],['Gelas 2 bagian, 1 terisi = $1/2$ ✔.','Glass 2 parts, 1 filled = $1/2$ ✔.'],['$1/4$ dan $3/4$ bukan setengah ✘.','$1/4$ and $3/4$ are not one half ✘.']]}
+];
+D.x=[
+{t:'mc',q:['Pada pecahan $4/9$, penyebutnya adalah ...','In the fraction $4/9$, the denominator is ...'],opts:['$9$','$4$','$13$','$5$'],a:0,
+ sol:[['Penyebut = angka di bawah garis.','Denominator = number below the line.'],['Jawaban: 9.','Answer: 9.']]},
+{t:'mc',fig:'pie:4:3',q:['Bagian berwarna menunjukkan pecahan ...','The coloured part shows the fraction ...'],opts:['$3/4$','$1/4$','$1/2$','$4/3$'],a:0,
+ sol:[['Semua bagian = 4 (penyebut), berwarna = 3 (pembilang).','All parts = 4 (denominator), coloured = 3 (numerator).'],['Jawaban: $3/4$.','Answer: $3/4$.']]},
+{t:'fill',q:['Hitung.','Calculate.'],tpl:['$1/2$ dari 14 = [_]','$1/2$ of 14 = [_]'],a:['7'],
+ sol:[['$14 : 2 = 7$.','$14 : 2 = 7$.'],['$7 × 1 = 7$. Jawaban: 7.','$7 × 1 = 7$. Answer: 7.']]}
+];
+D.t1=[
+{t:'mc',q:['Pembilang dari $7/10$ adalah ...','The numerator of $7/10$ is ...'],opts:['$7$','$10$','$17$','$3$'],a:0,sol:[['Pembilang = angka di atas.','Numerator = top number.'],['Jawaban: 7.','Answer: 7.']]},
+{t:'mc',q:['Penyebut dari $3/8$ adalah ...','The denominator of $3/8$ is ...'],opts:['$8$','$3$','$11$','$5$'],a:0,sol:[['Penyebut = angka di bawah.','Denominator = bottom number.'],['Jawaban: 8.','Answer: 8.']]},
+{t:'tf',q:['Pada $2/5$, angka 5 adalah penyebut.','In $2/5$, the number 5 is the denominator.'],a:true,sol:[['5 berada di bawah garis pecahan.','5 is below the fraction bar.'],['Angka di bawah = penyebut. Jadi <b>Benar</b>.','The bottom number = denominator. So <b>True</b>.']]},
+{t:'tf',q:['Pembilang ditulis di <b>bawah</b> garis pecahan.','The numerator is written <b>below</b> the fraction bar.'],a:false,sol:[['Pembilang ditulis di <b>atas</b> garis.','The numerator is written <b>above</b> the line.'],['Yang di bawah adalah penyebut. Jadi <b>Salah</b>.','The bottom one is the denominator. So <b>False</b>.']]},
+{t:'fill',fig:'bar:6:1',q:['Tulis pembilang dan penyebut untuk bagian berwarna.','Write the numerator and denominator for the coloured part.'],tpl:['Pembilang = [_], penyebut = [_]','Numerator = [_], denominator = [_]'],a:['1','6'],
+ sol:[['Semua bagian = 6 → penyebut 6.','All parts = 6 → denominator 6.'],['Berwarna = 1 → pembilang 1.','Coloured = 1 → numerator 1.'],['Pecahan: $1/6$.','Fraction: $1/6$.']]},
+{t:'pair',q:['Pasangkan pecahan dengan <b>pembilangnya</b>.','Match each fraction with its <b>numerator</b>.'],pairs:[['$3/7$','$3$'],['$5/9$','$5$'],['$1/6$','$1$'],['$8/11$','$8$']],
+ sol:[['Pembilang selalu angka di atas.','The numerator is always the top number.'],['$3/7$ → 3, $5/9$ → 5, $1/6$ → 1, $8/11$ → 8.','$3/7$ → 3, $5/9$ → 5, $1/6$ → 1, $8/11$ → 8.']]},
+{t:'cb',q:['Pilih <b>semua</b> pecahan yang penyebutnya 4.','Choose <b>all</b> fractions whose denominator is 4.'],opts:['$1/4$','$3/4$','$4/5$','$2/4$','$4/7$'],a:[0,1,3],
+ sol:[['Lihat angka di <b>bawah</b> setiap pecahan.','Look at the <b>bottom</b> number of each fraction.'],['$1/4$, $3/4$, $2/4$ → bawahnya 4 ✔.','$1/4$, $3/4$, $2/4$ → bottom is 4 ✔.'],['$4/5$ dan $4/7$: angka 4 ada di atas (pembilang) ✘.','$4/5$ and $4/7$: the 4 is on top (numerator) ✘.']]},
+{t:'dd',q:['Seret angka ke kotak yang benar untuk pecahan $6/7$.','Drag the numbers into the correct boxes for the fraction $6/7$.'],
+ zones:[{l:['Pembilang =','Numerator ='],a:'$6$'},{l:['Penyebut =','Denominator ='],a:'$7$'}],chips:['$6$','$7$','$13$','$1$'],
+ sol:[['Angka atas 6 → pembilang.','Top number 6 → numerator.'],['Angka bawah 7 → penyebut.','Bottom number 7 → denominator.']]},
+{t:'mc',q:['Penyebut menunjukkan ...','The denominator shows ...'],opts:[['banyak semua bagian sama besar','the number of all equal parts'],['banyak bagian yang diwarnai','the number of coloured parts'],['hasil penjumlahan','the result of an addition'],['garis pecahan','the fraction bar']],a:0,
+ sol:[['Penyebut (bawah) = dibagi menjadi berapa bagian sama besar.','Denominator (bottom) = how many equal parts the whole is divided into.'],['Bagian diwarnai = pembilang.','Coloured parts = numerator.'],['Jawaban: banyak semua bagian sama besar.','Answer: the number of all equal parts.']]},
+{t:'fill',q:['Pecahan dengan pembilang 2 dan penyebut 9. Tulis angkanya.','A fraction has numerator 2 and denominator 9. Write its numbers.'],tpl:['Angka atas = [_], angka bawah = [_]','Top number = [_], bottom number = [_]'],a:['2','9'],
+ sol:[['Pembilang di atas: 2.','Numerator on top: 2.'],['Penyebut di bawah: 9.','Denominator at the bottom: 9.'],['Pecahan: $2/9$.','Fraction: $2/9$.']]}
+];
+D.t2=[
+{t:'mc',fig:'pie:3:1',q:['Bagian berwarna menunjukkan pecahan ...','The coloured part shows the fraction ...'],opts:['$1/3$','$3/1$','$1/2$','$2/3$'],a:0,sol:[['Semua = 3, berwarna = 1.','All = 3, coloured = 1.'],['Jawaban: $1/3$.','Answer: $1/3$.']]},
+{t:'mc',fig:'bar:5:4',q:['Bagian berwarna menunjukkan pecahan ...','The coloured part shows the fraction ...'],opts:['$4/5$','$5/4$','$1/5$','$1/4$'],a:0,sol:[['Semua = 5 (penyebut), berwarna = 4 (pembilang).','All = 5 (denominator), coloured = 4 (numerator).'],['Jawaban: $4/5$.','Answer: $4/5$.']]},
+{t:'fill',fig:'pie:8:3',q:['Tulis pecahan untuk bagian berwarna.','Write the fraction for the coloured part.'],tpl:['Pembilang = [_], penyebut = [_]','Numerator = [_], denominator = [_]'],a:['3','8'],sol:[['Semua bagian = 8 → penyebut.','All parts = 8 → denominator.'],['Berwarna = 3 → pembilang.','Coloured = 3 → numerator.'],['Pecahan: $3/8$.','Fraction: $3/8$.']]},
+{t:'tf',fig:'bar:6:2',q:['Bagian berwarna menunjukkan $2/6$.','The coloured part shows $2/6$.'],a:true,sol:[['Semua = 6, berwarna = 2 → $2/6$.','All = 6, coloured = 2 → $2/6$.'],['Jadi <b>Benar</b>.','So <b>True</b>.']]},
+{t:'tf',fig:'pie:4:3',q:['Bagian berwarna menunjukkan $1/4$.','The coloured part shows $1/4$.'],a:false,sol:[['Semua = 4, berwarna = 3 → $3/4$.','All = 4, coloured = 3 → $3/4$.'],['$3/4 ≠ 1/4$, jadi <b>Salah</b>.','$3/4 ≠ 1/4$, so <b>False</b>.']]},
+{t:'pair',q:['Pasangkan gambar dengan pecahannya.','Match each picture with its fraction.'],pairs:[['[fig:pie:2:1]','$1/2$'],['[fig:bar:3:2]','$2/3$'],['[fig:pie:5:1]','$1/5$'],['[fig:bar:4:3]','$3/4$']],
+ sol:[['Lingkaran 2 bagian, 1 berwarna → $1/2$.','Circle 2 parts, 1 coloured → $1/2$.'],['Persegi panjang 3 bagian, 2 berwarna → $2/3$.','Rectangle 3 parts, 2 coloured → $2/3$.'],['Lingkaran 5 bagian, 1 berwarna → $1/5$.','Circle 5 parts, 1 coloured → $1/5$.'],['Persegi panjang 4 bagian, 3 berwarna → $3/4$.','Rectangle 4 parts, 3 coloured → $3/4$.']]},
+{t:'cb',q:['Pilih <b>semua</b> gambar yang dibagi <b>sama besar</b>.','Choose <b>all</b> pictures divided into <b>equal</b> parts.'],opts:['[fig:bar:4:1]','[fig:ubar:1-2-3:0]','[fig:pie:3:0]','[fig:upie:90-270:0]'],a:[0,2],
+ sol:[['Periksa ukuran setiap bagian.','Check the size of each part.'],['Persegi panjang 4 bagian dan lingkaran 3 bagian: semua bagian sama ✔.','Rectangle with 4 parts and circle with 3 parts: all parts equal ✔.'],['Dua gambar lain punya bagian besar dan kecil ✘.','The other two pictures have big and small parts ✘.']]},
+{t:'mc',fig:'set:5:2:c',q:['Ada 5 bola. Pecahan bola yang berwarna adalah ...','There are 5 balls. The fraction of coloured balls is ...'],opts:['$2/5$','$3/5$','$2/3$','$5/2$'],a:0,sol:[['Semua bola = 5 → penyebut.','All balls = 5 → denominator.'],['Bola berwarna = 2 → pembilang.','Coloured balls = 2 → numerator.'],['Jawaban: $2/5$.','Answer: $2/5$.']]},
+{t:'fill',fig:'grid:2:5:7',q:['Tulis pecahan kotak yang berwarna.','Write the fraction of coloured squares.'],tpl:['Pembilang = [_], penyebut = [_]','Numerator = [_], denominator = [_]'],a:['7','10'],
+ sol:[['Semua kotak: 2 baris × 5 kolom = $2 × 5 = 10$.','All squares: 2 rows × 5 columns = $2 × 5 = 10$.'],['Kotak berwarna: 5 di baris atas + 2 di baris bawah = 7.','Coloured squares: 5 in the top row + 2 in the bottom row = 7.'],['Pecahan: $7/10$.','Fraction: $7/10$.']]},
+{t:'mc',fig:'nl:4:1',q:['Jarak 0 ke 1 dibagi 4 bagian sama besar. Titik "?" menunjukkan ...','The distance from 0 to 1 is split into 4 equal parts. Point "?" shows ...'],opts:['$1/4$','$1/2$','$3/4$','$4/1$'],a:0,
+ sol:[['0 ke 1 dibagi 4 bagian → penyebut 4.','0 to 1 split into 4 parts → denominator 4.'],['Titik berada di tanda pertama setelah 0 → pembilang 1.','The point is at the first mark after 0 → numerator 1.'],['Jawaban: $1/4$.','Answer: $1/4$.']]}
+];
+D.t3=[
+{t:'mc',q:['$1/2$ artinya ...','$1/2$ means ...'],opts:[['1 dari 2 bagian sama besar','1 of 2 equal parts'],['2 dari 1 bagian','2 of 1 part'],['1 dari 4 bagian sama besar','1 of 4 equal parts'],['1 ditambah 2','1 plus 2']],a:0,
+ sol:[['Penyebut 2 → dibagi 2 bagian sama besar.','Denominator 2 → divided into 2 equal parts.'],['Pembilang 1 → diambil 1 bagian.','Numerator 1 → 1 part taken.']]},
+{t:'mc',q:['$1/4$ dibaca ...','$1/4$ is read as ...'],opts:[['seperempat','one quarter'],['setengah','one half'],['tiga perempat','three quarters'],['empat per satu','four over one']],a:0,
+ sol:[['$1/4$ = satu per empat = seperempat.','$1/4$ = one fourth = one quarter.']]},
+{t:'mc',q:['$3/4$ artinya ...','$3/4$ means ...'],opts:[['3 dari 4 bagian sama besar','3 of 4 equal parts'],['4 dari 3 bagian','4 of 3 parts'],['1 dari 4 bagian sama besar','1 of 4 equal parts'],['3 dari 3 bagian','3 of 3 parts']],a:0,
+ sol:[['Penyebut 4 → dibagi 4 bagian sama besar.','Denominator 4 → divided into 4 equal parts.'],['Pembilang 3 → diambil 3 bagian.','Numerator 3 → 3 parts taken.']]},
+{t:'mc',q:['Gambar mana yang menunjukkan $1/4$?','Which picture shows $1/4$?'],opts:['[fig:pie:4:1]','[fig:pie:2:1]','[fig:pie:4:3]','[fig:upie:60-300:0]'],a:0,
+ sol:[['$1/4$: 4 bagian <b>sama besar</b>, 1 berwarna.','$1/4$: 4 <b>equal</b> parts, 1 coloured.'],['Lingkaran 2 bagian = $1/2$ ✘; 3 bagian berwarna = $3/4$ ✘.','Circle with 2 parts = $1/2$ ✘; 3 coloured parts = $3/4$ ✘.'],['Lingkaran dengan 2 bagian tidak sama besar ✘ (bukan pecahan yang benar).','The circle with 2 unequal parts ✘ (not a correct fraction picture).']]},
+{t:'tf',q:['Setengah ditulis $1/4$.','One half is written as $1/4$.'],a:false,sol:[['Setengah = $1/2$.','One half = $1/2$.'],['$1/4$ = seperempat. Jadi <b>Salah</b>.','$1/4$ = one quarter. So <b>False</b>.']]},
+{t:'tf',q:['$3/4 = 1/4 + 1/4 + 1/4$','$3/4 = 1/4 + 1/4 + 1/4$'],a:true,sol:[['$3/4$ adalah 3 bagian dari 4. Setiap bagian = $1/4$.','$3/4$ is 3 parts out of 4. Each part = $1/4$.'],['3 kali $1/4$ = $3/4$. Jadi <b>Benar</b>.','3 lots of $1/4$ = $3/4$. So <b>True</b>.']]},
+{t:'tf',fig:'bar:4:2',q:['$1/2$ sama besar dengan $2/4$.','$1/2$ is the same amount as $2/4$.'],a:true,sol:[['Pada gambar, 2 dari 4 kotak berwarna = tepat separuh.','In the picture, 2 of 4 boxes coloured = exactly half.'],['Jadi $2/4 = 1/2$. <b>Benar</b>.','So $2/4 = 1/2$. <b>True</b>.']]},
+{t:'pair',q:['Pasangkan kata dengan pecahannya.','Match each word with its fraction.'],pairs:[[['setengah','one half'],'$1/2$'],[['seperempat','one quarter'],'$1/4$'],[['tiga perempat','three quarters'],'$3/4$'],[['satu utuh','one whole'],'$4/4$']],
+ sol:[['setengah = $1/2$, seperempat = $1/4$, tiga perempat = $3/4$.','one half = $1/2$, one quarter = $1/4$, three quarters = $3/4$.'],['Satu utuh = semua bagian = $4/4 = 1$.','One whole = all parts = $4/4 = 1$.']]},
+{t:'sort',q:['Urutkan dari yang <b>terkecil</b> ke <b>terbesar</b>.','Order from <b>smallest</b> to <b>largest</b>.'],items:['$1/4$','$1/2$','$3/4$','$4/4$'],
+ sol:[['Ubah ke per empat: $1/4$, $2/4$, $3/4$, $4/4$.','Change to fourths: $1/4$, $2/4$, $3/4$, $4/4$.'],['Urutkan pembilang: 1, 2, 3, 4.','Order the numerators: 1, 2, 3, 4.'],['Jawaban: $1/4$, $1/2$, $3/4$, $4/4$.','Answer: $1/4$, $1/2$, $3/4$, $4/4$.']]},
+{t:'cb',q:['Pilih <b>semua</b> pernyataan yang benar.','Choose <b>all</b> true statements.'],opts:[['$1/4$ lebih kecil dari $1/2$','$1/4$ is smaller than $1/2$'],['$3/4$ lebih besar dari $1/2$','$3/4$ is greater than $1/2$'],['$1/4$ lebih besar dari $3/4$','$1/4$ is greater than $3/4$'],['$4/4 = 1$','$4/4 = 1$']],a:[0,1,3],
+ sol:[['Ubah ke per empat: $1/4$, $1/2 = 2/4$, $3/4$.','Change to fourths: $1/4$, $1/2 = 2/4$, $3/4$.'],['1 kotak < 2 kotak < 3 kotak, jadi $1/4 < 1/2 < 3/4$.','1 box < 2 boxes < 3 boxes, so $1/4 < 1/2 < 3/4$.'],['$4/4$ = semua bagian = 1 ✔. "$1/4$ lebih besar dari $3/4$" salah ✘.','$4/4$ = all parts = 1 ✔. "$1/4$ is greater than $3/4$" is false ✘.']]}
+];
+D.t4=[
+{t:'fill',q:['Hitung.','Calculate.'],tpl:['$1/2$ dari 6 = [_]','$1/2$ of 6 = [_]'],a:['3'],sol:[['$6 : 2 = 3$.','$6 : 2 = 3$.'],['$3 × 1 = 3$. Jawaban: 3.','$3 × 1 = 3$. Answer: 3.']]},
+{t:'fill',q:['Hitung.','Calculate.'],tpl:['$1/2$ dari 20 = [_]','$1/2$ of 20 = [_]'],a:['10'],sol:[['$20 : 2 = 10$.','$20 : 2 = 10$.'],['$10 × 1 = 10$. Jawaban: 10.','$10 × 1 = 10$. Answer: 10.']]},
+{t:'fill',fig:'set:8:2:c',q:['Hitung.','Calculate.'],tpl:['$1/4$ dari 8 = [_]','$1/4$ of 8 = [_]'],a:['2'],sol:[['$8 : 4 = 2$.','$8 : 4 = 2$.'],['$2 × 1 = 2$. Jawaban: 2.','$2 × 1 = 2$. Answer: 2.']]},
+{t:'fill',q:['Hitung.','Calculate.'],tpl:['$1/4$ dari 16 = [_]','$1/4$ of 16 = [_]'],a:['4'],sol:[['$16 : 4 = 4$.','$16 : 4 = 4$.'],['$4 × 1 = 4$. Jawaban: 4.','$4 × 1 = 4$. Answer: 4.']]},
+{t:'fill',fig:'set:4:3:c',q:['Hitung.','Calculate.'],tpl:['$3/4$ dari 4 = [_]','$3/4$ of 4 = [_]'],a:['3'],sol:[['Bagi dengan penyebut: $4 : 4 = 1$.','Divide by the denominator: $4 : 4 = 1$.'],['Kali dengan pembilang: $1 × 3 = 3$. Jawaban: 3.','Multiply by the numerator: $1 × 3 = 3$. Answer: 3.']]},
+{t:'fill',q:['Hitung.','Calculate.'],tpl:['$3/4$ dari 12 = [_]','$3/4$ of 12 = [_]'],a:['9'],sol:[['Bagi dengan penyebut: $12 : 4 = 3$.','Divide by the denominator: $12 : 4 = 3$.'],['Kali dengan pembilang: $3 × 3 = 9$. Jawaban: 9.','Multiply by the numerator: $3 × 3 = 9$. Answer: 9.']]},
+{t:'mc',fig:'set:8:0:s',q:['Ada 8 bintang. Berapa $1/4$ dari 8 bintang?','There are 8 stars. What is $1/4$ of 8 stars?'],opts:['$2$','$4$','$6$','$8$'],a:0,sol:[['$8 : 4 = 2$.','$8 : 4 = 2$.'],['$2 × 1 = 2$. Jawaban: 2 bintang.','$2 × 1 = 2$. Answer: 2 stars.']]},
+{t:'dd',q:['Lengkapi langkah menghitung $3/4$ dari 20. Seret angka ke kotak.','Complete the steps to find $3/4$ of 20. Drag the numbers into the boxes.'],
+ zones:[{l:['Langkah 1: $20 : 4 =$','Step 1: $20 : 4 =$'],a:'$5$'},{l:['Langkah 2: $5 × 3 =$','Step 2: $5 × 3 =$'],a:'$15$'},{l:['Jadi $3/4$ dari 20 =','So $3/4$ of 20 ='],a:'$15$'}],chips:['$5$','$15$','$15$','$10$','$4$'],
+ sol:[['Langkah 1: bagi dengan penyebut, $20 : 4 = 5$.','Step 1: divide by the denominator, $20 : 4 = 5$.'],['Langkah 2: kali dengan pembilang, $5 × 3 = 15$.','Step 2: multiply by the numerator, $5 × 3 = 15$.'],['Jawaban: 15.','Answer: 15.']]},
+{t:'pair',q:['Pasangkan soal dengan hasilnya.','Match each problem with its answer.'],pairs:[[['$1/2$ dari 10','$1/2$ of 10'],'$5$'],[['$1/4$ dari 12','$1/4$ of 12'],'$3$'],[['$3/4$ dari 8','$3/4$ of 8'],'$6$'],[['$1/2$ dari 18','$1/2$ of 18'],'$9$']],
+ sol:[['$1/2$ dari 10: $10 : 2 = 5$.','$1/2$ of 10: $10 : 2 = 5$.'],['$1/4$ dari 12: $12 : 4 = 3$.','$1/4$ of 12: $12 : 4 = 3$.'],['$3/4$ dari 8: $8 : 4 = 2$, $2 × 3 = 6$.','$3/4$ of 8: $8 : 4 = 2$, $2 × 3 = 6$.'],['$1/2$ dari 18: $18 : 2 = 9$.','$1/2$ of 18: $18 : 2 = 9$.']]},
+{t:'sort',q:['Urutkan dari hasil <b>terkecil</b> ke <b>terbesar</b>.','Order from the <b>smallest</b> result to the <b>largest</b>.'],items:[['$1/4$ dari 8','$1/4$ of 8'],['$1/2$ dari 8','$1/2$ of 8'],['$3/4$ dari 8','$3/4$ of 8'],['$4/4$ dari 8','$4/4$ of 8']],
+ sol:[['$1/4$ dari 8 = $8 : 4 = 2$.','$1/4$ of 8 = $8 : 4 = 2$.'],['$1/2$ dari 8 = $8 : 2 = 4$.','$1/2$ of 8 = $8 : 2 = 4$.'],['$3/4$ dari 8 = $2 × 3 = 6$; $4/4$ dari 8 = 8.','$3/4$ of 8 = $2 × 3 = 6$; $4/4$ of 8 = 8.'],['Urutan: 2, 4, 6, 8.','Order: 2, 4, 6, 8.']]}
+];
+D.t5=[
+{t:'mc',fig:'pie:4:1:pz',q:['Ayah memotong kue menjadi 4 bagian sama besar. Adik makan 1 potong. Pecahan kue yang dimakan adik adalah ...','Father cuts a cake into 4 equal pieces. Little brother eats 1 piece. The fraction of cake he eats is ...'],opts:['$1/4$','$3/4$','$1/2$','$4/1$'],a:0,
+ sol:[['Semua potong = 4 → penyebut.','All pieces = 4 → denominator.'],['Dimakan = 1 → pembilang.','Eaten = 1 → numerator.'],['Jawaban: $1/4$.','Answer: $1/4$.']]},
+{t:'mc',q:['Dari soal nomor 1, berapa pecahan kue yang <b>tersisa</b>?','From question 1, what fraction of the cake is <b>left</b>?'],opts:['$3/4$','$1/4$','$1/2$','$4/4$'],a:0,
+ sol:[['Sisa potong: $4 - 1 = 3$.','Pieces left: $4 - 1 = 3$.'],['Pecahan sisa: $3/4$.','Fraction left: $3/4$.']]},
+{t:'fill',q:['Sinta punya 10 pensil. $1/2$ pensilnya diberikan kepada Budi. Berapa pensil yang Budi dapat?','Sinta has 10 pencils. She gives $1/2$ of her pencils to Budi. How many pencils does Budi get?'],tpl:['Budi mendapat [_] pensil.','Budi gets [_] pencils.'],a:['5'],
+ sol:[['$1/2$ dari 10: $10 : 2 = 5$.','$1/2$ of 10: $10 : 2 = 5$.'],['$5 × 1 = 5$. Jawaban: 5 pensil.','$5 × 1 = 5$. Answer: 5 pencils.']]},
+{t:'fill',q:['Di kelas ada 24 siswa. $1/4$ siswa memakai kacamata. Berapa siswa yang memakai kacamata?','There are 24 students in a class. $1/4$ of them wear glasses. How many students wear glasses?'],tpl:['[_] siswa','[_] students'],a:['6'],
+ sol:[['$1/4$ dari 24: $24 : 4 = 6$.','$1/4$ of 24: $24 : 4 = 6$.'],['$6 × 1 = 6$. Jawaban: 6 siswa.','$6 × 1 = 6$. Answer: 6 students.']]},
+{t:'fill',q:['Ibu membeli 12 telur. $3/4$ telur dipakai untuk membuat kue. Berapa telur yang dipakai?','Mother buys 12 eggs. She uses $3/4$ of the eggs to bake a cake. How many eggs are used?'],tpl:['[_] telur','[_] eggs'],a:['9'],
+ sol:[['Bagi dengan penyebut: $12 : 4 = 3$.','Divide by the denominator: $12 : 4 = 3$.'],['Kali dengan pembilang: $3 × 3 = 9$.','Multiply by the numerator: $3 × 3 = 9$.'],['Jawaban: 9 telur.','Answer: 9 eggs.']]},
+{t:'fill',q:['Dari soal nomor 5, berapa telur yang <b>tersisa</b>?','From question 5, how many eggs are <b>left</b>?'],tpl:['[_] telur','[_] eggs'],a:['3'],
+ sol:[['Semua telur 12, dipakai 9.','All eggs 12, used 9.'],['Sisa: $12 - 9 = 3$.','Left: $12 - 9 = 3$.'],['Cek: sisa = $1/4$ dari 12 = $12 : 4 = 3$ ✔. Jawaban: 3 telur.','Check: left = $1/4$ of 12 = $12 : 4 = 3$ ✔. Answer: 3 eggs.']]},
+{t:'tf',fig:'vbar:2:1:w',q:['Botol 1 liter terisi air setengahnya. Banyak air di botol adalah $1/2$ liter.','A 1-litre bottle is half full of water. The amount of water is $1/2$ litre.'],a:true,
+ sol:[['Setengah = $1/2$.','Half = $1/2$.'],['Setengah dari 1 liter = $1/2$ liter. Jadi <b>Benar</b>.','Half of 1 litre = $1/2$ litre. So <b>True</b>.']]},
+{t:'cb',q:['Rudi makan $1/4$ pizza. Rina makan $1/2$ pizza (pizza sama besar, dipotong 4). Pilih <b>semua</b> pernyataan yang benar.','Rudi eats $1/4$ of a pizza. Rina eats $1/2$ of a pizza (same-size pizzas, cut into 4). Choose <b>all</b> true statements.'],
+ opts:[['Rina makan lebih banyak.','Rina eats more.'],['Rudi makan lebih banyak.','Rudi eats more.'],['$1/2 = 2/4$, jadi Rina makan 2 potong.','$1/2 = 2/4$, so Rina eats 2 slices.'],['Mereka makan sama banyak.','They eat the same amount.']],a:[0,2],
+ sol:[['Rudi: $1/4$ = 1 potong.','Rudi: $1/4$ = 1 slice.'],['Rina: $1/2 = 2/4$ = 2 potong.','Rina: $1/2 = 2/4$ = 2 slices.'],['2 potong > 1 potong, jadi Rina makan lebih banyak.','2 slices > 1 slice, so Rina eats more.']]},
+{t:'sort',q:['Urutkan langkah menghitung $3/4$ dari 16.','Put the steps for finding $3/4$ of 16 in order.'],items:[['Tulis pembagian dengan penyebut: $16 : 4$','Write the division by the denominator: $16 : 4$'],['Hitung $16 : 4 = 4$','Calculate $16 : 4 = 4$'],['Kalikan dengan pembilang: $4 × 3$','Multiply by the numerator: $4 × 3$'],['Jawaban: 12','Answer: 12']],
+ sol:[['Langkah 1: bagi 16 dengan penyebut 4.','Step 1: divide 16 by the denominator 4.'],['Langkah 2: $16 : 4 = 4$.','Step 2: $16 : 4 = 4$.'],['Langkah 3: kali dengan pembilang 3: $4 × 3 = 12$.','Step 3: multiply by the numerator 3: $4 × 3 = 12$.'],['Langkah 4: jawaban 12.','Step 4: the answer is 12.']]},
+{t:'dd',q:['Lengkapi kalimat tentang $3/4$. Seret kartu ke kotak.','Complete the sentences about $3/4$. Drag the cards into the boxes.'],
+ zones:[{l:['Angka 3 disebut','The number 3 is called the'],a:'pembilang'},{l:['Angka 4 disebut','The number 4 is called the'],a:'penyebut'},{l:['$3/4$ artinya 3 dari ... bagian sama besar','$3/4$ means 3 of ... equal parts'],a:'$4$'}],
+ chips:[['pembilang','numerator'],['penyebut','denominator'],'$4$','$3$'],
+ sol:[['3 di atas → pembilang.','3 on top → numerator.'],['4 di bawah → penyebut.','4 at the bottom → denominator.'],['$3/4$ = 3 dari <b>4</b> bagian sama besar.','$3/4$ = 3 of <b>4</b> equal parts.']]}
+];
+
+/* ============ QUESTION ENGINE ============ */
+const TYPE={mc:['Pilih satu jawaban','Choose one answer'],cb:['Pilih semua jawaban yang benar','Choose all correct answers'],tf:['Pilih Benar atau Salah','Choose True or False'],
+ fill:['Ketik jawabanmu di kotak','Type your answer in the box'],sort:['Urutkan dengan tombol ▲ ▼','Put in order with the ▲ ▼ buttons'],
+ pair:['Klik kiri, lalu klik pasangannya di kanan','Click on the left, then click its match on the right'],dd:['Seret kartu ke kotak (atau klik kartu, lalu klik kotak)','Drag a card to a box (or click a card, then click a box)']};
+const REG={};
+function norm(v){return String(v).trim().replace(/\s+/g,'').replace(',','.').toLowerCase();}
+
+function buildQ(q,set,i,kind){
+  const el=document.createElement('div');el.className='card q';el.id=`q-${set}-${i}`;
+  let h=`<div class="q-top"><span class="q-num">${B('Soal '+(i+1),'Question '+(i+1))}</span><span class="q-type">ℹ️ ${B(TYPE[q.t][0],TYPE[q.t][1])}</span></div>`;
+  h+=`<div class="q-text">${bi(q.q)}</div>`;
+  if(q.fig)h+=`<div class="figq">${fig(q.fig)}</div>`;
+  h+=`<div class="q-body"></div><div class="q-act"><button class="btn solid chk">✔ ${B('Periksa','Check')}</button><button class="btn rst">↺ ${B('Ulangi','Reset')}</button></div><div class="fb" aria-live="polite"></div>`;
+  if(q.hint)h+=`<details class="hint"><summary>💡 ${B('Petunjuk','Hint')}</summary><div class="dbody">${bi(q.hint)}</div></details>`;
+  const lab=kind==='task'?B('Lihat Penjelasan','Show Explanation'):B('Lihat Pembahasan','Show Solution');
+  h+=`<details class="sol"><summary>📖 ${lab}</summary><div class="dbody"><ol class="steps">${q.sol.map(s=>`<li>${bi(s)}</li>`).join('')}</ol></div></details>`;
+  el.innerHTML=h;
+  const body=el.querySelector('.q-body');let check;
+  const name=`r-${set}-${i}`;
+
+  if(q.t==='mc'||q.t==='cb'){
+    const isFig=q.opts.some(o=>typeof o==='string'&&o.includes('[fig:'));
+    const order=shuffle(q.opts.map((_,k)=>k));
+    body.innerHTML=`<div class="opts ${isFig?'figs':''}">${order.map((k,n)=>`<label class="opt"><input type="${q.t==='mc'?'radio':'checkbox'}" name="${name}" value="${k}"><span class="ol">${'ABCDE'[n]}.</span><span>${bi(q.opts[k])}</span></label>`).join('')}</div>`;
+    body.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>body.querySelectorAll('.opt').forEach(o=>o.classList.toggle('picked',o.querySelector('input').checked))));
+    check=()=>{const ch=[...body.querySelectorAll('input:checked')].map(x=>+x.value);if(!ch.length)return null;
+      if(q.t==='mc')return ch[0]===q.a;const A=q.a.slice().sort().join(),C=ch.sort().join();return A===C;};
+  }
+  else if(q.t==='tf'){
+    const order=shuffle([true,false]);
+    body.innerHTML=`<div class="opts" style="grid-template-columns:repeat(2,minmax(140px,220px))">${order.map(v=>`<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${v?B('Benar','True'):B('Salah','False')}</span></label>`).join('')}</div>`;
+    body.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>body.querySelectorAll('.opt').forEach(o=>o.classList.toggle('picked',o.querySelector('input').checked))));
+    check=()=>{const c=body.querySelector('input:checked');if(!c)return null;return (c.value==='true')===q.a;};
+  }
+  else if(q.t==='fill'){
+    let k=0;const idT=Array.isArray(q.tpl)?q.tpl[0]:q.tpl;const enT=Array.isArray(q.tpl)?q.tpl[1]:null;
+    const idH=fmt(idT).replace(/\[_\]/g,()=>`<input type="text" inputmode="numeric" autocomplete="off" data-k="${k++}" aria-label="jawaban ${k}">`);
+    body.innerHTML=`<div class="fillline">${idH}${enT?`<span class="en">${fmt(enT).replace(/\[_\]/g,'___')}</span>`:''}</div>`;
+    check=()=>{const ins=[...body.querySelectorAll('input')];if(ins.some(x=>x.value.trim()===''))return null;let ok=true;
+      ins.forEach((x,j)=>{const good=norm(x.value)===norm(q.a[j]);x.classList.toggle('good',good);x.classList.toggle('bad',!good);if(!good)ok=false;});return ok;};
+  }
+  else if(q.t==='sort'){
+    let order=shuffle(q.items.map((_,k)=>k));let tries=0;while(order.every((v,k)=>v===k)&&tries++<20)order=shuffle(order);
+    body.innerHTML=`<ul class="sortlist"></ul>`;const ul=body.querySelector('ul');
+    const draw=()=>{ul.innerHTML=order.map((k,p)=>`<li data-k="${k}"><span class="pos">${p+1}</span><span class="itm">${bi(q.items[k])}</span><button class="up" aria-label="naik">▲</button><button class="dn" aria-label="turun">▼</button></li>`).join('');renderMath(ul);
+      ul.querySelectorAll('li').forEach((li,p)=>{li.querySelector('.up').onclick=()=>{if(p>0){[order[p-1],order[p]]=[order[p],order[p-1]];draw();}};
+        li.querySelector('.dn').onclick=()=>{if(p<order.length-1){[order[p+1],order[p]]=[order[p],order[p+1]];draw();}};});};
+    draw();check=()=>order.every((v,k)=>v===k);
+  }
+  else if(q.t==='pair'){
+    const rOrder=shuffle(q.pairs.map((_,k)=>k));const asg=new Array(q.pairs.length).fill(null);let selL=null;
+    body.innerHTML=`<div class="pairwrap"><div class="pcol"><h5>${B('Kolom kiri','Left column')}</h5>${q.pairs.map((p,k)=>`<div class="pitem l" data-k="${k}"><span class="badge">${k+1}</span><span>${bi(p[0])}</span><span class="slot">?</span></div>`).join('')}</div>
+      <div class="pcol"><h5>${B('Kolom kanan','Right column')}</h5>${rOrder.map(k=>`<div class="pitem r" data-k="${k}"><span>${bi(q.pairs[k][1])}</span></div>`).join('')}</div></div>`;
+    const Ls=[...body.querySelectorAll('.pitem.l')],Rs=[...body.querySelectorAll('.pitem.r')];
+    const refresh=()=>{Ls.forEach((l,k)=>{const s=l.querySelector('.slot');if(asg[k]===null){s.innerHTML='?';}else{const r=Rs.find(x=>+x.dataset.k===asg[k]);s.innerHTML=r.querySelector('span').innerHTML;}l.classList.toggle('sel',selL===k);l.style.borderColor='';});
+      Rs.forEach(r=>r.classList.toggle('used',asg.includes(+r.dataset.k)));};
+    Ls.forEach(l=>l.onclick=()=>{selL=+l.dataset.k;refresh();});
+    Rs.forEach(r=>r.onclick=()=>{if(selL===null){selL=asg.indexOf(null);if(selL<0)return;}const rk=+r.dataset.k;const prev=asg.indexOf(rk);if(prev>=0)asg[prev]=null;asg[selL]=rk;
+      const nxt=asg.indexOf(null);selL=nxt>=0?nxt:null;refresh();});
+    selL=0;refresh();
+    check=()=>{if(asg.includes(null))return null;let ok=true;Ls.forEach((l,k)=>{const g=asg[k]===k;l.style.borderColor=g?'var(--ok)':'var(--warn)';if(!g)ok=false;});return ok;};
+  }
+  else if(q.t==='dd'){
+    const cOrder=shuffle(q.chips.map((_,k)=>k));let selC=null;
+    body.innerHTML=`<div class="bank">${cOrder.map(k=>`<span class="chip" draggable="true" id="c-${set}-${i}-${k}" data-key="${esc(keyOf(q.chips[k]))}">${bi(q.chips[k])}</span>`).join('')}</div>
+      <div class="zones">${q.zones.map((z,k)=>`<div class="zone"><span>${bi(z.l)}</span><span class="drop" data-z="${k}"></span></div>`).join('')}</div>`;
+    const bank=body.querySelector('.bank');
+    const place=(chip,drop)=>{if(drop.firstElementChild)bank.appendChild(drop.firstElementChild);drop.appendChild(chip);drop.classList.remove('bad','good');chip.classList.remove('sel');selC=null;};
+    body.querySelectorAll('.chip').forEach(c=>{c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.id);});
+      c.addEventListener('click',e=>{e.stopPropagation();if(c.parentElement.classList.contains('drop')){const d=c.parentElement;bank.appendChild(c);d.classList.remove('bad','good');return;}
+        body.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));selC=c;c.classList.add('sel');});});
+    body.querySelectorAll('.drop').forEach(d=>{d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});d.addEventListener('dragleave',()=>d.classList.remove('over'));
+      d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');const c=document.getElementById(e.dataTransfer.getData('text/plain'));if(c&&body.contains(c))place(c,d);});
+      d.addEventListener('click',()=>{if(selC)place(selC,d);});});
+    bank.addEventListener('dragover',e=>e.preventDefault());
+    bank.addEventListener('drop',e=>{e.preventDefault();const c=document.getElementById(e.dataTransfer.getData('text/plain'));if(c&&body.contains(c)){const p=c.parentElement;bank.appendChild(c);p.classList.remove('bad','good');}});
+    check=()=>{const ds=[...body.querySelectorAll('.drop')];if(ds.some(d=>!d.firstElementChild))return null;let ok=true;
+      ds.forEach((d,k)=>{const g=d.firstElementChild.dataset.key===q.zones[k].a;d.classList.toggle('good',g);d.classList.toggle('bad',!g);if(!g)ok=false;});return ok;};
+  }
+
+  const fb=el.querySelector('.fb');
+  const doCheck=()=>{const r=check();
+    if(r===null){fb.className='fb no';fb.innerHTML=`✋ ${B('Jawab semua bagian dulu ya.','Please answer every part first.')}`;}
+    else if(r){fb.className='fb ok';fb.innerHTML=`✔ ${B('Benar! Kerja bagus.','Correct! Great work.')}`;}
+    else{fb.className='fb no';fb.innerHTML=`🙂 ${B('Belum tepat. Lihat lagi pelan-pelan, lalu coba lagi. Kamu juga boleh membuka pembahasan.','Not quite yet. Look again slowly, then try again. You may also open the solution.')}`;}
+    return r===true;};
+  el.querySelector('.chk').onclick=doCheck;
+  el.querySelector('.rst').onclick=()=>{const n=buildQ(q,set,i,kind);el.replaceWith(n);renderMath(n);};
+  REG[el.id]=doCheck;
+  return el;}
+
+function renderSet(holder){const set=holder.dataset.set,kind=holder.dataset.kind;holder.innerHTML='';
+  D[set].forEach((q,i)=>holder.appendChild(buildQ(q,set,i,kind)));
+  if(kind==='task'){const w=document.createElement('div');w.innerHTML=`<button class="btn solid">🏁 ${B('Periksa Semua & Lihat Nilai','Check All & See Score')}</button><div class="score"></div>`;
+    holder.appendChild(w);const sc=w.querySelector('.score');
+    w.querySelector('button').onclick=()=>{let ok=0;D[set].forEach((_,i)=>{const f=REG[`q-${set}-${i}`];if(f&&f())ok++;});
+      sc.classList.add('show');sc.innerHTML=`${B('Nilai kamu','Your score')}: ${ok} / ${D[set].length} ${ok===D[set].length?'🌟':''}<span class="en">${ok===D[set].length?'Semua benar! / All correct!':'Buka penjelasan untuk soal yang belum benar. / Open the explanation for questions that are not correct yet.'}</span>`;};}}
+
+function renderMath(el){if(window.renderMathInElement){renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}}
+
+/* ============ REFLECTION & FOLLOW-UP ============ */
+const REF=[['Apa arti <b>pembilang</b>? Jelaskan dengan kata-katamu.','What does the <b>numerator</b> mean? Explain in your own words.'],
+ ['Apa arti <b>penyebut</b>?','What does the <b>denominator</b> mean?'],
+ ['Sebutkan satu benda di rumahmu yang bisa dibagi menjadi $1/2$ atau $1/4$.','Name one thing at home that can be divided into $1/2$ or $1/4$.'],
+ ['Bagian mana yang masih terasa sulit?','Which part still feels difficult?']];
+const FUP=[
+ {q:['Tulis pembilang dan penyebut dari $5/6$.','Write the numerator and denominator of $5/6$.'],a:[['Pembilang = 5 (atas), penyebut = 6 (bawah).','Numerator = 5 (top), denominator = 6 (bottom).']]},
+ {q:['Gambar persegi panjang, bagi menjadi 4 bagian sama besar, lalu warnai $3/4$ bagiannya.','Draw a rectangle, divide it into 4 equal parts, then colour $3/4$ of it.'],fig:'bar:4:3',a:[['Bagi menjadi 4 kotak sama besar, warnai 3 kotak.','Split it into 4 equal boxes, colour 3 boxes.']]},
+ {q:['Berapa $1/4$ dari 20?','What is $1/4$ of 20?'],a:[['$20 : 4 = 5$, lalu $5 × 1 = 5$.','$20 : 4 = 5$, then $5 × 1 = 5$.'],['Jawaban: 5.','Answer: 5.']]},
+ {q:['Berapa $3/4$ dari 20?','What is $3/4$ of 20?'],a:[['$20 : 4 = 5$.','$20 : 4 = 5$.'],['$5 × 3 = 15$. Jawaban: 15.','$5 × 3 = 15$. Answer: 15.']]},
+ {q:['Mana yang lebih besar, $1/2$ atau $1/4$?','Which is greater, $1/2$ or $1/4$?'],a:[['$1/2 = 2/4$. 2 bagian lebih banyak dari 1 bagian.','$1/2 = 2/4$. 2 parts are more than 1 part.'],['Jawaban: $1/2$ lebih besar.','Answer: $1/2$ is greater.']]}];
+function buildExtras(){
+  document.getElementById('reflect').innerHTML=REF.map((r,k)=>`<div class="reflect-q"><b>${k+1}.</b> ${bi(r)}
+    <div class="emo">${[['😀','Saya paham','I understand'],['🙂','Sedikit paham','I partly understand'],['😕','Belum paham','I do not understand yet']].map(e=>`<button>${e[0]} ${B(e[1],e[2])}</button>`).join('')}</div>
+    <textarea placeholder="Tulis jawabanmu di sini... / Write your answer here..."></textarea></div>`).join('');
+  document.querySelectorAll('.emo').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+  document.getElementById('follow').innerHTML=FUP.map((f,k)=>`<div class="box ex"><b>${k+1}.</b> ${bi(f.q)}
+    <details><summary>📖 ${B('Lihat Jawaban','Show Answer')}</summary><div class="dbody">${f.fig?`<div class="figq">${fig(f.fig)}</div>`:''}<ol class="steps">${f.a.map(s=>`<li>${bi(s)}</li>`).join('')}</ol></div></details></div>`).join('');}
+
+/* ============ NAV / UI ============ */
+const ORDER=['s1','s2','s3','s4','s5','s6','s7','t1','t2','t3','t4','t5'];let cur='s1';
+function show(id){if(!ORDER.includes(id))id='s1';cur=id;
+  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('show',s.id===id));
+  document.querySelectorAll('.nav a').forEach(a=>{a.classList.toggle('active',a.dataset.s===id);if(ORDER.indexOf(a.dataset.s)<ORDER.indexOf(id))a.classList.add('done');});
+  const i=ORDER.indexOf(id);document.getElementById('prevBtn').style.visibility=i>0?'visible':'hidden';document.getElementById('nextBtn').style.visibility=i<ORDER.length-1?'visible':'hidden';
+  window.scrollTo({top:0});}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-fig]').forEach(f=>f.insertAdjacentHTML('afterbegin',fig(f.dataset.fig)));
+  document.querySelectorAll('.qset').forEach(renderSet);
+  buildExtras();
+  renderMath(document.body);
+  document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.s);history.replaceState(null,'','#'+a.dataset.s);}));
+  document.getElementById('prevBtn').onclick=()=>{const i=ORDER.indexOf(cur);if(i>0)show(ORDER[i-1]);};
+  document.getElementById('nextBtn').onclick=()=>{const i=ORDER.indexOf(cur);if(i<ORDER.length-1)show(ORDER[i+1]);};
+  const tr=document.getElementById('btnTr');
+  tr.onclick=()=>{const off=document.body.classList.toggle('no-en');tr.setAttribute('aria-pressed',String(!off));
+    tr.innerHTML=off?'🌐 Terjemahan: NONAKTIF <span class="en-i">(Translation: OFF)</span>':'🌐 Terjemahan: AKTIF <span class="en-i">(Translation: ON)</span>';};
+  let fs=18;const setFs=v=>{fs=Math.max(15,Math.min(24,v));document.documentElement.style.setProperty('--fs',fs+'px');};
+  document.getElementById('btnFsp').onclick=()=>setFs(fs+1);document.getElementById('btnFsm').onclick=()=>setFs(fs-1);
+  const open=id=>document.getElementById(id).classList.add('show');
+  document.getElementById('btnRules').onclick=()=>open('mRules');document.getElementById('btnCalm').onclick=()=>open('mCalm');
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('show'));
+  document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.show').forEach(m=>m.classList.remove('show'));});
+  show(location.hash.slice(1)||'s1');
+});
+</script>
+</body>
+</html>
