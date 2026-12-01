@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips Sumatif Kelas 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear tutor's workbook — encouraging but exam-focused
+   IDEA: a worksheet from Math Tutoring by Deni, one card per kisi-kisi point
+   PICTURE: a number line with a hop (−3 + 5 = 2) in the header; the quiz itself is the main picture
+   COLOUR and TYPE: tomato red field, deep blue ink, sunflower accent; Lexend + Nunito Sans
+   LAYOUT: modest header band, chapter tabs, topic chips, then stacked topic cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11131b);--ink:light-dark(#18203a,#eef0f8);--mut:light-dark(#5a6178,#a9afc4);
+--red:light-dark(#e4572e,#c9452040);--redS:#e4572e;--blue:light-dark(#1b3a8c,#9db4ff);--sun:#ffc914;
+--card:light-dark(#f5f6fa,#1a1d29);--line:light-dark(#dfe2ec,#2c3042);
+--ok:light-dark(#127a4a,#5fd39a);--okbg:light-dark(#e3f6ec,#173326);--no:light-dark(#b8321a,#ff8f78);--nobg:light-dark(#fde8e3,#3a1e19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{background:var(--redS);color:#fff;padding-bottom:18px}
+header .brand{font-weight:700;opacity:.92;font-size:15px}
+header h1{font-size:clamp(30px,5vw,48px);margin:.25em 0 .3em}
+header p{margin:0;max-width:62ch}
+.fig{position:relative;height:120px;margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.meter{display:flex;gap:12px;align-items:center;margin-top:10px;font-weight:700;font-size:15px}
+.meter .bar{flex:1;height:12px;background:#ffffff40;border-radius:9px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width .4s}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:8px;max-width:1040px;margin:0 auto;padding:10px max(5vw,16px) 0;overflow-x:auto}
+.tab{flex:none;font:600 15.5px Lexend,sans-serif;border:0;background:none;color:var(--mut);padding:10px 14px 12px;border-bottom:4px solid transparent;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--redS)}
+.tab small{font:700 12.5px "Nunito Sans",sans-serif;margin-left:6px;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips a{font-size:14px;text-decoration:none;color:var(--blue);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:700}
+.chips a.done{background:var(--okbg);border-color:transparent;color:var(--ok)}
+.ch-head h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+.ch-head p{color:var(--mut);margin:0 0 16px}
+.topic{border:1.5px solid var(--line);border-radius:18px;margin:0 0 26px;overflow:hidden;scroll-margin-top:80px}
+.thead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 20px;background:var(--card)}
+.thead h3{font-size:clamp(19px,2.4vw,23px)}
+.thead .sc{flex:none;font-weight:700;color:var(--blue);font-size:15px;white-space:nowrap}
+.tip{padding:16px 20px 4px;display:grid;gap:10px}
+.tip .en{margin:0;font-size:17px}
+.tip .id{margin:0;font-style:italic;color:var(--mut);font-size:14.5px}
+.trick{display:flex;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:12px;padding:10px 14px;font-size:15.5px}
+.trick b{flex:none;font-family:Lexend,sans-serif;font-size:13.5px}
+.qs{padding:8px 20px 18px;display:grid;gap:16px}
+.q{border-top:1px dashed var(--line);padding-top:14px}
+.q p{margin:0 0 10px;font-weight:700}
+.q p span.n{color:var(--redS);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{font:inherit;font-size:15.5px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:46px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.tab:focus-visible,.reset:focus-visible,.chips a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700;font-size:13.5px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .l{background:var(--ok);color:var(--bg)}
+.opt.no{background:var(--nobg);border-color:var(--no)}.opt.no .l{background:var(--no);color:var(--bg)}
+.opt:disabled{cursor:default}
+.exp{margin-top:10px;font-size:15px;border-left:4px solid var(--ok);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0}
+.exp.bad{border-left-color:var(--no)}
+.exp b{font-family:Lexend,sans-serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.86em;margin:0 2px}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.reset{font:700 14px "Nunito Sans",sans-serif;border:1.5px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+footer{color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.thead{padding:14px 16px}.tip,.qs{padding-inline:16px}.fig{height:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="brand">Math Tutoring by Deni · Kelas 7 · Sumatif Ganjil 2026</div>
+    <h1>Tips &amp; trik menaklukkan soal sumatif</h1>
+    <p>22 poin kisi-kisi, masing-masing dengan trik cepat dan 5 soal latihan. Pilih jawaban, langsung lihat pembahasannya.</p>
+    <div class="fig" id="fig"><svg id="nl" role="img" aria-label="Garis bilangan: dari −3 melompat 5 langkah ke kanan sampai 2"></svg></div>
+    <div class="meter"><span id="tot">0 / 110 benar</span><div class="bar"><i id="totbar"></i></div></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Bab"><div class="tabrow" id="tabs" role="tablist"></div></nav>
+<main class="band"><div class="wrap" id="main"></div></main>
+<footer class="band">Latihan disusun dari kisi-kisi Sumatif Ganjil Matematika Kelas 7 · Math Tutoring by Deni</footer>
+<script>
+{
+const CH=[
+{id:'bulat',name:'Bilangan Bulat',sub:'9 poin · di ujian jadi 10 soal',topics:[
+{t:'Letak bilangan bulat pada garis bilangan',en:'Numbers grow to the right and shrink to the left. Zero is the border: positives on the right, negatives on the left. Moving right means add, moving left means subtract.',id:'Bilangan makin besar ke kanan dan makin kecil ke kiri. Nol adalah batas: positif di kanan, negatif di kiri. Geser ke kanan berarti tambah, geser ke kiri berarti kurang.',ex:'Jarak −3 ke 4 = 4 − (−3) = 7 langkah.',q:[
+['Pada garis bilangan, bilangan yang terletak 4 satuan di sebelah kiri 1 adalah …',['−3','−4','5','3'],'Ke kiri berarti dikurangi: 1 − 4 = −3.'],
+['Titik P terletak tepat di tengah antara −5 dan −1. Nilai P adalah …',['−3','−2','−4','3'],'Tengah = (−5 + (−1)) : 2 = −6 : 2 = −3.'],
+['Bilangan bulat yang terletak di antara −3 dan 2 adalah …',['−2, −1, 0, 1','−3, −2, −1, 0, 1, 2','−2, −1, 1','−1, 0, 1'],'"Di antara" berarti −3 dan 2 tidak ikut. Jadi −2, −1, 0, 1.'],
+['Jarak antara −6 dan 3 pada garis bilangan adalah …',['9 satuan','3 satuan','−9 satuan','6 satuan'],'Jarak = 3 − (−6) = 3 + 6 = 9 satuan. Jarak selalu positif.'],
+['Suhu −2°C ditandai pada garis bilangan. Titik yang berada 5 satuan di kanannya menunjukkan suhu …',['3°C','−7°C','7°C','−3°C'],'Ke kanan berarti ditambah: −2 + 5 = 3°C.']]},
+{t:'Mengurutkan dan membandingkan bilangan bulat',en:'Any negative number is smaller than zero, and zero is smaller than any positive number. Among negatives, the one farther from zero is smaller: −9 < −2.',id:'Semua bilangan negatif lebih kecil dari nol, dan nol lebih kecil dari semua bilangan positif. Di antara bilangan negatif, yang lebih jauh dari nol lebih kecil: −9 < −2.',ex:'Urutkan −5, 2, −1 dari terkecil → −5, −1, 2.',q:[
+['Urutan bilangan −4, 3, −7, 0, 5 dari yang terkecil adalah …',['−7, −4, 0, 3, 5','−4, −7, 0, 3, 5','0, 3, −4, 5, −7','5, 3, 0, −4, −7'],'Negatif yang paling jauh dari 0 paling kecil: −7 < −4 < 0 < 3 < 5.'],
+['Pernyataan berikut yang benar adalah …',['−2 > −10','−8 > −3','−5 < −6','0 < −1'],'−2 lebih dekat ke 0 daripada −10, jadi −2 lebih besar.'],
+['Urutan bilangan −12, 8, −1, −15, 4 dari yang terbesar adalah …',['8, 4, −1, −12, −15','−15, −12, −1, 4, 8','8, 4, −15, −12, −1','−1, 4, 8, −12, −15'],'Positif dulu (8, 4), lalu negatif mulai dari yang paling dekat ke 0: −1, −12, −15.'],
+['Suhu empat kota: A = −3°C, B = 2°C, C = −8°C, D = −1°C. Kota yang paling dingin adalah …',['Kota C','Kota A','Kota D','Kota B'],'Paling dingin = bilangan terkecil, yaitu −8°C (kota C).'],
+['Bilangan bulat terbesar yang kurang dari −4 adalah …',['−5','−3','−4','0'],'"Kurang dari −4" berarti di kiri −4. Yang paling dekat dengan −4 adalah −5.']]},
+{t:'Penjumlahan dan pengurangan bilangan bulat',en:'Subtracting is adding the opposite: a − b = a + (−b). Same signs: add and keep the sign. Different signs: subtract, then take the sign of the number with the larger size.',id:'Mengurangi sama dengan menambah lawannya: a − b = a + (−b). Tanda sama: jumlahkan, tanda tetap. Tanda beda: kurangkan, lalu ikuti tanda bilangan yang nilainya (tanpa tanda) lebih besar.',ex:'−9 + 4 = −5 (9 lebih besar dari 4, jadi hasilnya negatif). Ingat: − (−) jadi +.',q:[
+['Hasil dari −8 + 13 adalah …',['5','−5','21','−21'],'Tanda beda → kurangkan: 13 − 8 = 5, ikut tanda 13 (positif).'],
+['Hasil dari −7 − 9 adalah …',['−16','2','−2','16'],'−7 − 9 = −7 + (−9). Tanda sama → jumlahkan, tetap negatif: −16.'],
+['Hasil dari 12 − (−5) adalah …',['17','7','−7','−17'],'Kurang negatif jadi tambah: 12 + 5 = 17.'],
+['Hasil dari −15 + (−6) − (−10) adalah …',['−11','−31','1','11'],'−15 − 6 + 10 = −21 + 10 = −11.'],
+['Hasil dari 25 − 40 + 8 adalah …',['−7','7','−23','−73'],'Kerjakan dari kiri: 25 − 40 = −15, lalu −15 + 8 = −7.']]},
+{t:'Operasi campuran bilangan bulat',en:'Follow the order: brackets first, then × and : from left to right, then + and − from left to right. Sign rule for × and : — same signs give +, different signs give −.',id:'Ikuti urutan: kurung dulu, lalu × dan : dari kiri ke kanan, lalu + dan − dari kiri ke kanan. Aturan tanda × dan : — tanda sama hasilnya +, tanda beda hasilnya −.',ex:'(−3) × (−4) = 12, lalu 12 : (−3) = −4.',q:[
+['Hasil dari 6 + (−4) × 5 adalah …',['−14','10','−10','26'],'Kali dulu: (−4) × 5 = −20. Lalu 6 + (−20) = −14.'],
+['Hasil dari −36 : 4 − 3 × (−2) adalah …',['−3','−15','24','15'],'−36 : 4 = −9 dan 3 × (−2) = −6. Jadi −9 − (−6) = −9 + 6 = −3.'],
+['Hasil dari (−8 + 2) × (−3) adalah …',['18','−18','−14','14'],'Kurung dulu: −8 + 2 = −6. Lalu (−6) × (−3) = 18 (negatif × negatif = positif).'],
+['Hasil dari 48 : (−6) + 5 × (−3) adalah …',['−23','−7','7','23'],'48 : (−6) = −8; 5 × (−3) = −15; −8 + (−15) = −23.'],
+['Hasil dari −2 × (−3) × (−5) : 10 adalah …',['−3','3','−30','30'],'(−2) × (−3) = 6; 6 × (−5) = −30; −30 : 10 = −3.']]},
+{t:'Soal kontekstual: skor murid dalam ulangan',en:'Turn the rule into numbers: correct = positive, wrong = negative, blank = 0 or negative. First find how many answers were wrong or blank, then multiply each group and add.',id:'Ubah aturan menjadi bilangan: benar = positif, salah = negatif, tidak dijawab = 0 atau negatif. Cari dulu banyak jawaban salah atau kosong, lalu kalikan tiap kelompok dan jumlahkan.',ex:'Benar +4, salah −1. Benar 10, salah 2 → 10 × 4 + 2 × (−1) = 40 − 2 = 38.',q:[
+['Aturan ulangan: benar +4, salah −2, tidak dijawab −1. Dari 40 soal, Rina menjawab benar 30 soal dan salah 6 soal, sisanya tidak dijawab. Skor Rina adalah …',['104','112','108','120'],'Tidak dijawab = 40 − 30 − 6 = 4. Skor = 30(4) + 6(−2) + 4(−1) = 120 − 12 − 4 = 104.'],
+['Aturan: benar +3, salah −1, tidak dijawab 0. Dari 25 soal, Budi menjawab benar 18 soal dan tidak menjawab 2 soal. Skor Budi adalah …',['49','54','47','51'],'Salah = 25 − 18 − 2 = 5. Skor = 18(3) + 5(−1) = 54 − 5 = 49.'],
+['Aturan: benar +5, salah −2. Andi menjawab semua 20 soal dan memperoleh skor 79. Banyak soal yang dijawab benar adalah …',['17','15','16','18'],'Misal benar b, salah 20 − b. 5b − 2(20 − b) = 79 → 7b − 40 = 79 → b = 17. Cek: 85 − 6 = 79.'],
+['Aturan: benar +2, salah −1, tidak dijawab 0. Sinta menjawab benar 12 soal dan salah 8 soal. Skor Sinta adalah …',['16','20','24','8'],'12(2) + 8(−1) = 24 − 8 = 16.'],
+['Lomba cerdas cermat: benar +10, salah −5, tidak menjawab 0. Tim A: benar 7, salah 4, tidak menjawab 1. Tim B: benar 6, salah 1, tidak menjawab 5. Pernyataan yang tepat adalah …',['Tim B menang, selisih 5','Tim A menang, selisih 5','Tim A menang, selisih 10','Tim B menang, selisih 15'],'Tim A: 70 − 20 = 50. Tim B: 60 − 5 = 55. Tim B menang dengan selisih 5.']]},
+{t:'Faktor prima',en:'Use a factor tree: keep dividing by the smallest prime (2, 3, 5, 7, …) until you reach 1, then write repeated factors as powers. Quick tests: even → 2; digit sum divisible by 3 → 3; ends in 0 or 5 → 5.',id:'Gunakan pohon faktor: terus bagi dengan bilangan prima terkecil (2, 3, 5, 7, …) sampai hasilnya 1, lalu tulis faktor yang berulang sebagai pangkat. Cek cepat: genap → 2; jumlah angka habis dibagi 3 → 3; berakhiran 0 atau 5 → 5.',ex:'48 = 2 × 24 = 2 × 2 × 12 = … = 2⁴ × 3.',q:[
+['Faktorisasi prima dari 60 adalah …',['2² × 3 × 5','2 × 3 × 5','2³ × 3 × 5','4 × 3 × 5'],'60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5. (4 bukan prima.)'],
+['Faktor prima dari 84 adalah …',['2, 3, 7','2, 4, 7','2, 3, 7, 12','3, 4, 7'],'84 = 2² × 3 × 7. Faktor primanya ditulis sekali saja: 2, 3, 7.'],
+['Faktorisasi prima dari 72 adalah …',['2³ × 3²','2² × 3³','2³ × 9','2⁴ × 3'],'72 = 8 × 9 = 2³ × 3². (9 bukan prima, jadi 2³ × 9 belum selesai.)'],
+['Faktorisasi prima dari 180 adalah …',['2² × 3² × 5','2³ × 3 × 5','2² × 3 × 15','2 × 3² × 10'],'180 = 4 × 45 = 2² × 3² × 5.'],
+['Bilangan yang faktorisasi primanya 2³ × 5 × 7 adalah …',['280','140','210','350'],'2³ × 5 × 7 = 8 × 35 = 280.']]},
+{t:'FPB (Faktor Persekutuan Terbesar)',en:'FPB: take only the primes that appear in every number, each with its smallest power. Story clue: share equally into as many groups as possible → FPB.',id:'FPB: ambil hanya faktor prima yang ada di semua bilangan, masing-masing dengan pangkat terkecil. Petunjuk soal cerita: dibagi sama rata ke sebanyak-banyaknya kelompok → FPB.',ex:'18 = 2 × 3², 30 = 2 × 3 × 5 → FPB = 2 × 3 = 6.',q:[
+['FPB dari 24 dan 36 adalah …',['12','6','72','4'],'24 = 2³ × 3, 36 = 2² × 3². Faktor sama, pangkat terkecil: 2² × 3 = 12.'],
+['FPB dari 42 dan 70 adalah …',['14','7','210','2'],'42 = 2 × 3 × 7, 70 = 2 × 5 × 7. Faktor yang sama: 2 × 7 = 14.'],
+['FPB dari 36, 54, dan 90 adalah …',['18','9','6','270'],'36 = 2² × 3², 54 = 2 × 3³, 90 = 2 × 3² × 5. FPB = 2 × 3² = 18.'],
+['Bu Ani memiliki 24 apel dan 40 jeruk. Buah akan dimasukkan ke kantong sebanyak-banyaknya dengan isi tiap kantong sama. Banyak kantong adalah …',['8','4','120','16'],'"Sebanyak-banyaknya, isi sama" → FPB(24, 40) = 8 kantong.'],
+['Pak Budi membagikan 30 buku dan 45 pensil sama banyak kepada sebanyak-banyaknya siswa. Setiap siswa mendapat …',['2 buku dan 3 pensil','3 buku dan 2 pensil','6 buku dan 9 pensil','15 buku dan 15 pensil'],'FPB(30, 45) = 15 siswa. Tiap siswa: 30 : 15 = 2 buku dan 45 : 15 = 3 pensil.']]},
+{t:'KPK (Kelipatan Persekutuan Terkecil)',en:'KPK: take all the primes, each with its largest power. Story clue: happens together again, at the same time → KPK. For two numbers, FPB × KPK = the product of the numbers.',id:'KPK: ambil semua faktor prima, masing-masing dengan pangkat terbesar. Petunjuk soal cerita: bersamaan lagi, serentak → KPK. Untuk dua bilangan, FPB × KPK = hasil kali kedua bilangan.',ex:'4 = 2², 6 = 2 × 3 → KPK = 2² × 3 = 12.',q:[
+['KPK dari 12 dan 18 adalah …',['36','6','72','216'],'12 = 2² × 3, 18 = 2 × 3². Semua faktor, pangkat terbesar: 2² × 3² = 36.'],
+['KPK dari 8, 12, dan 20 adalah …',['120','240','60','4'],'8 = 2³, 12 = 2² × 3, 20 = 2² × 5. KPK = 2³ × 3 × 5 = 120.'],
+['Lampu A berkedip setiap 6 detik dan lampu B setiap 8 detik. Jika keduanya berkedip bersamaan, mereka akan berkedip bersamaan lagi setelah …',['24 detik','48 detik','14 detik','2 detik'],'"Bersamaan lagi" → KPK(6, 8) = 24 detik.'],
+['Andi berenang setiap 4 hari dan Budi setiap 6 hari. Mereka berenang bersama pada 1 Desember. Mereka akan berenang bersama lagi pada tanggal …',['13 Desember','12 Desember','25 Desember','7 Desember'],'KPK(4, 6) = 12 hari. 1 Desember + 12 hari = 13 Desember.'],
+['FPB dua bilangan adalah 6 dan hasil kali kedua bilangan itu 216. KPK kedua bilangan adalah …',['36','1.296','210','222'],'FPB × KPK = hasil kali kedua bilangan. KPK = 216 : 6 = 36.']]},
+{t:'Soal kontekstual: untung atau rugi',en:'Write profit as a positive number and loss as a negative number, then add them all. A positive total means profit, a negative total means loss. Selling price minus capital also tells profit or loss.',id:'Tulis untung sebagai bilangan positif dan rugi sebagai bilangan negatif, lalu jumlahkan semuanya. Hasil positif berarti untung, hasil negatif berarti rugi. Harga jual dikurangi modal juga menunjukkan untung atau rugi.',ex:'+20.000 + (−35.000) = −15.000 → rugi Rp15.000.',q:[
+['Seorang pedagang hari Senin untung Rp50.000, Selasa rugi Rp20.000, dan Rabu rugi Rp45.000. Keadaan pedagang selama tiga hari itu adalah …',['Rugi Rp15.000','Untung Rp15.000','Untung Rp115.000','Rugi Rp25.000'],'50.000 − 20.000 − 45.000 = −15.000 → rugi Rp15.000.'],
+['Hasil usaha 5 hari (dalam ribu rupiah): +30, −12, +8, −25, +4. Keadaan totalnya adalah …',['Untung Rp5.000','Rugi Rp5.000','Untung Rp79.000','Rugi Rp21.000'],'30 − 12 + 8 − 25 + 4 = 5 → untung Rp5.000.'],
+['Modal Rp200.000, barang terjual seluruhnya Rp175.000. Jika untung ditulis positif dan rugi negatif, keadaan ini ditulis …',['−25.000','25.000','−375.000','375.000'],'Hasil − modal = 175.000 − 200.000 = −25.000 (rugi).'],
+['Sebuah toko bulan Januari rugi Rp40.000, Februari untung Rp65.000, dan Maret rugi. Total tiga bulan untung Rp10.000. Kerugian bulan Maret adalah …',['Rp15.000','Rp35.000','Rp25.000','Rp115.000'],'−40 + 65 − x = 10 → 25 − x = 10 → x = 15. Maret rugi Rp15.000.'],
+['Koperasi rugi Rp12.000 setiap hari selama 3 hari, lalu untung Rp25.000 setiap hari selama 2 hari. Keadaan koperasi selama 5 hari adalah …',['Untung Rp14.000','Rugi Rp14.000','Untung Rp13.000','Rugi Rp86.000'],'3 × (−12.000) + 2 × 25.000 = −36.000 + 50.000 = 14.000 → untung.']]}
+]},
+{id:'pecahan',name:'Bilangan Pecahan',sub:'9 poin · di ujian jadi 12 soal + 1 esai',topics:[
+{t:'Mengubah pecahan ke bentuk lain',en:'Fraction to decimal: make the denominator 10, 100 or 1000, or divide. Decimal to percent: multiply by 100. Mixed to improper: (whole × denominator + numerator) over the same denominator.',id:'Pecahan ke desimal: jadikan penyebut 10, 100, atau 1000, atau bagi langsung. Desimal ke persen: kalikan 100. Campuran ke biasa: (bilangan bulat × penyebut + pembilang) per penyebut yang sama.',ex:'[1/4] = [25/100] = 0,25 = 25%. Dan 2 [1/3] = [7/3].',q:[
+['Bentuk desimal dari [3/4] adalah …',['0,75','0,34','0,43','7,5'],'[3/4] = [75/100] = 0,75.'],
+['Bentuk pecahan biasa dari 2 [3/5] adalah …',['[13/5]','[6/5]','[11/5]','[23/5]'],'(2 × 5 + 3) per 5 = [13/5].'],
+['Bentuk pecahan paling sederhana dari 0,35 adalah …',['[7/20]','[35/10]','[3/5]','[7/2]'],'0,35 = [35/100], dibagi FPB 5 → [7/20].'],
+['Bentuk persen dari [3/8] adalah …',['37,5%','38%','3,75%','0,375%'],'[3/8] × 100% = 300 : 8 % = 37,5%.'],
+['Bentuk pecahan campuran dari [45/6] adalah …',['7 [1/2]','6 [1/2]','7 [1/6]','8 [1/2]'],'45 : 6 = 7 sisa 3 → 7 [3/6] = 7 [1/2].']]},
+{t:'Mengurutkan pecahan biasa',en:'Make the denominators the same (use the KPK) or change every fraction to a decimal, then compare. Same numerator? The larger denominator gives the smaller fraction.',id:'Samakan penyebut (pakai KPK) atau ubah semua pecahan ke desimal, lalu bandingkan. Pembilang sama? Penyebut yang lebih besar menghasilkan pecahan yang lebih kecil.',ex:'[3/5] dan [2/3] → [9/15] < [10/15], jadi [3/5] < [2/3].',q:[
+['Urutan [2/3], [1/2], [3/4] dari yang terkecil adalah …',['[1/2], [2/3], [3/4]','[2/3], [1/2], [3/4]','[3/4], [2/3], [1/2]','[1/2], [3/4], [2/3]'],'Samakan penyebut 12: [6/12], [8/12], [9/12] → [1/2], [2/3], [3/4].'],
+['Urutan [5/6], [3/4], [7/12] dari yang terbesar adalah …',['[5/6], [3/4], [7/12]','[7/12], [3/4], [5/6]','[3/4], [5/6], [7/12]','[5/6], [7/12], [3/4]'],'Penyebut 12: [10/12], [9/12], [7/12].'],
+['Urutan 0,45; [2/5]; 48% dari yang terkecil adalah …',['[2/5]; 0,45; 48%','0,45; [2/5]; 48%','48%; 0,45; [2/5]','[2/5]; 48%; 0,45'],'Ubah ke desimal: 0,45; 0,4; 0,48 → 0,4 < 0,45 < 0,48.'],
+['Pecahan yang nilainya di antara [1/3] dan [1/2] adalah …',['[2/5]','[1/4]','[3/5]','[2/3]'],'[1/3] ≈ 0,33 dan [1/2] = 0,5. [2/5] = 0,4 ada di antaranya.'],
+['Pecahan yang paling besar adalah …',['[5/11]','[3/7]','[4/9]','[2/5]'],'Desimal: [3/7] ≈ 0,429; [4/9] ≈ 0,444; [5/11] ≈ 0,455; [2/5] = 0,4. Terbesar [5/11].']]},
+{t:'Soal kontekstual pecahan desimal',en:'Line up the decimal commas before adding or subtracting; fill empty places with 0. When multiplying, multiply as whole numbers, then count the decimal places.',id:'Sejajarkan tanda koma sebelum menjumlah atau mengurang; isi tempat kosong dengan 0. Saat mengalikan, kalikan seperti bilangan bulat, lalu hitung banyak angka di belakang koma.',ex:'3,2 + 1,45 = 3,20 + 1,45 = 4,65.',q:[
+['Ibu membeli 2,5 kg gula dan 1,75 kg tepung. Berat seluruh belanjaan Ibu adalah …',['4,25 kg','3,75 kg','4,5 kg','4,75 kg'],'Sejajarkan koma: 2,50 + 1,75 = 4,25 kg.'],
+['Tali sepanjang 5 m dipotong 1,35 m dan 2,4 m. Sisa tali adalah …',['1,25 m','1,65 m','2,25 m','3,75 m'],'Terpakai 1,35 + 2,40 = 3,75 m. Sisa 5,00 − 3,75 = 1,25 m.'],
+['Harga 1 liter bensin Rp10.000. Ayah membeli 3,5 liter. Uang yang dibayar Ayah adalah …',['Rp35.000','Rp30.500','Rp3.500','Rp350.000'],'3,5 × 10.000 = 35.000.'],
+['Tinggi Rani 1,48 m dan tinggi Dodi 1,6 m. Selisih tinggi mereka adalah …',['0,12 m','0,32 m','0,88 m','1,2 m'],'1,60 − 1,48 = 0,12 m.'],
+['Air 12,6 liter dituang sama rata ke dalam 6 botol. Isi setiap botol adalah …',['2,1 liter','2,01 liter','2,6 liter','1,26 liter'],'12,6 : 6 = 2,1 liter.']]},
+{t:'Tambah dan kurang pecahan biasa dan campuran',en:'Use the same denominator (the KPK) before adding or subtracting. For mixed numbers, work with the whole parts and fraction parts separately, or change them to improper fractions to stay safe.',id:'Samakan penyebut (KPK) sebelum menjumlah atau mengurang. Untuk pecahan campuran, hitung bagian bulat dan bagian pecahan terpisah, atau ubah ke pecahan biasa agar aman.',ex:'[1/2] + [1/3] = [3/6] + [2/6] = [5/6].',q:[
+['Hasil dari [2/3] + [1/4] adalah …',['[11/12]','[3/7]','[3/12]','[2/12]'],'KPK 12: [8/12] + [3/12] = [11/12]. Jangan jumlahkan penyebutnya!'],
+['Hasil dari [5/6] − [3/8] adalah …',['[11/24]','[2/14]','[1/12]','[13/24]'],'KPK 24: [20/24] − [9/24] = [11/24].'],
+['Hasil dari 2 [1/2] + 1 [2/3] adalah …',['4 [1/6]','3 [3/5]','3 [1/6]','4 [5/6]'],'Bulat: 2 + 1 = 3. Pecahan: [3/6] + [4/6] = [7/6] = 1 [1/6]. Total 4 [1/6].'],
+['Hasil dari 4 [1/4] − 1 [2/3] adalah …',['2 [7/12]','3 [5/12]','2 [5/12]','3 [7/12]'],'Ubah: [17/4] − [5/3] = [51/12] − [20/12] = [31/12] = 2 [7/12].'],
+['Hasil dari 3 [1/2] − 1 [3/4] + 2 [1/8] adalah …',['3 [7/8]','3 [3/8]','4 [7/8]','2 [7/8]'],'Penyebut 8: [28/8] − [14/8] + [17/8] = [31/8] = 3 [7/8].']]},
+{t:'Tambah dan kurang desimal dan persen',en:'Change everything into one form first, usually decimals: 25% = 0,25. Then line up the commas and calculate. Changing to percent also works.',id:'Ubah semuanya ke satu bentuk dulu, biasanya desimal: 25% = 0,25. Lalu sejajarkan koma dan hitung. Mengubah semua ke persen juga boleh.',ex:'0,6 + 15% = 0,60 + 0,15 = 0,75.',q:[
+['Hasil dari 0,75 + 20% adalah …',['0,95','20,75','0,77','1,15'],'20% = 0,20. 0,75 + 0,20 = 0,95.'],
+['Hasil dari 1,5 − 35% adalah …',['1,15','1,85','0,15','1,465'],'35% = 0,35. 1,50 − 0,35 = 1,15.'],
+['Hasil dari 45% + 0,3 − 12% adalah …',['63%','36%','87%','57%'],'0,3 = 30%. 45% + 30% − 12% = 63%.'],
+['Hasil dari 2,4 + 15% − 0,65 adalah …',['1,9','2,9','16,75','1,6'],'15% = 0,15. 2,40 + 0,15 − 0,65 = 1,90.'],
+['Hasil dari 80% − 0,125 adalah …',['0,675','79,875','0,685','0,775'],'80% = 0,800. 0,800 − 0,125 = 0,675.']]},
+{t:'Kali dan bagi pecahan biasa',en:'Multiply: top × top and bottom × bottom; cross-cancel first to keep the numbers small. Divide: keep the first fraction, change : to ×, flip the second fraction.',id:'Perkalian: pembilang × pembilang dan penyebut × penyebut; coret silang dulu agar angkanya kecil. Pembagian: tetap pecahan pertama, ubah : menjadi ×, balik pecahan kedua.',ex:'[2/3] : [4/9] = [2/3] × [9/4] = [18/12] = [3/2].',q:[
+['Hasil dari [3/4] × [8/9] adalah …',['[2/3]','[11/13]','[3/2]','[24/9]'],'[3/4] × [8/9] = [24/36] = [2/3].'],
+['Hasil dari [5/6] : [10/9] adalah …',['[3/4]','[25/27]','[4/3]','[1/2]'],'Balik pecahan kedua: [5/6] × [9/10] = [45/60] = [3/4].'],
+['Hasil dari [2/5] × 15 adalah …',['6','30','[2/75]','[3/2]'],'[2/5] × 15 = [30/5] = 6.'],
+['Hasil dari [7/8] : 14 adalah …',['[1/16]','[49/4]','[1/2]','16'],'14 = [14/1], dibalik [1/14]. [7/8] × [1/14] = [7/112] = [1/16].'],
+['Hasil dari [4/9] × [3/8] : [1/6] adalah …',['1','[1/36]','6','[1/6]'],'[4/9] × [3/8] = [12/72] = [1/6]. Lalu [1/6] : [1/6] = 1.']]},
+{t:'Operasi campuran pecahan biasa dan campuran',en:'Change every mixed number into an improper fraction first. Then follow the order: brackets, then × and :, then + and −.',id:'Ubah semua pecahan campuran menjadi pecahan biasa dulu. Lalu ikuti urutan: kurung, lalu × dan :, lalu + dan −.',ex:'1 [1/2] × [2/3] = [3/2] × [2/3] = 1.',q:[
+['Hasil dari 1 [1/2] × 2 [2/3] adalah …',['4','2 [1/3]','3 [1/2]','6'],'[3/2] × [8/3] = [24/6] = 4.'],
+['Hasil dari 2 [1/4] : 1 [1/2] adalah …',['1 [1/2]','3 [3/8]','[2/3]','2'],'[9/4] : [3/2] = [9/4] × [2/3] = [18/12] = 1 [1/2].'],
+['Hasil dari [1/2] + [2/3] × [3/4] adalah …',['1','[7/8]','[5/12]','1 [1/2]'],'Kali dulu: [2/3] × [3/4] = [1/2]. Lalu [1/2] + [1/2] = 1.'],
+['Hasil dari (3 [1/2] − 1 [1/4]) × [2/3] adalah …',['1 [1/2]','2 [1/4]','[3/8]','2 [5/6]'],'Kurung: [7/2] − [5/4] = [14/4] − [5/4] = [9/4]. Lalu [9/4] × [2/3] = [3/2] = 1 [1/2].'],
+['Hasil dari 3 [1/3] : [5/6] − 1 [1/2] adalah …',['2 [1/2]','4','1 [1/2]','5 [1/2]'],'Bagi dulu: [10/3] × [6/5] = 4. Lalu 4 − 1 [1/2] = 2 [1/2].']]},
+{t:'Soal kontekstual persen: harga diskon',en:'Price to pay = (100% − discount) × original price. A 25% discount means you pay 75%. Two discounts are applied one after another, never simply added.',id:'Harga bayar = (100% − diskon) × harga awal. Diskon 25% artinya kamu membayar 75%. Dua diskon dihitung bertahap, tidak boleh langsung dijumlahkan.',ex:'Rp100.000 diskon 20% → bayar 80% × 100.000 = Rp80.000.',q:[
+['Harga sepatu Rp240.000 mendapat diskon 25%. Harga yang harus dibayar adalah …',['Rp180.000','Rp60.000','Rp215.000','Rp300.000'],'Bayar 75%: 0,75 × 240.000 = 180.000.'],
+['Sebuah tas seharga Rp150.000 didiskon 30%. Besar potongan harganya adalah …',['Rp45.000','Rp105.000','Rp30.000','Rp120.000'],'Potongan = 30% × 150.000 = 45.000. (Rp105.000 adalah harga bayarnya.)'],
+['Setelah didiskon 20%, harga sebuah baju menjadi Rp96.000. Harga baju sebelum diskon adalah …',['Rp120.000','Rp115.200','Rp76.800','Rp116.000'],'Rp96.000 = 80% harga awal → 96.000 : 0,8 = 120.000.'],
+['Harga barang Rp200.000 mendapat diskon 20% lalu diskon lagi 10%. Harga yang dibayar adalah …',['Rp144.000','Rp140.000','Rp60.000','Rp56.000'],'200.000 → diskon 20% → 160.000 → diskon 10% → 144.000. Bukan diskon 30%!'],
+['Toko A menjual kaos Rp80.000 dengan diskon 15%. Toko B menjual kaos yang sama Rp75.000 dengan diskon 10%. Pernyataan yang benar adalah …',['Toko B lebih murah Rp500','Toko A lebih murah Rp500','Toko B lebih murah Rp5.000','Harga keduanya sama'],'A: 85% × 80.000 = 68.000. B: 90% × 75.000 = 67.500. B lebih murah Rp500.']]},
+{t:'Soal kontekstual tabungan dan pecahan biasa',en:'The word "of" means multiply. If a fraction is taken "of the remainder", find the remainder first. The part left over = 1 − all the parts used.',id:'Kata "dari" berarti kali. Jika pecahan diambil "dari sisanya", hitung sisanya dulu. Bagian yang tersisa = 1 − semua bagian yang dipakai.',ex:'Uang Rp60.000, [1/4] ditabung → [1/4] × 60.000 = Rp15.000.',q:[
+['Uang Dina Rp120.000. Sebanyak [1/3] bagian ditabung. Uang yang ditabung Dina adalah …',['Rp40.000','Rp80.000','Rp30.000','Rp360.000'],'[1/3] × 120.000 = 40.000.'],
+['Uang saku Rp200.000: [2/5] untuk makan, [1/4] untuk transport, sisanya ditabung. Uang yang ditabung adalah …',['Rp70.000','Rp130.000','Rp50.000','Rp80.000'],'Sisa = 1 − [2/5] − [1/4] = [20/20] − [8/20] − [5/20] = [7/20]. [7/20] × 200.000 = 70.000.'],
+['Gaji Pak Edi Rp3.000.000. Setengahnya untuk kebutuhan rumah, lalu [1/3] dari sisanya ditabung. Uang yang ditabung adalah …',['Rp500.000','Rp1.000.000','Rp1.500.000','Rp2.500.000'],'Sisa setelah kebutuhan: 1.500.000. Ditabung [1/3] × 1.500.000 = 500.000.'],
+['Tabungan Rani [3/8] dari tabungan Sinta. Tabungan Sinta Rp240.000. Tabungan Rani adalah …',['Rp90.000','Rp640.000','Rp150.000','Rp80.000'],'[3/8] × 240.000 = 90.000.'],
+['Budi memakai [3/5] tabungannya untuk membeli sepeda, sisanya Rp180.000. Tabungan Budi mula-mula adalah …',['Rp450.000','Rp300.000','Rp270.000','Rp108.000'],'Sisa = [2/5] tabungan = 180.000. Tabungan awal = 180.000 : [2/5] = 180.000 × [5/2] = 450.000.']]}
+]},
+{id:'rasio',name:'Rasio dan Perbandingan',sub:'4 poin · di ujian jadi 8 soal + 1 esai',topics:[
+{t:'Menyederhanakan perbandingan',en:'Divide both sides by their FPB. Make the units the same first (1 m = 100 cm, 1 hour = 60 minutes, 1 kg = 1000 g). For fractions, multiply both sides by the KPK of the denominators.',id:'Bagi kedua ruas dengan FPB-nya. Samakan satuan dulu (1 m = 100 cm, 1 jam = 60 menit, 1 kg = 1000 g). Untuk pecahan, kalikan kedua ruas dengan KPK penyebutnya.',ex:'20 : 50 → dibagi 10 → 2 : 5.',q:[
+['Bentuk paling sederhana dari 24 : 36 adalah …',['2 : 3','3 : 4','4 : 6','1 : 3'],'FPB(24, 36) = 12 → 2 : 3. (4 : 6 belum paling sederhana.)'],
+['Perbandingan 45 menit : 2 jam dalam bentuk paling sederhana adalah …',['3 : 8','45 : 2','9 : 4','8 : 3'],'Samakan satuan: 2 jam = 120 menit. 45 : 120 = 3 : 8.'],
+['Perbandingan 1,5 m : 60 cm dalam bentuk paling sederhana adalah …',['5 : 2','2 : 5','1 : 40','15 : 6'],'1,5 m = 150 cm. 150 : 60 = 5 : 2.'],
+['Bentuk paling sederhana dari [3/4] : [2/3] adalah …',['9 : 8','3 : 2','8 : 9','1 : 2'],'Kalikan KPK penyebut (12): 9 : 8.'],
+['Di kelas ada 32 siswa, 18 di antaranya laki-laki. Perbandingan siswa laki-laki dan perempuan adalah …',['9 : 7','9 : 16','7 : 9','16 : 9'],'Perempuan = 32 − 18 = 14. 18 : 14 = 9 : 7.']]},
+{t:'Skala',en:'Scale = map distance : real distance, in the same unit. Real distance = map distance × scale number. Map distance = real distance : scale number. Remember 1 km = 100.000 cm.',id:'Skala = jarak pada peta : jarak sebenarnya, dalam satuan yang sama. Jarak sebenarnya = jarak peta × angka skala. Jarak peta = jarak sebenarnya : angka skala. Ingat 1 km = 100.000 cm.',ex:'Skala 1 : 100.000, jarak peta 3 cm → 300.000 cm = 3 km.',q:[
+['Skala peta 1 : 500.000. Jarak dua kota pada peta 4 cm. Jarak sebenarnya adalah …',['20 km','2 km','200 km','125 km'],'4 × 500.000 = 2.000.000 cm = 20 km.'],
+['Jarak sebenarnya dua kota 30 km. Pada peta berskala 1 : 600.000, jaraknya adalah …',['5 cm','50 cm','0,5 cm','18 cm'],'30 km = 3.000.000 cm. 3.000.000 : 600.000 = 5 cm.'],
+['Jarak pada peta 8 cm, jarak sebenarnya 40 km. Skala peta tersebut adalah …',['1 : 500.000','1 : 5.000.000','1 : 320.000','1 : 50.000'],'40 km = 4.000.000 cm. 8 : 4.000.000 = 1 : 500.000.'],
+['Denah rumah berskala 1 : 200. Panjang kamar pada denah 2,5 cm. Panjang kamar sebenarnya adalah …',['5 m','50 m','0,5 m','80 m'],'2,5 × 200 = 500 cm = 5 m.'],
+['Model mobil dibuat dengan skala 1 : 40. Panjang mobil asli 4,8 m. Panjang model mobil adalah …',['12 cm','1,2 cm','120 cm','19,2 cm'],'4,8 m = 480 cm. 480 : 40 = 12 cm.']]},
+{t:'Perbandingan senilai',en:'Direct proportion: both quantities rise or fall together (more items, more money). Find the value of one unit first, or cross-multiply a₁/b₁ = a₂/b₂.',id:'Perbandingan senilai: kedua besaran naik atau turun bersama (barang makin banyak, harga makin besar). Cari nilai satu satuan dulu, atau kali silang a₁/b₁ = a₂/b₂.',ex:'2 kg = Rp30.000 → 1 kg = Rp15.000 → 5 kg = Rp75.000.',q:[
+['Harga 5 buku Rp35.000. Harga 8 buku yang sama adalah …',['Rp56.000','Rp40.000','Rp48.000','Rp64.000'],'1 buku = 35.000 : 5 = 7.000. 8 × 7.000 = 56.000.'],
+['Sebuah mobil menghabiskan 12 liter bensin untuk 144 km. Dengan 30 liter, mobil dapat menempuh …',['360 km','300 km','432 km','180 km'],'1 liter = 144 : 12 = 12 km. 30 × 12 = 360 km.'],
+['Resep: 3 butir telur untuk 12 kue. Untuk membuat 20 kue dibutuhkan telur …',['5 butir','4 butir','6 butir','8 butir'],'[3/12] = [x/20] → x = 3 × 20 : 12 = 5 butir.'],
+['Upah bekerja 4 hari Rp600.000. Upah bekerja 10 hari adalah …',['Rp1.500.000','Rp2.400.000','Rp1.000.000','Rp240.000'],'1 hari = 600.000 : 4 = 150.000. 10 × 150.000 = 1.500.000.'],
+['Mesin fotokopi mencetak 90 lembar dalam 3 menit. Waktu untuk mencetak 450 lembar adalah …',['15 menit','12 menit','5 menit','150 menit'],'1 menit = 90 : 3 = 30 lembar. 450 : 30 = 15 menit.']]},
+{t:'Perbandingan berbalik nilai',en:'Inverse proportion: one quantity rises while the other falls (more workers, fewer days). The product stays the same: a₁ × b₁ = a₂ × b₂.',id:'Perbandingan berbalik nilai: satu besaran naik, yang lain turun (pekerja makin banyak, hari makin sedikit). Hasil kalinya tetap: a₁ × b₁ = a₂ × b₂.',ex:'4 orang × 6 hari = 24 → 8 orang butuh 24 : 8 = 3 hari.',q:[
+['Sebuah pekerjaan selesai oleh 6 pekerja dalam 20 hari. Jika dikerjakan 8 pekerja, pekerjaan selesai dalam …',['15 hari','26 hari','24 hari','18 hari'],'6 × 20 = 120 = 8 × x → x = 15 hari.'],
+['Dengan kecepatan 60 km/jam, perjalanan ditempuh dalam 4 jam. Jika kecepatannya 80 km/jam, waktu tempuhnya …',['3 jam','5 [1/3] jam','2 jam','6 jam'],'60 × 4 = 240 = 80 × x → x = 3 jam.'],
+['Persediaan pakan cukup untuk 30 ekor ayam selama 12 hari. Jika ayam menjadi 40 ekor, pakan akan habis dalam …',['9 hari','16 hari','10 hari','22 hari'],'30 × 12 = 360 = 40 × x → x = 9 hari.'],
+['Pekerjaan dapat diselesaikan 15 orang dalam 12 hari. Agar selesai dalam 9 hari, diperlukan tambahan pekerja sebanyak …',['5 orang','20 orang','3 orang','4 orang'],'15 × 12 = 180 = n × 9 → n = 20 orang. Tambahan = 20 − 15 = 5 orang.'],
+['Pasangan berikut yang merupakan perbandingan berbalik nilai adalah …',['Banyak pekerja dan lama pekerjaan selesai','Banyak bensin dan jarak tempuh','Banyak barang dan total harga','Lama bekerja dan besar upah'],'Makin banyak pekerja, makin sedikit harinya → berbalik nilai. Tiga pasangan lainnya senilai.']]}
+]}];
+
+const L='ABCD',KEY='mtd-k7-sumatif-2026';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fx=s=>esc(s).replace(/\[(\d+)\/(\d+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const rot=(c,t,q)=>(c*5+t*7+q*3)%4;
+
+function render(ci){
+  const c=CH[ci];
+  document.getElementById('main').innerHTML=`<div class="ch-head"><h2>${c.name}</h2><p>${c.sub}</p></div>
+  <div class="chips" id="chips">${c.topics.map((t,ti)=>`<a href="#${c.id}" data-go="${ci}-${ti}">${ti+1}. ${esc(t.t)}</a>`).join('')}</div>
+  ${c.topics.map((t,ti)=>`<section class="topic" id="t${ci}-${ti}">
+    <div class="thead"><h3>${ti+1}. ${esc(t.t)}</h3><span class="sc" id="sc${ci}-${ti}"></span></div>
+    <div class="tip"><p class="en">${fx(t.en)}</p><p class="id">${fx(t.id)}</p>
+      <div class="trick"><b>Contoh</b><span>${fx(t.ex)}</span></div></div>
+    <div class="qs">${t.q.map((q,qi)=>{const k=rot(ci,ti,qi),o=q[1].map((x,i)=>({x,i})),sh=o.slice(k).concat(o.slice(0,k));
+      return `<div class="q" id="q${ci}-${ti}-${qi}"><p><span class="n">${qi+1}.</span>${fx(q[0])}</p><div class="opts">${sh.map((a,j)=>`<button class="opt" data-k="${ci}-${ti}-${qi}" data-i="${a.i}"><span class="l">${L[j]}</span><span>${fx(a.x)}</span></button>`).join('')}</div><div class="expw"></div></div>`}).join('')}
+      <div><button class="reset" data-reset="${ci}-${ti}">Ulangi 5 soal ini</button></div></div>
+  </section>`).join('')}`;
+  c.topics.forEach((t,ti)=>t.q.forEach((q,qi)=>paint(ci,ti,qi)));
+}
+function paint(ci,ti,qi){
+  const id=`${ci}-${ti}-${qi}`,box=document.getElementById('q'+id);if(!box)return;
+  const a=st[id],q=CH[ci].topics[ti].q[qi];
+  box.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.disabled=a!==undefined;b.className='opt'+(a===undefined?'':i===0?' ok':i===a?' no':'')});
+  box.querySelector('.expw').innerHTML=a===undefined?'':`<div class="exp${a===0?'':' bad'}"><b>${a===0?'Tepat!':'Belum tepat.'}</b> ${fx(q[2])}</div>`;
+}
+function score(){
+  let all=0;
+  CH.forEach((c,ci)=>{let cs=0;c.topics.forEach((t,ti)=>{let n=0,d=0;t.q.forEach((q,qi)=>{const a=st[`${ci}-${ti}-${qi}`];if(a!==undefined){d++;if(a===0)n++}});cs+=n;
+    const el=document.getElementById(`sc${ci}-${ti}`);if(el)el.textContent=`${n} / 5 benar`;
+    const ch=document.querySelector(`[data-go="${ci}-${ti}"]`);if(ch)ch.classList.toggle('done',d===5)});
+    all+=cs;const tb=document.getElementById('tb'+ci);if(tb)tb.textContent=`${cs}/${c.topics.length*5}`});
+  document.getElementById('tot').textContent=`${all} / 110 benar`;
+  document.getElementById('totbar').style.width=(all/110*100)+'%';
+}
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=CH.map((c,ci)=>`<button class="tab" role="tab" data-ch="${ci}">${c.name}<small id="tb${ci}"></small></button>`).join('');
+function go(){
+  let ci=CH.findIndex(c=>'#'+c.id===location.hash);if(ci<0)ci=0;
+  tabs.querySelectorAll('.tab').forEach((b,i)=>b.setAttribute('aria-selected',i===ci));
+  render(ci);score();
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const id='#'+CH[+b.dataset.ch].id;if(location.hash===id)go();else location.hash=id;window.scrollTo({top:document.querySelector('nav.tabs').offsetTop})});
+document.getElementById('main').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();document.getElementById('t'+g.dataset.go).scrollIntoView({behavior:'smooth'});return}
+  const o=e.target.closest('.opt');if(o&&!o.disabled){const k=o.dataset.k;st[k]=+o.dataset.i;save();const[a,b,c]=k.split('-').map(Number);paint(a,b,c);score();return}
+  const r=e.target.closest('[data-reset]');if(r){const[a,b]=r.dataset.reset.split('-').map(Number);for(let i=0;i<5;i++){delete st[`${a}-${b}-${i}`];paint(a,b,i)}save();score()}
+});
+window.addEventListener('hashchange',go);
+go();
+
+const s=document.getElementById('nl');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const lo=-6,hi=6,pad=18,x=v=>pad+(v-lo)/(hi-lo)*(W-2*pad),y=H-34,small=W<520;
+  let g=`<line x1="${pad-8}" y1="${y}" x2="${W-pad+8}" y2="${y}" stroke="#fff" stroke-width="2.5"/>`;
+  for(let v=lo;v<=hi;v++){g+=`<line x1="${x(v)}" y1="${y-7}" x2="${x(v)}" y2="${y+7}" stroke="#fff" stroke-width="${v===0?3:1.5}"/>`;
+    if(!small||v%2===0||v===-3)g+=`<text x="${x(v)}" y="${y+26}" fill="#fff" font-size="14" font-family="Lexend" text-anchor="middle">${v<0?'−'+(-v):v}</text>`}
+  const a=x(-3),b=x(2),h=Math.min(H-50,70);
+  g+=`<path class="hop" d="M${a} ${y-8} C ${a} ${y-8-h}, ${b} ${y-8-h}, ${b} ${y-8}" fill="none" stroke="#ffc914" stroke-width="3.5" stroke-linecap="round"/>`;
+  g+=`<circle cx="${a}" cy="${y}" r="6" fill="#ffc914"/><circle cx="${b}" cy="${y}" r="7" fill="#fff" stroke="#ffc914" stroke-width="3"/>`;
+  g+=`<text x="${(a+b)/2}" y="${y-h*0.75-14}" fill="#fff" font-size="15" font-weight="700" font-family="Lexend" text-anchor="middle">−3 + 5 = 2</text>`;
+  s.innerHTML=g;
+  const p=s.querySelector('.hop'),len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.1s ease-out';p.style.strokeDashoffset=0}else p.style.strokeDashoffset=0;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
