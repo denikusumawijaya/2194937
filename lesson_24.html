@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Sumatif Kelas 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, calm study sheet for a 12-year-old
+   IDEA: a graded test sheet on squared paper, teacher's red pencil marks the answers
+   PICTURE: a live number line in the header + the question sheet itself
+   COLOUR and TYPE: white grid paper, blue ink #1d3fb8, red pencil #d93a2b, Lexend throughout
+   LAYOUT: modest title, level tabs, sticky score strip, questions in one column */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#10162a);--paper:light-dark(#fff,#161e38);--grid:light-dark(#e6ecfa,#1f2947);--ink:light-dark(#141a2e,#e8ecf8);--mut:light-dark(#5a6283,#a3abc8);--blue:light-dark(#1d3fb8,#8ea8ff);--red:light-dark(#d93a2b,#ff8a7a);--ok:light-dark(#137a43,#6fdc9c);--line:light-dark(#d6ddef,#2c3760)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.88em;margin:0 2px}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}.w{margin-right:1px}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 10px}
+.brand{color:var(--mut);font-size:14px;margin:0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:4px 0 6px;text-wrap:balance}
+.sub{margin:0;color:var(--mut);max-width:62ch}
+.nl{margin:18px 0 6px;height:64px;position:relative}.nl svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<header class="wrap">
+  <p class="brand">Math Tutoring by Deni · Matematika Kelas 7</p>
+  <h1>Latihan Sumatif Ganjil 2026</h1>
+  <p class="sub">Sesuai kisi-kisi sekolah: Bilangan Bulat (10 soal), Bilangan Pecahan (12 soal + 1 essay), Rasio dan Perbandingan (8 soal + 1 essay). Pilih tingkatnya, lalu klik jawabanmu untuk langsung melihat pembahasan.</p>
+  <div class="nl" aria-hidden="true"><svg id="nl"></svg></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:500}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .tab[aria-selected=true]{color:#10162a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{color:#10162a}}
+.score{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+.score b{font-size:22px;color:var(--red)}
+.meter{width:110px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.reset{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mut)}
+@media(max-width:600px){.score{margin-left:0;width:100%;justify-content:space-between}.tab{padding:0 14px}}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="score"><span>Skor <b id="sc">0</b> / 30</span><span class="meter"><i id="mt"></i></span><span id="dn" style="color:var(--mut)">0 dijawab</span><button class="reset" id="rs">Ulangi</button></div>
+</div></div>
+
+<style>
+main{padding:10px 0 60px}
+.sec{margin:34px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:22px;margin:0}.sec span{color:var(--mut);font-size:14px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0;position:relative}
+.q .n{font-weight:700;color:var(--blue);margin-right:6px}
+.q .t{margin:0 0 4px}.q .k{font-size:13px;color:var(--mut);margin:0 0 12px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.o{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.o:hover:not(:disabled){border-color:var(--blue)}
+.o .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--mut);font-size:14px;font-weight:500}
+.o:disabled{cursor:default}
+.o.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.o.right .l{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.o.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.o.wrong .l{background:var(--red);border-color:var(--red);color:var(--paper)}
+.mark{position:absolute;top:10px;right:16px;font-size:26px;font-weight:700;transform:rotate(-8deg)}
+.pb{margin-top:12px;padding:12px 14px;border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent);border-radius:0 10px 10px 0;font-size:15px}
+.pb b{color:var(--red)}
+.es textarea{width:100%;min-height:110px;font:16px/1.5 Lexend,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+.es .kb{min-height:44px;margin-top:10px;padding:0 16px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:500}
+.es ol{margin:6px 0 0;padding-left:22px}
+.end{margin-top:30px;padding:22px;border-radius:14px;border:2px dashed var(--red);text-align:center;display:none}
+.end b{font-size:40px;color:var(--red);display:block;line-height:1.1}
+</style>
+<main class="wrap" id="main"></main>
+
+<script>
+{
+const D={
+mudah:{label:'Mudah',PG:[
+// BILANGAN BULAT
+['B','Pada garis bilangan, bilangan yang terletak 3 satuan di sebelah kiri angka 1 adalah …','Letak bilangan pada garis bilangan',['-2','4','-3','2'],'Ke kiri berarti berkurang: 1 − 3 = −2.'],
+['B','Urutan bilangan 5, −3, 0, −7, 2 dari yang terkecil adalah …','Mengurutkan bilangan bulat',['−7, −3, 0, 2, 5','−3, −7, 0, 2, 5','0, −3, −7, 2, 5','5, 2, 0, −3, −7'],'Bilangan negatif yang angkanya makin besar justru makin kecil, jadi −7 paling kecil, lalu −3, 0, 2, 5.'],
+['B','Pernyataan berikut yang benar adalah …','Membandingkan bilangan bulat',['−8 < −5','−8 > −5','−2 < −6','0 < −1'],'Pada garis bilangan −8 ada di kiri −5, maka −8 < −5.'],
+['B','Hasil dari −12 + 7 − (−5) adalah …','Penjumlahan dan pengurangan',['0','−10','10','−14'],'−12 + 7 = −5, lalu −5 − (−5) = −5 + 5 = 0.'],
+['B','Hasil dari 4 × (−3) + 20 : 5 adalah …','Operasi campuran',['−8','8','−16','4'],'Kali dan bagi dulu: 4 × (−3) = −12 dan 20 : 5 = 4. Jadi −12 + 4 = −8.'],
+['B','Dalam ulangan 30 soal, jawaban benar diberi skor 4, salah −1, dan tidak dijawab 0. Ani menjawab benar 22 soal, salah 5 soal, dan 3 soal tidak dijawab. Skor Ani adalah …','Kontekstual skor ulangan',['83','88','93','78'],'Skor = 22 × 4 + 5 × (−1) + 3 × 0 = 88 − 5 = 83.'],
+['B','Faktorisasi prima dari 60 adalah …','Faktor prima',['2² × 3 × 5','2 × 3 × 5','2³ × 3 × 5','2² × 15'],'60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5. (15 bukan bilangan prima.)'],
+['B','FPB dari 24 dan 36 adalah …','FPB',['12','6','72','4'],'24 = 2³ × 3, 36 = 2² × 3². FPB = faktor sama, pangkat terkecil = 2² × 3 = 12.'],
+['B','KPK dari 6 dan 8 adalah …','KPK',['24','48','2','14'],'6 = 2 × 3, 8 = 2³. KPK = semua faktor, pangkat terbesar = 2³ × 3 = 24.'],
+['B','Pak Rahmat membeli sepeda bekas seharga Rp50.000, lalu menjualnya Rp62.000. Pak Rahmat mengalami …','Kontekstual untung/rugi',['untung Rp12.000','rugi Rp12.000','untung Rp112.000','rugi Rp62.000'],'Harga jual > harga beli, berarti untung. Untung = 62.000 − 50.000 = Rp12.000.'],
+// PECAHAN
+['P','Bentuk desimal dari {3/4} adalah …','Mengubah bentuk pecahan',['0,75','0,34','0,43','7,5'],'{3/4} = {75/100} = 0,75.'],
+['P','Urutan pecahan {1/2}, {1/3}, {3/4} dari yang terkecil adalah …','Mengurutkan pecahan',['{1/3}, {1/2}, {3/4}','{1/2}, {1/3}, {3/4}','{3/4}, {1/2}, {1/3}','{1/3}, {3/4}, {1/2}'],'Samakan penyebut 12: {6/12}, {4/12}, {9/12}. Urutannya {4/12}, {6/12}, {9/12}.'],
+['P','Ibu membeli 2,5 kg gula dan 1,75 kg tepung. Berat seluruh belanjaan ibu adalah …','Kontekstual pecahan desimal',['4,25 kg','3,25 kg','4,75 kg','4,30 kg'],'Sejajarkan koma: 2,50 + 1,75 = 4,25 kg.'],
+['P','Hasil dari {2/5} + {1/5} adalah …','Penjumlahan pecahan biasa',['{3/5}','{3/10}','{2/25}','{1/5}'],'Penyebut sudah sama, cukup jumlahkan pembilang: {3/5}.'],
+['P','Hasil dari {2 1/2} + {1 1/4} adalah …','Penjumlahan pecahan campuran',['{3 3/4}','{3 2/6}','{3 1/2}','{4 1/4}'],'Bilangan bulat: 2 + 1 = 3. Pecahan: {2/4} + {1/4} = {3/4}. Jadi {3 3/4}.'],
+['P','Hasil dari 0,6 + 25% adalah …','Desimal dan persen',['0,85','0,31','25,6','8,5'],'25% = 0,25. Jadi 0,6 + 0,25 = 0,85.'],
+['P','Hasil dari {2/3} × {3/5} adalah …','Perkalian pecahan',['{2/5}','{5/8}','{10/9}','{6/8}'],'{2/3} × {3/5} = {6/15} = {2/5}.'],
+['P','Hasil dari {3/4} : {1/2} adalah …','Pembagian pecahan',['{1 1/2}','{3/8}','{2/3}','{4/6}'],'Bagi = kali kebalikan: {3/4} × {2/1} = {6/4} = {1 1/2}.'],
+['P','Hasil dari {1/2} + {1/4} × 2 adalah …','Operasi campuran pecahan',['1','{1 1/2}','{3/4}','{1/2}'],'Kali dulu: {1/4} × 2 = {1/2}. Lalu {1/2} + {1/2} = 1.'],
+['P','Harga sebuah tas Rp100.000 mendapat diskon 20%. Harga yang harus dibayar adalah …','Kontekstual diskon',['Rp80.000','Rp20.000','Rp120.000','Rp98.000'],'Diskon = 20% × 100.000 = 20.000. Bayar = 100.000 − 20.000 = Rp80.000.'],
+['P','Rina mempunyai tabungan Rp120.000. Sebanyak {1/4} dari tabungannya dipakai untuk membeli buku. Sisa tabungan Rina adalah …','Kontekstual tabungan',['Rp90.000','Rp30.000','Rp100.000','Rp80.000'],'Dipakai {1/4} × 120.000 = 30.000. Sisa = 120.000 − 30.000 = Rp90.000.'],
+['P','Bentuk pecahan paling sederhana dari 40% adalah …','Mengubah bentuk pecahan',['{2/5}','{1/4}','{4/5}','{1/40}'],'40% = {40/100} = {2/5} (bagi 20).'],
+// RASIO
+['R','Bentuk paling sederhana dari 12 : 18 adalah …','Menyederhanakan perbandingan',['2 : 3','3 : 4','1 : 2','3 : 2'],'Bagi keduanya dengan FPB 6: 12 : 18 = 2 : 3.'],
+['R','Perbandingan 50 cm terhadap 2 m adalah …','Menyederhanakan perbandingan',['1 : 4','25 : 1','5 : 2','1 : 40'],'Samakan satuan: 2 m = 200 cm. 50 : 200 = 1 : 4.'],
+['R','Pada peta berskala 1 : 100.000, jarak dua kota 5 cm. Jarak sebenarnya adalah …','Skala',['5 km','50 km','0,5 km','500 km'],'5 × 100.000 = 500.000 cm = 5 km.'],
+['R','Panjang sebuah kolam sebenarnya 8 m dan pada gambar 4 cm. Skala gambar tersebut adalah …','Skala',['1 : 200','1 : 2','1 : 20','1 : 2.000'],'8 m = 800 cm. Skala = 4 : 800 = 1 : 200.'],
+['R','Harga 3 buku tulis Rp15.000. Harga 7 buku tulis yang sama adalah …','Perbandingan senilai',['Rp35.000','Rp21.000','Rp45.000','Rp105.000'],'Harga 1 buku = 15.000 : 3 = 5.000. Harga 7 buku = 7 × 5.000 = Rp35.000.'],
+['R','Sebuah motor menghabiskan 2 liter bensin untuk jarak 24 km. Dengan 5 liter bensin, jarak yang dapat ditempuh adalah …','Perbandingan senilai',['60 km','48 km','120 km','30 km'],'1 liter = 12 km. 5 liter = 5 × 12 = 60 km.'],
+['R','Sebuah pekerjaan selesai dalam 10 hari oleh 6 pekerja. Jika dikerjakan 12 pekerja, pekerjaan itu selesai dalam …','Perbandingan berbalik nilai',['5 hari','20 hari','8 hari','12 hari'],'Berbalik nilai: 6 × 10 = 12 × n, maka n = 60 : 12 = 5 hari.'],
+['R','Dengan kecepatan 60 km/jam, perjalanan ditempuh dalam 4 jam. Jika kecepatannya 80 km/jam, waktu tempuhnya adalah …','Perbandingan berbalik nilai',['3 jam','5 jam','2 jam','6 jam'],'60 × 4 = 80 × t, maka t = 240 : 80 = 3 jam.']
+],ES:[
+['Pecahan','Andi mempunyai uang Rp200.000. Sebanyak {1/4} bagian ditabung dan {2/5} bagian untuk membeli buku. Berapa sisa uang Andi?',['Ditabung: {1/4} × 200.000 = Rp50.000','Beli buku: {2/5} × 200.000 = Rp80.000','Sisa: 200.000 − 50.000 − 80.000 = <b>Rp70.000</b>']],
+['Rasio','Harga 4 kg beras Rp56.000.<br>a. Berapa harga 1 kg beras?<br>b. Berapa harga 10 kg beras?',['a. 56.000 : 4 = <b>Rp14.000</b> per kg','b. Perbandingan senilai: 10 × 14.000 = <b>Rp140.000</b>']]
+]},
+sedang:{label:'Sedang',PG:[
+['B','Titik A terletak pada −4. Titik A bergeser 7 satuan ke kanan, lalu 9 satuan ke kiri. Letak titik A sekarang adalah …','Letak bilangan pada garis bilangan',['−6','12','−2','−20'],'Ke kanan tambah, ke kiri kurang: −4 + 7 − 9 = −6.'],
+['B','Suhu lima kota: A = −3°C, B = 5°C, C = −8°C, D = 0°C, E = −1°C. Urutan kota dari yang paling dingin adalah …','Mengurutkan bilangan bulat',['C, A, E, D, B','E, A, C, D, B','B, D, E, A, C','C, E, A, D, B'],'Urutan suhu: −8 < −3 < −1 < 0 < 5, yaitu C, A, E, D, B.'],
+['B','Banyak bilangan bulat yang lebih dari −4 dan kurang dari 3 adalah …','Membandingkan bilangan bulat',['6','7','5','8'],'Bilangannya: −3, −2, −1, 0, 1, 2. Ada 6 bilangan.'],
+['B','Hasil dari −15 − (−8) + (−6) adalah …','Penjumlahan dan pengurangan',['−13','−29','−1','−17'],'−15 + 8 = −7, lalu −7 + (−6) = −13.'],
+['B','Hasil dari (−36) : 4 + (−3) × (−5) − 2 adalah …','Operasi campuran',['4','−26','58','6'],'Bagi dan kali dulu: (−36) : 4 = −9 dan (−3) × (−5) = 15. Lalu −9 + 15 − 2 = 4.'],
+['B','Ulangan terdiri dari 40 soal. Benar diberi skor 3, salah −1, tidak dijawab 0. Doni menjawab 35 soal dan 28 di antaranya benar. Skor Doni adalah …','Kontekstual skor ulangan',['77','84','70','91'],'Salah = 35 − 28 = 7. Skor = 28 × 3 − 7 = 84 − 7 = 77.'],
+['B','Faktorisasi prima dari 180 adalah …','Faktor prima',['2² × 3² × 5','2 × 3² × 5','2² × 3 × 5','2³ × 3² × 5'],'180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5.'],
+['B','Pak Budi mempunyai 48 apel, 72 jeruk, dan 120 salak yang akan dibagikan ke beberapa kantong sama banyak untuk setiap jenis buah. Banyak kantong paling banyak adalah …','FPB',['24','12','8','6'],'48 = 2⁴ × 3, 72 = 2³ × 3², 120 = 2³ × 3 × 5. FPB = 2³ × 3 = 24 kantong.'],
+['B','Lampu A berkedip setiap 6 menit, lampu B setiap 8 menit, dan lampu C setiap 10 menit. Ketiganya berkedip bersama pukul 07.00. Mereka akan berkedip bersama lagi pukul …','KPK',['09.00','08.20','10.00','07.24'],'KPK(6, 8, 10) = 2³ × 3 × 5 = 120 menit = 2 jam. 07.00 + 2 jam = 09.00.'],
+['B','Pedagang membeli 20 kg jeruk seharga Rp15.000/kg. Sebanyak 18 kg terjual Rp18.000/kg, sisanya busuk. Pedagang tersebut …','Kontekstual untung/rugi',['untung Rp24.000','untung Rp60.000','rugi Rp24.000','untung Rp36.000'],'Modal = 20 × 15.000 = 300.000. Penjualan = 18 × 18.000 = 324.000. Untung = Rp24.000.'],
+['P','Bentuk persen dari {7/8} adalah …','Mengubah bentuk pecahan',['87,5%','78%','8,75%','0,875%'],'{7/8} × 100% = 700/8 % = 87,5%.'],
+['P','Urutan pecahan {2/3}, {3/5}, {5/8}, {7/12} dari yang terkecil adalah …','Mengurutkan pecahan',['{7/12}, {3/5}, {5/8}, {2/3}','{3/5}, {7/12}, {5/8}, {2/3}','{7/12}, {5/8}, {3/5}, {2/3}','{2/3}, {5/8}, {3/5}, {7/12}'],'Ubah ke desimal: {2/3} ≈ 0,667; {3/5} = 0,6; {5/8} = 0,625; {7/12} ≈ 0,583. Urutan: {7/12}, {3/5}, {5/8}, {2/3}.'],
+['P','Tinggi Andi 1,56 m, Budi 1,48 m, dan Citra 1,6 m. Selisih tinggi anak tertinggi dan terendah adalah …','Kontekstual pecahan desimal',['0,12 m','0,08 m','0,04 m','1,2 m'],'Tertinggi Citra 1,60 m, terendah Budi 1,48 m. Selisih = 1,60 − 1,48 = 0,12 m.'],
+['P','Hasil dari {5/6} − {3/8} adalah …','Pengurangan pecahan biasa',['{11/24}','{1/7}','{13/24}','{1/3}'],'KPK 6 dan 8 = 24. {20/24} − {9/24} = {11/24}.'],
+['P','Hasil dari {4 1/3} − {2 3/4} adalah …','Pengurangan pecahan campuran',['{1 7/12}','{2 5/12}','{1 5/12}','{2 7/12}'],'{13/3} − {11/4} = {52/12} − {33/12} = {19/12} = {1 7/12}.'],
+['P','Hasil dari 1,25 + 40% − 0,5 adalah …','Desimal dan persen',['1,15','2,15','0,35','1,75'],'40% = 0,4. 1,25 + 0,4 − 0,5 = 1,15.'],
+['P','Hasil dari {2 1/4} × {1 1/3} adalah …','Perkalian pecahan',['3','{2 1/12}','{3 1/4}','{2 1/3}'],'{9/4} × {4/3} = {36/12} = 3.'],
+['P','Hasil dari {3 1/2} : {1 3/4} adalah …','Pembagian pecahan',['2','{6 1/8}','{1/2}','{2 1/2}'],'{7/2} : {7/4} = {7/2} × {4/7} = {28/14} = 2.'],
+['P','Hasil dari {1/2} + {2/3} × {3/4} − {1/4} adalah …','Operasi campuran pecahan',['{3/4}','{5/8}','1','{1 1/4}'],'Kali dulu: {2/3} × {3/4} = {1/2}. Lalu {1/2} + {1/2} − {1/4} = {3/4}.'],
+['P','Harga baju Rp150.000 didiskon 30%, lalu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Harga yang dibayar adalah …','Kontekstual diskon',['Rp94.500','Rp90.000','Rp105.000','Rp85.500'],'Setelah 30%: 70% × 150.000 = 105.000. Setelah 10%: 90% × 105.000 = Rp94.500. (Bukan diskon 40% sekaligus.)'],
+['P','Tabungan Sinta Rp360.000. Sebanyak {1/3} dipakai membeli tas, lalu {1/4} dari sisanya untuk membeli buku. Sisa tabungan Sinta adalah …','Kontekstual tabungan',['Rp180.000','Rp150.000','Rp240.000','Rp60.000'],'Tas: {1/3} × 360.000 = 120.000, sisa 240.000. Buku: {1/4} × 240.000 = 60.000. Sisa = Rp180.000.'],
+['P','Bentuk pecahan campuran paling sederhana dari 2,4 adalah …','Mengubah bentuk pecahan',['{2 2/5}','{2 1/4}','{2 4/5}','{2 2/4}'],'2,4 = 2 + {4/10} = 2 + {2/5} = {2 2/5}.'],
+['R','Perbandingan 2,5 kg terhadap 750 g dalam bentuk paling sederhana adalah …','Menyederhanakan perbandingan',['10 : 3','3 : 10','5 : 3','1 : 3'],'2,5 kg = 2.500 g. 2.500 : 750 = 10 : 3 (bagi 250).'],
+['R','Di sebuah kelas ada 18 siswa laki-laki dan 24 siswa perempuan. Perbandingan siswa laki-laki terhadap seluruh siswa adalah …','Menyederhanakan perbandingan',['3 : 7','3 : 4','4 : 7','7 : 3'],'Seluruh siswa = 42. 18 : 42 = 3 : 7.'],
+['R','Jarak dua kota sebenarnya 45 km dan pada peta 9 cm. Skala peta tersebut adalah …','Skala',['1 : 500.000','1 : 5.000.000','1 : 50.000','1 : 405.000'],'45 km = 4.500.000 cm. Skala = 9 : 4.500.000 = 1 : 500.000.'],
+['R','Denah sebuah kamar berskala 1 : 150 berukuran 4 cm × 3 cm. Luas kamar sebenarnya adalah …','Skala',['27 m²','12 m²','21 m²','270 m²'],'Panjang = 4 × 150 = 600 cm = 6 m. Lebar = 3 × 150 = 450 cm = 4,5 m. Luas = 6 × 4,5 = 27 m².'],
+['R','Untuk membuat 10 kue diperlukan 250 g tepung. Tepung yang diperlukan untuk membuat 24 kue adalah …','Perbandingan senilai',['600 g','500 g','480 g','650 g'],'1 kue = 25 g. 24 kue = 24 × 25 = 600 g.'],
+['R','Harga 4 meter kain Rp140.000. Dengan uang Rp245.000, kain yang dapat dibeli sepanjang …','Perbandingan senilai',['7 m','6 m','8 m','5 m'],'1 m = 140.000 : 4 = 35.000. 245.000 : 35.000 = 7 m.'],
+['R','Persediaan pakan cukup untuk 30 ekor ayam selama 12 hari. Jika ayamnya bertambah 6 ekor, pakan itu akan habis dalam …','Perbandingan berbalik nilai',['10 hari','14 hari','12 hari','8 hari'],'30 × 12 = 36 × n, maka n = 360 : 36 = 10 hari.'],
+['R','Sebuah gedung selesai dibangun 15 pekerja dalam 20 hari. Agar selesai dalam 12 hari, banyak pekerja tambahan yang diperlukan adalah …','Perbandingan berbalik nilai',['10 orang','25 orang','5 orang','8 orang'],'15 × 20 = p × 12, maka p = 25 pekerja. Tambahan = 25 − 15 = 10 orang.']
+],ES:[
+['Pecahan','Gaji Pak Rudi Rp4.800.000 per bulan. Sebanyak {2/5} untuk kebutuhan rumah, {1/4} untuk pendidikan, 15% ditabung, dan sisanya untuk keperluan lain.<br>a. Berapa uang yang ditabung?<br>b. Berapa uang untuk keperluan lain?',['Rumah: {2/5} × 4.800.000 = Rp1.920.000','Pendidikan: {1/4} × 4.800.000 = Rp1.200.000','a. Tabungan: 15% × 4.800.000 = <b>Rp720.000</b>','b. Lain-lain: 4.800.000 − 1.920.000 − 1.200.000 − 720.000 = <b>Rp960.000</b>']],
+['Rasio','Jarak kota A ke kota B pada peta berskala 1 : 250.000 adalah 8 cm.<br>a. Berapa km jarak sebenarnya?<br>b. Dengan kecepatan 40 km/jam, sebuah mobil perlu 30 menit untuk suatu perjalanan. Jika ingin hanya 20 menit, berapa kecepatannya?',['a. 8 × 250.000 = 2.000.000 cm = <b>20 km</b>','b. Berbalik nilai: 40 × 30 = v × 20','v = 1.200 : 20 = <b>60 km/jam</b>']]
+]},
+sulit:{label:'Sulit',PG:[
+['B','Titik P dan Q pada garis bilangan berjarak 14 satuan. P terletak di −9 dan Q di sebelah kanan P. Titik tengah PQ terletak di …','Letak bilangan pada garis bilangan',['−2','2','−16','5'],'Q = −9 + 14 = 5. Titik tengah = −9 + 7 = −2.'],
+['B','Diketahui a = −2, b = −5, dan c = 3. Urutan yang benar dari yang terkecil adalah …','Mengurutkan dan membandingkan',['b × c, a − b, c − a, a × b','a − b, b × c, c − a, a × b','b × c, c − a, a − b, a × b','a × b, c − a, a − b, b × c'],'a × b = 10, a − b = −2 + 5 = 3, b × c = −15, c − a = 3 + 2 = 5. Urutan: −15, 3, 5, 10.'],
+['B','Jika x bilangan bulat dengan −7 < x ≤ −2, jumlah semua nilai x adalah …','Membandingkan bilangan bulat',['−20','−27','−18','−15'],'x = −6, −5, −4, −3, −2 (−7 tidak ikut, −2 ikut). Jumlahnya −20.'],
+['B','Suhu awal sebuah ruangan −6°C. Suhu dinaikkan 15°C, lalu turun 4°C setiap jam selama 3 jam. Suhu akhir ruangan adalah …','Penjumlahan dan pengurangan',['−3°C','5°C','21°C','−15°C'],'−6 + 15 = 9. Turun 3 × 4 = 12. 9 − 12 = −3°C.'],
+['B','Hasil dari [(−48) : (−6) − 3 × (−4)] : (−5) + 2 × (−3) adalah …','Operasi campuran',['−10','2','−2','10'],'Dalam kurung: 8 − (−12) = 20. Lalu 20 : (−5) = −4, dan 2 × (−3) = −6. −4 + (−6) = −10.'],
+['B','Tes 50 soal: benar skor 4, salah −2, tidak dijawab −1. Rina menjawab benar 38 soal dan skornya 136. Banyak soal yang dijawab salah oleh Rina adalah …','Kontekstual skor ulangan',['4','8','6','12'],'Skor benar = 152, jadi pengurangan = 16. Salah (s) + kosong (k) = 12 dan 2s + k = 16. Dikurangkan: s = 4 (kosong 8).'],
+['B','Jumlah semua faktor prima dari 1.260 adalah …','Faktor prima',['17','22','15','10'],'1.260 = 2² × 3² × 5 × 7. Faktor primanya 2, 3, 5, 7. Jumlah = 17.'],
+['B','FPB dari 2³ × 3² × 5 dan 2² × 3³ × 7 adalah …','FPB',['36','18','7.560','72'],'Faktor yang sama dengan pangkat terkecil: 2² × 3² = 36. (7.560 adalah KPK-nya.)'],
+['B','Dua bilangan memiliki FPB 6 dan KPK 72. Jika salah satu bilangan itu 18, bilangan yang lain adalah …','KPK',['24','12','36','48'],'FPB × KPK = hasil kali kedua bilangan. 6 × 72 = 18 × n, maka n = 432 : 18 = 24.'],
+['B','Pedagang membeli 3 lusin gelas seharga Rp180.000. Sebanyak 6 gelas pecah, sisanya dijual Rp6.500 per gelas. Pedagang itu …','Kontekstual untung/rugi',['untung Rp15.000','untung Rp54.000','rugi Rp15.000','untung Rp39.000'],'3 lusin = 36 gelas, terjual 30. Penjualan = 30 × 6.500 = 195.000. Untung = 195.000 − 180.000 = Rp15.000.'],
+['P','Bentuk persen dari {1 3/8} adalah …','Mengubah bentuk pecahan',['137,5%','13,8%','138%','1,375%'],'{1 3/8} = {11/8} = 1,375 = 137,5%.'],
+['P','Urutan 0,7; {5/8}; 68%; {2/3} dari yang terbesar adalah …','Mengurutkan pecahan',['0,7; 68%; {2/3}; {5/8}','68%; 0,7; {2/3}; {5/8}','0,7; {2/3}; 68%; {5/8}','{5/8}; {2/3}; 68%; 0,7'],'Desimal: 0,7; {5/8} = 0,625; 68% = 0,68; {2/3} ≈ 0,667. Dari terbesar: 0,7; 0,68; 0,667; 0,625.'],
+['P','Pak Amir mempunyai tali 12,6 m. Tali dipotong 3,75 m dan 4,35 m, lalu sisanya dibagi menjadi 3 bagian sama panjang. Panjang tiap bagian adalah …','Kontekstual pecahan desimal',['1,5 m','4,5 m','2,5 m','1,35 m'],'Sisa = 12,6 − 3,75 − 4,35 = 4,5 m. Tiap bagian = 4,5 : 3 = 1,5 m.'],
+['P','Hasil dari {3/4} − {5/6} + {7/12} adalah …','Penjumlahan dan pengurangan pecahan',['{1/2}','{1/3}','{2/3}','{5/12}'],'Penyebut 12: {9/12} − {10/12} + {7/12} = {6/12} = {1/2}.'],
+['P','Hasil dari {5 1/6} − {2 3/4} + {1 2/3} adalah …','Pecahan campuran',['{4 1/12}','{3 1/12}','{4 5/12}','{2 7/12}'],'{31/6} − {11/4} + {5/3} = {62/12} − {33/12} + {20/12} = {49/12} = {4 1/12}.'],
+['P','Hasil dari 2,4 − 35% + {3/4} adalah …','Desimal dan persen',['2,8','2,1','3,5','1,3'],'35% = 0,35 dan {3/4} = 0,75. 2,4 − 0,35 + 0,75 = 2,8.'],
+['P','Hasil dari {2 2/3} × {1 1/8} : {1 1/2} adalah …','Perkalian dan pembagian pecahan',['2','{4 1/2}','{1 1/3}','3'],'{8/3} × {9/8} = 3. Lalu 3 : {3/2} = 3 × {2/3} = 2.'],
+['P','Hasil dari {3/4} : ({1/2} × {3/5}) adalah …','Pembagian pecahan',['{2 1/2}','{9/10}','{9/40}','{2/5}'],'Kurung dulu: {1/2} × {3/5} = {3/10}. {3/4} : {3/10} = {3/4} × {10/3} = {10/4} = {2 1/2}.'],
+['P','Hasil dari {1 1/2} + {2 1/4} : {1 1/2} − {3/4} adalah …','Operasi campuran pecahan',['{2 1/4}','{1 3/4}','3','{1 1/2}'],'Bagi dulu: {9/4} : {3/2} = {9/4} × {2/3} = {3/2}. Lalu {3/2} + {3/2} − {3/4} = 3 − {3/4} = {2 1/4}.'],
+['P','Toko A menjual sepatu Rp240.000 dengan diskon 25% ditambah diskon 10% dari harga setelah diskon. Toko B menjual sepatu yang sama Rp250.000 dengan diskon 35%. Pernyataan yang benar adalah …','Kontekstual diskon',['Toko A lebih murah Rp500','Toko B lebih murah Rp500','Toko A lebih murah Rp8.000','Harga di kedua toko sama'],'A: 75% × 240.000 = 180.000, lalu 90% × 180.000 = 162.000. B: 65% × 250.000 = 162.500. A lebih murah Rp500.'],
+['P','Dina memakai {2/5} uang tabungannya untuk membeli sepatu, lalu {1/3} dari sisanya untuk membeli buku. Sisa uangnya sekarang Rp120.000. Uang tabungan Dina mula-mula adalah …','Kontekstual tabungan',['Rp300.000','Rp450.000','Rp200.000','Rp360.000'],'Setelah sepatu tersisa {3/5}. Setelah buku tersisa {2/3} × {3/5} = {2/5} bagian. {2/5} × x = 120.000, maka x = Rp300.000.'],
+['P','Bentuk desimal dari {7/40} adalah …','Mengubah bentuk pecahan',['0,175','0,0175','1,75','0,74'],'{7/40} = {175/1000} = 0,175 (kali 25 atas dan bawah).'],
+['R','Jika a : b = 2 : 3 dan b : c = 4 : 5, maka a : c adalah …','Menyederhanakan perbandingan',['8 : 15','2 : 5','15 : 8','6 : 5'],'Samakan b menjadi 12: a : b = 8 : 12 dan b : c = 12 : 15. Jadi a : c = 8 : 15.'],
+['R','Bentuk paling sederhana dari {1 1/2} jam : 45 menit : {2/3} jam adalah …','Menyederhanakan perbandingan',['18 : 9 : 8','6 : 3 : 4','2 : 1 : 1','9 : 4 : 3'],'Ubah ke menit: 90 : 45 : 40. Bagi 5: 18 : 9 : 8.'],
+['R','Pada peta A berskala 1 : 400.000, jarak dua kota 6 cm. Pada peta B, jarak kedua kota itu 4 cm. Skala peta B adalah …','Skala',['1 : 600.000','1 : 300.000','1 : 240.000','1 : 1.600.000'],'Jarak sebenarnya = 6 × 400.000 = 2.400.000 cm. Skala B = 4 : 2.400.000 = 1 : 600.000.'],
+['R','Model mobil berskala 1 : 40 panjangnya 11 cm. Tinggi mobil sebenarnya 1,6 m. Panjang mobil sebenarnya dan tinggi modelnya adalah …','Skala',['4,4 m dan 4 cm','44 m dan 4 cm','4,4 m dan 40 cm','0,44 m dan 6,4 cm'],'Panjang = 11 × 40 = 440 cm = 4,4 m. Tinggi model = 160 : 40 = 4 cm.'],
+['R','Sebuah mobil menghabiskan 12 liter bensin untuk 180 km. Harga bensin Rp10.000 per liter. Biaya bensin untuk menempuh 255 km adalah …','Perbandingan senilai',['Rp170.000','Rp150.000','Rp180.000','Rp255.000'],'1 liter = 180 : 12 = 15 km. Bensin = 255 : 15 = 17 liter. Biaya = 17 × 10.000 = Rp170.000.'],
+['R','Sebuah mesin mencetak 450 lembar dalam 15 menit. Waktu yang diperlukan untuk mencetak 1.200 lembar adalah …','Perbandingan senilai',['40 menit','36 menit','45 menit','30 menit'],'Per menit 450 : 15 = 30 lembar. 1.200 : 30 = 40 menit.'],
+['R','Proyek direncanakan selesai 30 hari oleh 24 pekerja. Setelah 10 hari bekerja, pekerjaan berhenti 4 hari. Agar selesai tepat waktu, banyak pekerja tambahan yang diperlukan adalah …','Perbandingan berbalik nilai',['6 orang','30 orang','8 orang','4 orang'],'Sisa pekerjaan = 24 pekerja × 20 hari. Sisa waktu = 30 − 10 − 4 = 16 hari. 24 × 20 = p × 16, p = 30. Tambahan = 6 orang.'],
+['R','Pakan ternak cukup untuk 40 sapi selama 15 hari. Setelah 3 hari, 10 sapi dijual. Sisa pakan akan habis dalam …','Perbandingan berbalik nilai',['16 hari','20 hari','12 hari','9 hari'],'Sisa pakan = 40 sapi × 12 hari. Sapi tinggal 30: 40 × 12 = 30 × n, n = 16 hari.']
+],ES:[
+['Pecahan','Harga sebuah jaket Rp320.000 mendapat diskon 25%. Bu Ani juga memakai voucher potongan {1/6} dari harga setelah diskon.<br>a. Berapa harga setelah diskon?<br>b. Berapa yang dibayar Bu Ani?<br>c. Uang yang dibayar itu ternyata {2/5} dari tabungan Bu Ani. Berapa tabungan Bu Ani?',['a. 75% × 320.000 = <b>Rp240.000</b>','b. Voucher = {1/6} × 240.000 = 40.000, bayar = <b>Rp200.000</b>','c. {2/5} × T = 200.000, maka T = 200.000 × {5/2} = <b>Rp500.000</b>']],
+['Rasio','Perbandingan uang Ali dan Budi 3 : 4, sedangkan perbandingan uang Budi dan Cici 2 : 5. Jumlah uang mereka bertiga Rp850.000.<br>a. Tentukan perbandingan uang Ali : Budi : Cici.<br>b. Berapa selisih uang Cici dan Ali?',['a. Samakan Budi: 3 : 4 dan 4 : 10, jadi A : B : C = <b>3 : 4 : 10</b>','Jumlah bagian 17, satu bagian = 850.000 : 17 = 50.000','Ali = 150.000, Budi = 200.000, Cici = 500.000','b. Selisih = 500.000 − 150.000 = <b>Rp350.000</b>']]
+]}
+};
+const SEC={B:['Bilangan Bulat','soal 1–10'],P:['Bilangan Pecahan','soal 11–22'],R:['Rasio dan Perbandingan','soal 23–30']};
+const fr=s=>s.replace(/\{(?:(\d+) )?(-?\d+)\/(\d+)\}/g,(m,w,n,d)=>(w?'<span class="w">'+w+'</span>':'')+'<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>');
+const seed=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const order=q=>{let r=seed(q),a=[0,1,2,3];for(let i=3;i>0;i--){r=Math.imul(r,1103515245)+12345>>>0;const j=r%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={lv:'mudah',ans:{mudah:{},sedang:{},sulit:{}}};
+try{const s=JSON.parse(localStorage.getItem('sum7')||'null');if(s&&s.ans)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem('sum7',JSON.stringify(st))}catch(e){}};
+const tabs=document.getElementById('tabs'),main=document.getElementById('main');
+const L='ABCD';
+function render(){
+  tabs.innerHTML=Object.keys(D).map(k=>`<button class="tab" role="tab" id="t-${k}" aria-selected="${k===st.lv}" data-lv="${k}">${D[k].label}</button>`).join('');
+  const lv=D[st.lv],A=st.ans[st.lv];let html='',last='';
+  lv.PG.forEach((q,i)=>{
+    if(q[0]!==last){last=q[0];html+=`<div class="sec"><h2>${SEC[last][0]}</h2><span>${SEC[last][1]}</span></div>`}
+    const ord=order(q[1]),pick=A[i],done=pick!==undefined;
+    html+=`<div class="q" id="q${i}">${done?`<span class="mark" style="color:${pick===0?'var(--ok)':'var(--red)'}">${pick===0?'✓':'✗'}</span>`:''}<p class="t"><span class="n">${i+1}.</span>${fr(q[1])}</p><p class="k">${q[2]}</p><div class="opts">`+
+    ord.map((o,j)=>{let c='';if(done){if(o===0)c='right';else if(o===pick)c='wrong'}return `<button class="o ${c}" data-q="${i}" data-o="${o}" ${done?'disabled':''}><span class="l">${L[j]}</span><span>${fr(q[3][o])}</span></button>`}).join('')+
+    `</div>${done?`<div class="pb"><b>${pick===0?'Benar!':'Belum tepat.'}</b> Jawaban: ${L[ord.indexOf(0)]}. ${fr(q[4])}</div>`:''}</div>`;
+  });
+  html+=`<div class="sec"><h2>Essay</h2><span>2 soal uraian</span></div>`;
+  lv.ES.forEach((e,i)=>{const k=st.lv+'-e'+i;
+    html+=`<div class="q es"><p class="t"><span class="n">${31+i}.</span>${fr(e[1])}</p><p class="k">Essay ${e[0]}</p><textarea data-e="${k}" placeholder="Tulis cara dan jawabanmu di sini…">${(A['e'+i]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><button class="kb" data-k="${i}">${A['k'+i]?'Sembunyikan kunci':'Lihat kunci jawaban'}</button>${A['k'+i]?`<div class="pb"><b>Kunci:</b><ol>${e[2].map(s=>'<li>'+fr(s)+'</li>').join('')}</ol></div>`:''}</div>`});
+  html+=`<div class="end" id="end"></div>`;
+  main.innerHTML=html;score();
+}
+function score(){
+  const A=st.ans[st.lv],n=D[st.lv].PG.length;let d=0,s=0;
+  for(let i=0;i<n;i++)if(A[i]!==undefined){d++;if(A[i]===0)s++}
+  document.getElementById('sc').textContent=s;document.getElementById('dn').textContent=d+' dijawab';
+  document.getElementById('mt').style.width=(d/n*100)+'%';
+  const e=document.getElementById('end');
+  if(e){if(d===n){e.style.display='block';e.innerHTML=`<b>${Math.round(s/n*100)}</b>Nilai pilihan ganda tingkat ${D[st.lv].label}: ${s} benar dari ${n} soal.${s<n?' Baca lagi pembahasan soal yang bertanda ✗.':' Luar biasa!'}`}else e.style.display='none'}
+}
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;st.lv=b.dataset.lv;save();render();window.scrollTo({top:0})});
+main.addEventListener('click',ev=>{
+  const o=ev.target.closest('.o');
+  if(o&&!o.disabled){const i=+o.dataset.q;st.ans[st.lv][i]=+o.dataset.o;save();render();document.getElementById('q'+i).scrollIntoView({block:'nearest'});return}
+  const k=ev.target.closest('.kb');
+  if(k){const i=k.dataset.k,A=st.ans[st.lv];A['k'+i]=!A['k'+i];save();render();k&&document.querySelectorAll('.kb')[i].scrollIntoView({block:'nearest'})}
+});
+main.addEventListener('input',ev=>{const t=ev.target.closest('textarea');if(!t)return;st.ans[st.lv]['e'+t.dataset.e.split('-e')[1]]=t.value;save()});
+document.getElementById('rs').addEventListener('click',()=>{st.ans[st.lv]={};save();render();window.scrollTo({top:0})});
+const nl=document.getElementById('nl');
+const drawNL=()=>{const W=nl.clientWidth,H=nl.clientHeight,n=W<520?10:20,lo=-n/2,step=(W-40)/n,y=H/2;let s=`<line x1="10" x2="${W-10}" y1="${y}" y2="${y}" stroke="var(--blue)" stroke-width="2"/><path d="M${W-10} ${y}l-9 -5v10z M10 ${y}l9 -5v10z" fill="var(--blue)"/>`;
+  for(let k=0;k<=n;k++){const x=20+k*step,v=lo+k;s+=`<line x1="${x}" x2="${x}" y1="${y-6}" y2="${y+6}" stroke="var(--blue)" stroke-width="${v===0?2.5:1.5}"/><text x="${x}" y="${y+24}" text-anchor="middle" font-size="13" fill="${v<0?'var(--red)':'var(--mut)'}" font-family="Lexend,sans-serif">${v<0?'−'+(-v):v}</text>`}
+  const x1=20+(-3-lo)*step,x2=20+(1-lo)*step;s+=`<path d="M${x2} ${y-8}Q${(x1+x2)/2} ${y-34} ${x1} ${y-8}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x1}" cy="${y}" r="5" fill="var(--red)"/>`;nl.innerHTML=s};
+const ro=new ResizeObserver(drawNL);ro.observe(nl);
+render();
+}
+</script>
+</body>
+</html>
