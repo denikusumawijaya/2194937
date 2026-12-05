@@ -3,246 +3,512 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latihan Sumatif Kelas 7</title>
+<title>Unsur-Unsur Bentuk Aljabar</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap">
 <style>
-/* VOICE: friendly, calm study sheet for a 12-year-old
-   IDEA: a graded test sheet on squared paper, teacher's red pencil marks the answers
-   PICTURE: a live number line in the header + the question sheet itself
-   COLOUR and TYPE: white grid paper, blue ink #1d3fb8, red pencil #d93a2b, Lexend throughout
-   LAYOUT: modest title, level tabs, sticky score strip, questions in one column */
-:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#10162a);--paper:light-dark(#fff,#161e38);--grid:light-dark(#e6ecfa,#1f2947);--ink:light-dark(#141a2e,#e8ecf8);--mut:light-dark(#5a6283,#a3abc8);--blue:light-dark(#1d3fb8,#8ea8ff);--red:light-dark(#d93a2b,#ff8a7a);--ok:light-dark(#137a43,#6fdc9c);--line:light-dark(#d6ddef,#2c3760)}
+/* VOICE: friendly, clear classroom; IDEA: a math notebook with algebra tiles;
+   PICTURE: algebra tiles, labelled term "anatomy", shop & crate scenes;
+   COLOUR+TYPE: cobalt (x^2 tile), coral (x tile), sunflower (1 tile) on white; Fredoka + Nunito;
+   LAYOUT: sticky header, 1:3 grid (nav | content), one section at a time. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1424);--card:light-dark(#ffffff,#171e33);--ink:light-dark(#172033,#e8ecf6);--mute:light-dark(#5b6478,#9aa4bd);--line:light-dark(#dfe4ef,#2a3352);--blue:#2349c9;--blue2:light-dark(#e8eeff,#1d2a55);--coral:#ff7a4d;--coral2:light-dark(#fff0ea,#3a2219);--sun:#ffc83d;--sun2:light-dark(#fff7df,#3a3015);--ok:#16a34a;--ok2:light-dark(#e7f8ee,#13301f);--bad:#dc2626;--bad2:light-dark(#fdecec,#3a1717)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.15;margin:0}
+.en{font-style:italic;font-size:.86em;color:var(--mute);margin:.1em 0 0}
+.bi{margin:.55em 0}.bi>p{margin:0}
+.ib{display:inline-flex;flex-direction:column;vertical-align:middle}.ib .en{margin:0}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.88em;margin:0 2px}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}.w{margin-right:1px}
 </style>
 </head>
 <body>
+
 <style>
-header{padding:28px 0 10px}
-.brand{color:var(--mut);font-size:14px;margin:0}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:4px 0 6px;text-wrap:balance}
-.sub{margin:0;color:var(--mut);max-width:62ch}
-.nl{margin:18px 0 6px;height:64px;position:relative}.nl svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(3vw,14px);box-shadow:0 2px 12px #0003}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.logo i{border-radius:4px}.logo i:nth-child(1){background:#fff}.logo i:nth-child(2){background:var(--coral)}.logo i:nth-child(3){background:var(--sun)}.logo i:nth-child(4){background:#9db3ff}
+.brand h1{font-size:clamp(18px,2.4vw,24px)}
+.brand .tp{font-size:14px;margin:2px 0 0;opacity:.95}.brand .tp.en{color:#dbe3ff;font-size:13px}
+.rulesbtn{background:#fff;color:var(--blue);border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;flex:none;display:flex;flex-direction:column;line-height:1.15}
+.rulesbtn small{font-weight:600;font-style:italic;font-size:11px;color:#5b6478}
 </style>
-<header class="wrap">
-  <p class="brand">Math Tutoring by Deni · Matematika Kelas 7</p>
-  <h1>Latihan Sumatif Ganjil 2026</h1>
-  <p class="sub">Sesuai kisi-kisi sekolah: Bilangan Bulat (10 soal), Bilangan Pecahan (12 soal + 1 essay), Rasio dan Perbandingan (8 soal + 1 essay). Pilih tingkatnya, lalu klik jawabanmu untuk langsung melihat pembahasan.</p>
-  <div class="nl" aria-hidden="true"><svg id="nl"></svg></div>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div>
+      <h1>Math Tutoring by Deni</h1>
+      <p class="tp">Topik: Unsur-Unsur Bentuk Aljabar</p>
+      <p class="tp en">Topic: Elements of Algebraic Expressions</p>
+    </div>
+  </div>
+  <button class="rulesbtn" id="openRules" type="button">Aturan Kelas<small>Class rules</small></button>
 </header>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:500}
-.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-:root[data-theme=dark] .tab[aria-selected=true]{color:#10162a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{color:#10162a}}
-.score{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
-.score b{font-size:22px;color:var(--red)}
-.meter{width:110px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
-.reset{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mut)}
-@media(max-width:600px){.score{margin-left:0;width:100%;justify-content:space-between}.tab{padding:0 14px}}
+.modal{position:fixed;inset:0;z-index:50;background:#0a0f1fcc;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px #0006}
+.mbox h2{font-size:26px;color:var(--blue)}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule svg{flex:none;width:38px;height:38px}
+.mbox .close{margin-top:16px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
 </style>
-<div class="bar"><div class="wrap">
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="score"><span>Skor <b id="sc">0</b> / 30</span><span class="meter"><i id="mt"></i></span><span id="dn" style="color:var(--mut)">0 dijawab</span><button class="reset" id="rs">Ulangi</button></div>
-</div></div>
+<div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT">
+  <div class="mbox">
+    <h2 id="rulesT">Aturan Kelas</h2><p class="en">Class Rules</p>
+    <div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="6" fill="#2349c9"/><path d="M8 22l-2 6 7-6z" fill="#2349c9"/><rect x="15" y="16" width="22" height="16" rx="6" fill="#ff7a4d"/><path d="M32 32l2 6-7-6z" fill="#ff7a4d"/></svg><div class="bi"><p>Berbicara secara bergantian.</p><p class="en">Take turns speaking.</p></div></div>
+    <div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="20" height="32" rx="2" fill="#2349c9"/><circle cx="22" cy="21" r="2" fill="#ffc83d"/><path d="M28 20h9m-3-4 4 4-4 4" stroke="#ff7a4d" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="bi"><p>Meminta izin jika ingin meninggalkan kelas.</p><p class="en">Ask for permission if you want to leave the class.</p></div></div>
+    <div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="10" width="22" height="18" rx="4" fill="#2349c9"/><path d="M24 16l9-5v18l-9-5z" fill="#2349c9"/><rect x="29" y="27" width="8" height="11" rx="4" fill="#ff7a4d"/><circle cx="13" cy="19" r="4" fill="#ffc83d"/></svg><div class="bi"><p>Menyalakan microphone dan camera jika diperlukan.</p><p class="en">Turn on your microphone and camera when needed.</p></div></div>
+    <button class="close" id="closeRules" type="button">Tutup / Close</button>
+  </div>
+</div>
 
 <style>
-main{padding:10px 0 60px}
-.sec{margin:34px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.sec h2{font-size:22px;margin:0}.sec span{color:var(--mut);font-size:14px}
-.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0;position:relative}
-.q .n{font-weight:700;color:var(--blue);margin-right:6px}
-.q .t{margin:0 0 4px}.q .k{font-size:13px;color:var(--mut);margin:0 0 12px}
-.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
-.o{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
-.o:hover:not(:disabled){border-color:var(--blue)}
-.o .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--mut);font-size:14px;font-weight:500}
-.o:disabled{cursor:default}
-.o.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.o.right .l{background:var(--ok);border-color:var(--ok);color:var(--paper)}
-.o.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.o.wrong .l{background:var(--red);border-color:var(--red);color:var(--paper)}
-.mark{position:absolute;top:10px;right:16px;font-size:26px;font-weight:700;transform:rotate(-8deg)}
-.pb{margin-top:12px;padding:12px 14px;border-left:3px solid var(--red);background:color-mix(in srgb,var(--red) 5%,transparent);border-radius:0 10px 10px 0;font-size:15px}
-.pb b{color:var(--red)}
-.es textarea{width:100%;min-height:110px;font:16px/1.5 Lexend,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
-.es .kb{min-height:44px;margin-top:10px;padding:0 16px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:500}
-.es ol{margin:6px 0 0;padding-left:22px}
-.end{margin-top:30px;padding:22px;border-radius:14px;border:2px dashed var(--red);text-align:center;display:none}
-.end b{font-size:40px;color:var(--red);display:block;line-height:1.1}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;max-width:1360px;margin:0 auto;padding:20px max(2vw,12px) 60px}
+.nav{position:sticky;top:96px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:calc(100vh - 116px);overflow:auto}
+.nav .grp{font-size:12px;font-weight:800;color:var(--mute);padding:10px 10px 4px}
+.nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:var(--ink);min-height:44px}
+.nav button:hover{background:var(--blue2)}
+.nav button.on{background:var(--blue);color:#fff}.nav button.on .en,.nav button.on .tm{color:#dbe3ff}
+.nav .dot{flex:none;width:12px;height:12px;border-radius:3px;margin-top:6px;background:var(--sun)}
+.nav .tm{display:block;font-size:12px;font-weight:700;color:var(--coral);white-space:nowrap}
+.nav b{display:block;font-weight:700;font-size:14.5px;line-height:1.25}.nav .en{font-size:12.5px;display:block}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px}.nav .grp{display:none}.nav button{flex:none;width:auto;max-width:220px}}
 </style>
-<main class="wrap" id="main"></main>
+<div class="wrap">
+<nav class="nav" id="nav" aria-label="Navigasi / Navigation"></nav>
 
+<style>
+main{min-width:0}
+.sec{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,36px)}
+.sec.on{display:block}
+.shead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--line);padding-bottom:16px;margin-bottom:16px}
+.shead h2{font-size:clamp(26px,3.4vw,38px);color:var(--blue)}
+.time{background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.sec h3{font-size:22px;margin:26px 0 4px}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;border:1px solid var(--line)}
+.box.b{background:var(--blue2);border-color:transparent}.box.c{background:var(--coral2);border-color:transparent}.box.y{background:var(--sun2);border-color:transparent}
+.box h4{font-size:18px;margin-bottom:2px}
+.ex{border-left:5px solid var(--coral);background:var(--coral2);border-radius:0 14px 14px 0;padding:12px 18px;margin:14px 0}
+.ex h4{color:var(--coral);font-size:18px}
+.ex ol,.sol ol{padding-left:1.4em;margin:.4em 0}.ex li,.sol li{margin:.3em 0}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.t th,.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.t th{background:var(--blue);color:#fff}.t th .en{color:#dbe3ff}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.ill{margin:14px 0;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.ill figcaption{text-align:left;margin-top:6px}
+.tiles{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;justify-content:center}
+.tiles span{display:grid;place-items:center;border-radius:6px;color:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0002}
+.t2{width:64px;height:64px;background:var(--blue)}.t1{width:22px;height:64px;background:var(--coral)}.t0{width:22px;height:22px;background:var(--sun);color:#4a3600!important}
+.t1 .katex,.t0 .katex{font-size:.85em}
+.crates{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end}
+.crate{width:62px;height:56px;border-radius:6px;background:repeating-linear-gradient(0deg,#c9863f 0 10px,#b4722f 10px 12px);border:3px solid #8a5420;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-shadow:0 1px 0 #0006}
+.crate.m{background:repeating-linear-gradient(0deg,#5b7be8 0 10px,#4866d4 10px 12px);border-color:#2c47a8}
+.marble{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 15%,#ff7a4d 40%,#c4471d);display:inline-block}
+.items{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end}
+.itm{display:flex;flex-direction:column;align-items:center;gap:4px}
+.anat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.term{border-radius:14px;padding:10px 14px;text-align:center;border:2px solid}
+.term .big{font-size:26px}.term small{display:block;font-size:13px;font-weight:700}
+.nl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:16px 0 4px;font-size:13px}
+.nl .arr{grid-column:2/7;grid-row:1;margin:0 10%;border-bottom:3px solid var(--coral);position:relative;text-align:center;font-weight:800;color:var(--coral);height:26px}
+.nl .arr::after{content:"";position:absolute;right:-2px;bottom:-8px;border:6px solid transparent;border-left:10px solid var(--coral)}
+.nl .tk{grid-row:2;border-top:3px solid var(--ink);text-align:center;padding-top:4px;position:relative}
+.nl .tk::before{content:"";position:absolute;left:50%;top:-9px;height:12px;border-left:2px solid var(--ink)}
+.nl .tk.h{color:var(--coral);font-weight:800}
+.board{background:#1f3b34;color:#f2f6f2;border:10px solid #8a5420;border-radius:12px;padding:14px 18px;max-width:440px;margin:0 auto;text-align:left}
+.board .row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed #ffffff40;padding:6px 0}
+.board .en{color:#c9d8cf}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:8px 0}
+.fr .op{font-weight:800;font-size:22px;padding:0 4px}
+</style>
+<main id="main"><p class="bi" style="padding:20px">Memuat materi… <span class="en">Loading the lesson…</span></p></main>
+</div>
+
+<style>
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--card);box-shadow:0 2px 0 var(--line)}
+.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.qn{background:var(--blue);color:#fff;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px}
+.qt{font-size:13px;font-weight:700;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:10px 0}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--blue)}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.blanks{display:grid;gap:10px;margin:10px 0}
+.blank{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.blank input{font:inherit;font-size:16px;width:160px;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.blank input.good{border-color:var(--ok);background:var(--ok2)}.blank input.badi{border-color:var(--bad);background:var(--bad2)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0}
+.sortl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.sortl li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg);cursor:grab;min-height:48px}
+.sortl li.drag{opacity:.4}
+.grip{color:var(--mute);font-weight:800}.st{flex:1}
+.mv{display:flex;gap:4px}.mv button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;transition:background .15s}
+.zone.over{background:var(--blue2);border-color:var(--blue)}
+.pool{margin-top:12px;background:var(--bg)}
+.pool:empty::after{content:"Semua pilihan sudah ditempatkan · All options placed";font-size:13px;color:var(--mute);padding:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.pl{border-radius:12px;background:var(--sun2);padding:8px 12px;min-height:52px;display:flex;align-items:center}
+.slot.ok{border-color:var(--ok);border-style:solid;background:var(--ok2)}.slot.no{border-color:var(--bad);border-style:solid;background:var(--bad2)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+.bkh{font-weight:800;text-align:center;background:var(--blue);color:#fff;border-radius:10px 10px 0 0;padding:6px}.bkh .en{color:#dbe3ff}
+.bucket{border-radius:0 0 12px 12px;min-height:110px;align-content:flex-start}
+.chip{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--blue);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:grab;min-height:42px;user-select:none;touch-action:manipulation}
+.chip.sel{background:var(--blue);color:#fff;box-shadow:0 0 0 3px var(--sun)}.chip.sel .en{color:#dbe3ff}
+.chip.ok{border-color:var(--ok);background:var(--ok2)}.chip.no{border-color:var(--bad);background:var(--bad2)}
+.qa{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.chk,.rst,.nx{border:0;border-radius:10px;padding:8px 16px;min-height:44px;font-weight:800}
+.chk{background:var(--blue);color:#fff}.rst{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.fb{font-weight:700;border-radius:10px;padding:6px 12px;display:none}
+.fb.ok{display:block;background:var(--ok2);color:var(--ok)}.fb.no{display:block;background:var(--bad2);color:var(--bad)}.fb.w{display:block;background:var(--sun2);color:#9a6b00}
+.fb .en{color:inherit;opacity:.85}
+details{border-radius:12px;margin-top:10px}
+details>summary{cursor:pointer;font-weight:800;color:var(--coral);padding:8px 12px;border-radius:10px;background:var(--coral2);list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+details>summary::before{content:"▶";font-size:12px;transition:transform .2s}details[open]>summary::before{transform:rotate(90deg)}
+details>summary .en{margin:0 0 0 6px;color:inherit}
+.sol{padding:8px 14px;border:1px dashed var(--coral);border-top:0;border-radius:0 0 12px 12px}
+.score{position:sticky;top:84px;z-index:5;margin-left:auto;background:var(--sun);color:#3d2d00;font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.nx{background:var(--coral);color:#fff;display:flex;flex-direction:column;line-height:1.2}
+.nx small{font-style:italic;font-weight:600;opacity:.9}
+textarea{width:100%;font:inherit;font-size:16px;min-height:70px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
+.exh{display:flex;align-items:center;gap:10px;margin-top:28px}
+.exh h3{margin:0}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.t{font-size:13px}}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 {
-const D={
-mudah:{label:'Mudah',PG:[
-// BILANGAN BULAT
-['B','Pada garis bilangan, bilangan yang terletak 3 satuan di sebelah kiri angka 1 adalah …','Letak bilangan pada garis bilangan',['-2','4','-3','2'],'Ke kiri berarti berkurang: 1 − 3 = −2.'],
-['B','Urutan bilangan 5, −3, 0, −7, 2 dari yang terkecil adalah …','Mengurutkan bilangan bulat',['−7, −3, 0, 2, 5','−3, −7, 0, 2, 5','0, −3, −7, 2, 5','5, 2, 0, −3, −7'],'Bilangan negatif yang angkanya makin besar justru makin kecil, jadi −7 paling kecil, lalu −3, 0, 2, 5.'],
-['B','Pernyataan berikut yang benar adalah …','Membandingkan bilangan bulat',['−8 < −5','−8 > −5','−2 < −6','0 < −1'],'Pada garis bilangan −8 ada di kiri −5, maka −8 < −5.'],
-['B','Hasil dari −12 + 7 − (−5) adalah …','Penjumlahan dan pengurangan',['0','−10','10','−14'],'−12 + 7 = −5, lalu −5 − (−5) = −5 + 5 = 0.'],
-['B','Hasil dari 4 × (−3) + 20 : 5 adalah …','Operasi campuran',['−8','8','−16','4'],'Kali dan bagi dulu: 4 × (−3) = −12 dan 20 : 5 = 4. Jadi −12 + 4 = −8.'],
-['B','Dalam ulangan 30 soal, jawaban benar diberi skor 4, salah −1, dan tidak dijawab 0. Ani menjawab benar 22 soal, salah 5 soal, dan 3 soal tidak dijawab. Skor Ani adalah …','Kontekstual skor ulangan',['83','88','93','78'],'Skor = 22 × 4 + 5 × (−1) + 3 × 0 = 88 − 5 = 83.'],
-['B','Faktorisasi prima dari 60 adalah …','Faktor prima',['2² × 3 × 5','2 × 3 × 5','2³ × 3 × 5','2² × 15'],'60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5. (15 bukan bilangan prima.)'],
-['B','FPB dari 24 dan 36 adalah …','FPB',['12','6','72','4'],'24 = 2³ × 3, 36 = 2² × 3². FPB = faktor sama, pangkat terkecil = 2² × 3 = 12.'],
-['B','KPK dari 6 dan 8 adalah …','KPK',['24','48','2','14'],'6 = 2 × 3, 8 = 2³. KPK = semua faktor, pangkat terbesar = 2³ × 3 = 24.'],
-['B','Pak Rahmat membeli sepeda bekas seharga Rp50.000, lalu menjualnya Rp62.000. Pak Rahmat mengalami …','Kontekstual untung/rugi',['untung Rp12.000','rugi Rp12.000','untung Rp112.000','rugi Rp62.000'],'Harga jual > harga beli, berarti untung. Untung = 62.000 − 50.000 = Rp12.000.'],
-// PECAHAN
-['P','Bentuk desimal dari {3/4} adalah …','Mengubah bentuk pecahan',['0,75','0,34','0,43','7,5'],'{3/4} = {75/100} = 0,75.'],
-['P','Urutan pecahan {1/2}, {1/3}, {3/4} dari yang terkecil adalah …','Mengurutkan pecahan',['{1/3}, {1/2}, {3/4}','{1/2}, {1/3}, {3/4}','{3/4}, {1/2}, {1/3}','{1/3}, {3/4}, {1/2}'],'Samakan penyebut 12: {6/12}, {4/12}, {9/12}. Urutannya {4/12}, {6/12}, {9/12}.'],
-['P','Ibu membeli 2,5 kg gula dan 1,75 kg tepung. Berat seluruh belanjaan ibu adalah …','Kontekstual pecahan desimal',['4,25 kg','3,25 kg','4,75 kg','4,30 kg'],'Sejajarkan koma: 2,50 + 1,75 = 4,25 kg.'],
-['P','Hasil dari {2/5} + {1/5} adalah …','Penjumlahan pecahan biasa',['{3/5}','{3/10}','{2/25}','{1/5}'],'Penyebut sudah sama, cukup jumlahkan pembilang: {3/5}.'],
-['P','Hasil dari {2 1/2} + {1 1/4} adalah …','Penjumlahan pecahan campuran',['{3 3/4}','{3 2/6}','{3 1/2}','{4 1/4}'],'Bilangan bulat: 2 + 1 = 3. Pecahan: {2/4} + {1/4} = {3/4}. Jadi {3 3/4}.'],
-['P','Hasil dari 0,6 + 25% adalah …','Desimal dan persen',['0,85','0,31','25,6','8,5'],'25% = 0,25. Jadi 0,6 + 0,25 = 0,85.'],
-['P','Hasil dari {2/3} × {3/5} adalah …','Perkalian pecahan',['{2/5}','{5/8}','{10/9}','{6/8}'],'{2/3} × {3/5} = {6/15} = {2/5}.'],
-['P','Hasil dari {3/4} : {1/2} adalah …','Pembagian pecahan',['{1 1/2}','{3/8}','{2/3}','{4/6}'],'Bagi = kali kebalikan: {3/4} × {2/1} = {6/4} = {1 1/2}.'],
-['P','Hasil dari {1/2} + {1/4} × 2 adalah …','Operasi campuran pecahan',['1','{1 1/2}','{3/4}','{1/2}'],'Kali dulu: {1/4} × 2 = {1/2}. Lalu {1/2} + {1/2} = 1.'],
-['P','Harga sebuah tas Rp100.000 mendapat diskon 20%. Harga yang harus dibayar adalah …','Kontekstual diskon',['Rp80.000','Rp20.000','Rp120.000','Rp98.000'],'Diskon = 20% × 100.000 = 20.000. Bayar = 100.000 − 20.000 = Rp80.000.'],
-['P','Rina mempunyai tabungan Rp120.000. Sebanyak {1/4} dari tabungannya dipakai untuk membeli buku. Sisa tabungan Rina adalah …','Kontekstual tabungan',['Rp90.000','Rp30.000','Rp100.000','Rp80.000'],'Dipakai {1/4} × 120.000 = 30.000. Sisa = 120.000 − 30.000 = Rp90.000.'],
-['P','Bentuk pecahan paling sederhana dari 40% adalah …','Mengubah bentuk pecahan',['{2/5}','{1/4}','{4/5}','{1/40}'],'40% = {40/100} = {2/5} (bagi 20).'],
-// RASIO
-['R','Bentuk paling sederhana dari 12 : 18 adalah …','Menyederhanakan perbandingan',['2 : 3','3 : 4','1 : 2','3 : 2'],'Bagi keduanya dengan FPB 6: 12 : 18 = 2 : 3.'],
-['R','Perbandingan 50 cm terhadap 2 m adalah …','Menyederhanakan perbandingan',['1 : 4','25 : 1','5 : 2','1 : 40'],'Samakan satuan: 2 m = 200 cm. 50 : 200 = 1 : 4.'],
-['R','Pada peta berskala 1 : 100.000, jarak dua kota 5 cm. Jarak sebenarnya adalah …','Skala',['5 km','50 km','0,5 km','500 km'],'5 × 100.000 = 500.000 cm = 5 km.'],
-['R','Panjang sebuah kolam sebenarnya 8 m dan pada gambar 4 cm. Skala gambar tersebut adalah …','Skala',['1 : 200','1 : 2','1 : 20','1 : 2.000'],'8 m = 800 cm. Skala = 4 : 800 = 1 : 200.'],
-['R','Harga 3 buku tulis Rp15.000. Harga 7 buku tulis yang sama adalah …','Perbandingan senilai',['Rp35.000','Rp21.000','Rp45.000','Rp105.000'],'Harga 1 buku = 15.000 : 3 = 5.000. Harga 7 buku = 7 × 5.000 = Rp35.000.'],
-['R','Sebuah motor menghabiskan 2 liter bensin untuk jarak 24 km. Dengan 5 liter bensin, jarak yang dapat ditempuh adalah …','Perbandingan senilai',['60 km','48 km','120 km','30 km'],'1 liter = 12 km. 5 liter = 5 × 12 = 60 km.'],
-['R','Sebuah pekerjaan selesai dalam 10 hari oleh 6 pekerja. Jika dikerjakan 12 pekerja, pekerjaan itu selesai dalam …','Perbandingan berbalik nilai',['5 hari','20 hari','8 hari','12 hari'],'Berbalik nilai: 6 × 10 = 12 × n, maka n = 60 : 12 = 5 hari.'],
-['R','Dengan kecepatan 60 km/jam, perjalanan ditempuh dalam 4 jam. Jika kecepatannya 80 km/jam, waktu tempuhnya adalah …','Perbandingan berbalik nilai',['3 jam','5 jam','2 jam','6 jam'],'60 × 4 = 80 × t, maka t = 240 : 80 = 3 jam.']
-],ES:[
-['Pecahan','Andi mempunyai uang Rp200.000. Sebanyak {1/4} bagian ditabung dan {2/5} bagian untuk membeli buku. Berapa sisa uang Andi?',['Ditabung: {1/4} × 200.000 = Rp50.000','Beli buku: {2/5} × 200.000 = Rp80.000','Sisa: 200.000 − 50.000 − 80.000 = <b>Rp70.000</b>']],
-['Rasio','Harga 4 kg beras Rp56.000.<br>a. Berapa harga 1 kg beras?<br>b. Berapa harga 10 kg beras?',['a. 56.000 : 4 = <b>Rp14.000</b> per kg','b. Perbandingan senilai: 10 × 14.000 = <b>Rp140.000</b>']]
-]},
-sedang:{label:'Sedang',PG:[
-['B','Titik A terletak pada −4. Titik A bergeser 7 satuan ke kanan, lalu 9 satuan ke kiri. Letak titik A sekarang adalah …','Letak bilangan pada garis bilangan',['−6','12','−2','−20'],'Ke kanan tambah, ke kiri kurang: −4 + 7 − 9 = −6.'],
-['B','Suhu lima kota: A = −3°C, B = 5°C, C = −8°C, D = 0°C, E = −1°C. Urutan kota dari yang paling dingin adalah …','Mengurutkan bilangan bulat',['C, A, E, D, B','E, A, C, D, B','B, D, E, A, C','C, E, A, D, B'],'Urutan suhu: −8 < −3 < −1 < 0 < 5, yaitu C, A, E, D, B.'],
-['B','Banyak bilangan bulat yang lebih dari −4 dan kurang dari 3 adalah …','Membandingkan bilangan bulat',['6','7','5','8'],'Bilangannya: −3, −2, −1, 0, 1, 2. Ada 6 bilangan.'],
-['B','Hasil dari −15 − (−8) + (−6) adalah …','Penjumlahan dan pengurangan',['−13','−29','−1','−17'],'−15 + 8 = −7, lalu −7 + (−6) = −13.'],
-['B','Hasil dari (−36) : 4 + (−3) × (−5) − 2 adalah …','Operasi campuran',['4','−26','58','6'],'Bagi dan kali dulu: (−36) : 4 = −9 dan (−3) × (−5) = 15. Lalu −9 + 15 − 2 = 4.'],
-['B','Ulangan terdiri dari 40 soal. Benar diberi skor 3, salah −1, tidak dijawab 0. Doni menjawab 35 soal dan 28 di antaranya benar. Skor Doni adalah …','Kontekstual skor ulangan',['77','84','70','91'],'Salah = 35 − 28 = 7. Skor = 28 × 3 − 7 = 84 − 7 = 77.'],
-['B','Faktorisasi prima dari 180 adalah …','Faktor prima',['2² × 3² × 5','2 × 3² × 5','2² × 3 × 5','2³ × 3² × 5'],'180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5.'],
-['B','Pak Budi mempunyai 48 apel, 72 jeruk, dan 120 salak yang akan dibagikan ke beberapa kantong sama banyak untuk setiap jenis buah. Banyak kantong paling banyak adalah …','FPB',['24','12','8','6'],'48 = 2⁴ × 3, 72 = 2³ × 3², 120 = 2³ × 3 × 5. FPB = 2³ × 3 = 24 kantong.'],
-['B','Lampu A berkedip setiap 6 menit, lampu B setiap 8 menit, dan lampu C setiap 10 menit. Ketiganya berkedip bersama pukul 07.00. Mereka akan berkedip bersama lagi pukul …','KPK',['09.00','08.20','10.00','07.24'],'KPK(6, 8, 10) = 2³ × 3 × 5 = 120 menit = 2 jam. 07.00 + 2 jam = 09.00.'],
-['B','Pedagang membeli 20 kg jeruk seharga Rp15.000/kg. Sebanyak 18 kg terjual Rp18.000/kg, sisanya busuk. Pedagang tersebut …','Kontekstual untung/rugi',['untung Rp24.000','untung Rp60.000','rugi Rp24.000','untung Rp36.000'],'Modal = 20 × 15.000 = 300.000. Penjualan = 18 × 18.000 = 324.000. Untung = Rp24.000.'],
-['P','Bentuk persen dari {7/8} adalah …','Mengubah bentuk pecahan',['87,5%','78%','8,75%','0,875%'],'{7/8} × 100% = 700/8 % = 87,5%.'],
-['P','Urutan pecahan {2/3}, {3/5}, {5/8}, {7/12} dari yang terkecil adalah …','Mengurutkan pecahan',['{7/12}, {3/5}, {5/8}, {2/3}','{3/5}, {7/12}, {5/8}, {2/3}','{7/12}, {5/8}, {3/5}, {2/3}','{2/3}, {5/8}, {3/5}, {7/12}'],'Ubah ke desimal: {2/3} ≈ 0,667; {3/5} = 0,6; {5/8} = 0,625; {7/12} ≈ 0,583. Urutan: {7/12}, {3/5}, {5/8}, {2/3}.'],
-['P','Tinggi Andi 1,56 m, Budi 1,48 m, dan Citra 1,6 m. Selisih tinggi anak tertinggi dan terendah adalah …','Kontekstual pecahan desimal',['0,12 m','0,08 m','0,04 m','1,2 m'],'Tertinggi Citra 1,60 m, terendah Budi 1,48 m. Selisih = 1,60 − 1,48 = 0,12 m.'],
-['P','Hasil dari {5/6} − {3/8} adalah …','Pengurangan pecahan biasa',['{11/24}','{1/7}','{13/24}','{1/3}'],'KPK 6 dan 8 = 24. {20/24} − {9/24} = {11/24}.'],
-['P','Hasil dari {4 1/3} − {2 3/4} adalah …','Pengurangan pecahan campuran',['{1 7/12}','{2 5/12}','{1 5/12}','{2 7/12}'],'{13/3} − {11/4} = {52/12} − {33/12} = {19/12} = {1 7/12}.'],
-['P','Hasil dari 1,25 + 40% − 0,5 adalah …','Desimal dan persen',['1,15','2,15','0,35','1,75'],'40% = 0,4. 1,25 + 0,4 − 0,5 = 1,15.'],
-['P','Hasil dari {2 1/4} × {1 1/3} adalah …','Perkalian pecahan',['3','{2 1/12}','{3 1/4}','{2 1/3}'],'{9/4} × {4/3} = {36/12} = 3.'],
-['P','Hasil dari {3 1/2} : {1 3/4} adalah …','Pembagian pecahan',['2','{6 1/8}','{1/2}','{2 1/2}'],'{7/2} : {7/4} = {7/2} × {4/7} = {28/14} = 2.'],
-['P','Hasil dari {1/2} + {2/3} × {3/4} − {1/4} adalah …','Operasi campuran pecahan',['{3/4}','{5/8}','1','{1 1/4}'],'Kali dulu: {2/3} × {3/4} = {1/2}. Lalu {1/2} + {1/2} − {1/4} = {3/4}.'],
-['P','Harga baju Rp150.000 didiskon 30%, lalu mendapat diskon tambahan 10% dari harga setelah diskon pertama. Harga yang dibayar adalah …','Kontekstual diskon',['Rp94.500','Rp90.000','Rp105.000','Rp85.500'],'Setelah 30%: 70% × 150.000 = 105.000. Setelah 10%: 90% × 105.000 = Rp94.500. (Bukan diskon 40% sekaligus.)'],
-['P','Tabungan Sinta Rp360.000. Sebanyak {1/3} dipakai membeli tas, lalu {1/4} dari sisanya untuk membeli buku. Sisa tabungan Sinta adalah …','Kontekstual tabungan',['Rp180.000','Rp150.000','Rp240.000','Rp60.000'],'Tas: {1/3} × 360.000 = 120.000, sisa 240.000. Buku: {1/4} × 240.000 = 60.000. Sisa = Rp180.000.'],
-['P','Bentuk pecahan campuran paling sederhana dari 2,4 adalah …','Mengubah bentuk pecahan',['{2 2/5}','{2 1/4}','{2 4/5}','{2 2/4}'],'2,4 = 2 + {4/10} = 2 + {2/5} = {2 2/5}.'],
-['R','Perbandingan 2,5 kg terhadap 750 g dalam bentuk paling sederhana adalah …','Menyederhanakan perbandingan',['10 : 3','3 : 10','5 : 3','1 : 3'],'2,5 kg = 2.500 g. 2.500 : 750 = 10 : 3 (bagi 250).'],
-['R','Di sebuah kelas ada 18 siswa laki-laki dan 24 siswa perempuan. Perbandingan siswa laki-laki terhadap seluruh siswa adalah …','Menyederhanakan perbandingan',['3 : 7','3 : 4','4 : 7','7 : 3'],'Seluruh siswa = 42. 18 : 42 = 3 : 7.'],
-['R','Jarak dua kota sebenarnya 45 km dan pada peta 9 cm. Skala peta tersebut adalah …','Skala',['1 : 500.000','1 : 5.000.000','1 : 50.000','1 : 405.000'],'45 km = 4.500.000 cm. Skala = 9 : 4.500.000 = 1 : 500.000.'],
-['R','Denah sebuah kamar berskala 1 : 150 berukuran 4 cm × 3 cm. Luas kamar sebenarnya adalah …','Skala',['27 m²','12 m²','21 m²','270 m²'],'Panjang = 4 × 150 = 600 cm = 6 m. Lebar = 3 × 150 = 450 cm = 4,5 m. Luas = 6 × 4,5 = 27 m².'],
-['R','Untuk membuat 10 kue diperlukan 250 g tepung. Tepung yang diperlukan untuk membuat 24 kue adalah …','Perbandingan senilai',['600 g','500 g','480 g','650 g'],'1 kue = 25 g. 24 kue = 24 × 25 = 600 g.'],
-['R','Harga 4 meter kain Rp140.000. Dengan uang Rp245.000, kain yang dapat dibeli sepanjang …','Perbandingan senilai',['7 m','6 m','8 m','5 m'],'1 m = 140.000 : 4 = 35.000. 245.000 : 35.000 = 7 m.'],
-['R','Persediaan pakan cukup untuk 30 ekor ayam selama 12 hari. Jika ayamnya bertambah 6 ekor, pakan itu akan habis dalam …','Perbandingan berbalik nilai',['10 hari','14 hari','12 hari','8 hari'],'30 × 12 = 36 × n, maka n = 360 : 36 = 10 hari.'],
-['R','Sebuah gedung selesai dibangun 15 pekerja dalam 20 hari. Agar selesai dalam 12 hari, banyak pekerja tambahan yang diperlukan adalah …','Perbandingan berbalik nilai',['10 orang','25 orang','5 orang','8 orang'],'15 × 20 = p × 12, maka p = 25 pekerja. Tambahan = 25 − 15 = 10 orang.']
-],ES:[
-['Pecahan','Gaji Pak Rudi Rp4.800.000 per bulan. Sebanyak {2/5} untuk kebutuhan rumah, {1/4} untuk pendidikan, 15% ditabung, dan sisanya untuk keperluan lain.<br>a. Berapa uang yang ditabung?<br>b. Berapa uang untuk keperluan lain?',['Rumah: {2/5} × 4.800.000 = Rp1.920.000','Pendidikan: {1/4} × 4.800.000 = Rp1.200.000','a. Tabungan: 15% × 4.800.000 = <b>Rp720.000</b>','b. Lain-lain: 4.800.000 − 1.920.000 − 1.200.000 − 720.000 = <b>Rp960.000</b>']],
-['Rasio','Jarak kota A ke kota B pada peta berskala 1 : 250.000 adalah 8 cm.<br>a. Berapa km jarak sebenarnya?<br>b. Dengan kecepatan 40 km/jam, sebuah mobil perlu 30 menit untuk suatu perjalanan. Jika ingin hanya 20 menit, berapa kecepatannya?',['a. 8 × 250.000 = 2.000.000 cm = <b>20 km</b>','b. Berbalik nilai: 40 × 30 = v × 20','v = 1.200 : 20 = <b>60 km/jam</b>']]
-]},
-sulit:{label:'Sulit',PG:[
-['B','Titik P dan Q pada garis bilangan berjarak 14 satuan. P terletak di −9 dan Q di sebelah kanan P. Titik tengah PQ terletak di …','Letak bilangan pada garis bilangan',['−2','2','−16','5'],'Q = −9 + 14 = 5. Titik tengah = −9 + 7 = −2.'],
-['B','Diketahui a = −2, b = −5, dan c = 3. Urutan yang benar dari yang terkecil adalah …','Mengurutkan dan membandingkan',['b × c, a − b, c − a, a × b','a − b, b × c, c − a, a × b','b × c, c − a, a − b, a × b','a × b, c − a, a − b, b × c'],'a × b = 10, a − b = −2 + 5 = 3, b × c = −15, c − a = 3 + 2 = 5. Urutan: −15, 3, 5, 10.'],
-['B','Jika x bilangan bulat dengan −7 < x ≤ −2, jumlah semua nilai x adalah …','Membandingkan bilangan bulat',['−20','−27','−18','−15'],'x = −6, −5, −4, −3, −2 (−7 tidak ikut, −2 ikut). Jumlahnya −20.'],
-['B','Suhu awal sebuah ruangan −6°C. Suhu dinaikkan 15°C, lalu turun 4°C setiap jam selama 3 jam. Suhu akhir ruangan adalah …','Penjumlahan dan pengurangan',['−3°C','5°C','21°C','−15°C'],'−6 + 15 = 9. Turun 3 × 4 = 12. 9 − 12 = −3°C.'],
-['B','Hasil dari [(−48) : (−6) − 3 × (−4)] : (−5) + 2 × (−3) adalah …','Operasi campuran',['−10','2','−2','10'],'Dalam kurung: 8 − (−12) = 20. Lalu 20 : (−5) = −4, dan 2 × (−3) = −6. −4 + (−6) = −10.'],
-['B','Tes 50 soal: benar skor 4, salah −2, tidak dijawab −1. Rina menjawab benar 38 soal dan skornya 136. Banyak soal yang dijawab salah oleh Rina adalah …','Kontekstual skor ulangan',['4','8','6','12'],'Skor benar = 152, jadi pengurangan = 16. Salah (s) + kosong (k) = 12 dan 2s + k = 16. Dikurangkan: s = 4 (kosong 8).'],
-['B','Jumlah semua faktor prima dari 1.260 adalah …','Faktor prima',['17','22','15','10'],'1.260 = 2² × 3² × 5 × 7. Faktor primanya 2, 3, 5, 7. Jumlah = 17.'],
-['B','FPB dari 2³ × 3² × 5 dan 2² × 3³ × 7 adalah …','FPB',['36','18','7.560','72'],'Faktor yang sama dengan pangkat terkecil: 2² × 3² = 36. (7.560 adalah KPK-nya.)'],
-['B','Dua bilangan memiliki FPB 6 dan KPK 72. Jika salah satu bilangan itu 18, bilangan yang lain adalah …','KPK',['24','12','36','48'],'FPB × KPK = hasil kali kedua bilangan. 6 × 72 = 18 × n, maka n = 432 : 18 = 24.'],
-['B','Pedagang membeli 3 lusin gelas seharga Rp180.000. Sebanyak 6 gelas pecah, sisanya dijual Rp6.500 per gelas. Pedagang itu …','Kontekstual untung/rugi',['untung Rp15.000','untung Rp54.000','rugi Rp15.000','untung Rp39.000'],'3 lusin = 36 gelas, terjual 30. Penjualan = 30 × 6.500 = 195.000. Untung = 195.000 − 180.000 = Rp15.000.'],
-['P','Bentuk persen dari {1 3/8} adalah …','Mengubah bentuk pecahan',['137,5%','13,8%','138%','1,375%'],'{1 3/8} = {11/8} = 1,375 = 137,5%.'],
-['P','Urutan 0,7; {5/8}; 68%; {2/3} dari yang terbesar adalah …','Mengurutkan pecahan',['0,7; 68%; {2/3}; {5/8}','68%; 0,7; {2/3}; {5/8}','0,7; {2/3}; 68%; {5/8}','{5/8}; {2/3}; 68%; 0,7'],'Desimal: 0,7; {5/8} = 0,625; 68% = 0,68; {2/3} ≈ 0,667. Dari terbesar: 0,7; 0,68; 0,667; 0,625.'],
-['P','Pak Amir mempunyai tali 12,6 m. Tali dipotong 3,75 m dan 4,35 m, lalu sisanya dibagi menjadi 3 bagian sama panjang. Panjang tiap bagian adalah …','Kontekstual pecahan desimal',['1,5 m','4,5 m','2,5 m','1,35 m'],'Sisa = 12,6 − 3,75 − 4,35 = 4,5 m. Tiap bagian = 4,5 : 3 = 1,5 m.'],
-['P','Hasil dari {3/4} − {5/6} + {7/12} adalah …','Penjumlahan dan pengurangan pecahan',['{1/2}','{1/3}','{2/3}','{5/12}'],'Penyebut 12: {9/12} − {10/12} + {7/12} = {6/12} = {1/2}.'],
-['P','Hasil dari {5 1/6} − {2 3/4} + {1 2/3} adalah …','Pecahan campuran',['{4 1/12}','{3 1/12}','{4 5/12}','{2 7/12}'],'{31/6} − {11/4} + {5/3} = {62/12} − {33/12} + {20/12} = {49/12} = {4 1/12}.'],
-['P','Hasil dari 2,4 − 35% + {3/4} adalah …','Desimal dan persen',['2,8','2,1','3,5','1,3'],'35% = 0,35 dan {3/4} = 0,75. 2,4 − 0,35 + 0,75 = 2,8.'],
-['P','Hasil dari {2 2/3} × {1 1/8} : {1 1/2} adalah …','Perkalian dan pembagian pecahan',['2','{4 1/2}','{1 1/3}','3'],'{8/3} × {9/8} = 3. Lalu 3 : {3/2} = 3 × {2/3} = 2.'],
-['P','Hasil dari {3/4} : ({1/2} × {3/5}) adalah …','Pembagian pecahan',['{2 1/2}','{9/10}','{9/40}','{2/5}'],'Kurung dulu: {1/2} × {3/5} = {3/10}. {3/4} : {3/10} = {3/4} × {10/3} = {10/4} = {2 1/2}.'],
-['P','Hasil dari {1 1/2} + {2 1/4} : {1 1/2} − {3/4} adalah …','Operasi campuran pecahan',['{2 1/4}','{1 3/4}','3','{1 1/2}'],'Bagi dulu: {9/4} : {3/2} = {9/4} × {2/3} = {3/2}. Lalu {3/2} + {3/2} − {3/4} = 3 − {3/4} = {2 1/4}.'],
-['P','Toko A menjual sepatu Rp240.000 dengan diskon 25% ditambah diskon 10% dari harga setelah diskon. Toko B menjual sepatu yang sama Rp250.000 dengan diskon 35%. Pernyataan yang benar adalah …','Kontekstual diskon',['Toko A lebih murah Rp500','Toko B lebih murah Rp500','Toko A lebih murah Rp8.000','Harga di kedua toko sama'],'A: 75% × 240.000 = 180.000, lalu 90% × 180.000 = 162.000. B: 65% × 250.000 = 162.500. A lebih murah Rp500.'],
-['P','Dina memakai {2/5} uang tabungannya untuk membeli sepatu, lalu {1/3} dari sisanya untuk membeli buku. Sisa uangnya sekarang Rp120.000. Uang tabungan Dina mula-mula adalah …','Kontekstual tabungan',['Rp300.000','Rp450.000','Rp200.000','Rp360.000'],'Setelah sepatu tersisa {3/5}. Setelah buku tersisa {2/3} × {3/5} = {2/5} bagian. {2/5} × x = 120.000, maka x = Rp300.000.'],
-['P','Bentuk desimal dari {7/40} adalah …','Mengubah bentuk pecahan',['0,175','0,0175','1,75','0,74'],'{7/40} = {175/1000} = 0,175 (kali 25 atas dan bawah).'],
-['R','Jika a : b = 2 : 3 dan b : c = 4 : 5, maka a : c adalah …','Menyederhanakan perbandingan',['8 : 15','2 : 5','15 : 8','6 : 5'],'Samakan b menjadi 12: a : b = 8 : 12 dan b : c = 12 : 15. Jadi a : c = 8 : 15.'],
-['R','Bentuk paling sederhana dari {1 1/2} jam : 45 menit : {2/3} jam adalah …','Menyederhanakan perbandingan',['18 : 9 : 8','6 : 3 : 4','2 : 1 : 1','9 : 4 : 3'],'Ubah ke menit: 90 : 45 : 40. Bagi 5: 18 : 9 : 8.'],
-['R','Pada peta A berskala 1 : 400.000, jarak dua kota 6 cm. Pada peta B, jarak kedua kota itu 4 cm. Skala peta B adalah …','Skala',['1 : 600.000','1 : 300.000','1 : 240.000','1 : 1.600.000'],'Jarak sebenarnya = 6 × 400.000 = 2.400.000 cm. Skala B = 4 : 2.400.000 = 1 : 600.000.'],
-['R','Model mobil berskala 1 : 40 panjangnya 11 cm. Tinggi mobil sebenarnya 1,6 m. Panjang mobil sebenarnya dan tinggi modelnya adalah …','Skala',['4,4 m dan 4 cm','44 m dan 4 cm','4,4 m dan 40 cm','0,44 m dan 6,4 cm'],'Panjang = 11 × 40 = 440 cm = 4,4 m. Tinggi model = 160 : 40 = 4 cm.'],
-['R','Sebuah mobil menghabiskan 12 liter bensin untuk 180 km. Harga bensin Rp10.000 per liter. Biaya bensin untuk menempuh 255 km adalah …','Perbandingan senilai',['Rp170.000','Rp150.000','Rp180.000','Rp255.000'],'1 liter = 180 : 12 = 15 km. Bensin = 255 : 15 = 17 liter. Biaya = 17 × 10.000 = Rp170.000.'],
-['R','Sebuah mesin mencetak 450 lembar dalam 15 menit. Waktu yang diperlukan untuk mencetak 1.200 lembar adalah …','Perbandingan senilai',['40 menit','36 menit','45 menit','30 menit'],'Per menit 450 : 15 = 30 lembar. 1.200 : 30 = 40 menit.'],
-['R','Proyek direncanakan selesai 30 hari oleh 24 pekerja. Setelah 10 hari bekerja, pekerjaan berhenti 4 hari. Agar selesai tepat waktu, banyak pekerja tambahan yang diperlukan adalah …','Perbandingan berbalik nilai',['6 orang','30 orang','8 orang','4 orang'],'Sisa pekerjaan = 24 pekerja × 20 hari. Sisa waktu = 30 − 10 − 4 = 16 hari. 24 × 20 = p × 16, p = 30. Tambahan = 6 orang.'],
-['R','Pakan ternak cukup untuk 40 sapi selama 15 hari. Setelah 3 hari, 10 sapi dijual. Sisa pakan akan habis dalam …','Perbandingan berbalik nilai',['16 hari','20 hari','12 hari','9 hari'],'Sisa pakan = 40 sapi × 12 hari. Sapi tinggal 30: 40 × 12 = 30 × n, n = 16 hari.']
-],ES:[
-['Pecahan','Harga sebuah jaket Rp320.000 mendapat diskon 25%. Bu Ani juga memakai voucher potongan {1/6} dari harga setelah diskon.<br>a. Berapa harga setelah diskon?<br>b. Berapa yang dibayar Bu Ani?<br>c. Uang yang dibayar itu ternyata {2/5} dari tabungan Bu Ani. Berapa tabungan Bu Ani?',['a. 75% × 320.000 = <b>Rp240.000</b>','b. Voucher = {1/6} × 240.000 = 40.000, bayar = <b>Rp200.000</b>','c. {2/5} × T = 200.000, maka T = 200.000 × {5/2} = <b>Rp500.000</b>']],
-['Rasio','Perbandingan uang Ali dan Budi 3 : 4, sedangkan perbandingan uang Budi dan Cici 2 : 5. Jumlah uang mereka bertiga Rp850.000.<br>a. Tentukan perbandingan uang Ali : Budi : Cici.<br>b. Berapa selisih uang Cici dan Ali?',['a. Samakan Budi: 3 : 4 dan 4 : 10, jadi A : B : C = <b>3 : 4 : 10</b>','Jumlah bagian 17, satu bagian = 850.000 : 17 = 50.000','Ali = 150.000, Budi = 200.000, Cici = 500.000','b. Selisih = 500.000 − 150.000 = <b>Rp350.000</b>']]
-]}
-};
-const SEC={B:['Bilangan Bulat','soal 1–10'],P:['Bilangan Pecahan','soal 11–22'],R:['Rasio dan Perbandingan','soal 23–30']};
-const fr=s=>s.replace(/\{(?:(\d+) )?(-?\d+)\/(\d+)\}/g,(m,w,n,d)=>(w?'<span class="w">'+w+'</span>':'')+'<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>');
-const seed=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const order=q=>{let r=seed(q),a=[0,1,2,3];for(let i=3;i>0;i--){r=Math.imul(r,1103515245)+12345>>>0;const j=r%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-let st={lv:'mudah',ans:{mudah:{},sedang:{},sulit:{}}};
-try{const s=JSON.parse(localStorage.getItem('sum7')||'null');if(s&&s.ans)st=s}catch(e){}
-const save=()=>{try{localStorage.setItem('sum7',JSON.stringify(st))}catch(e){}};
-const tabs=document.getElementById('tabs'),main=document.getElementById('main');
-const L='ABCD';
-function render(){
-  tabs.innerHTML=Object.keys(D).map(k=>`<button class="tab" role="tab" id="t-${k}" aria-selected="${k===st.lv}" data-lv="${k}">${D[k].label}</button>`).join('');
-  const lv=D[st.lv],A=st.ans[st.lv];let html='',last='';
-  lv.PG.forEach((q,i)=>{
-    if(q[0]!==last){last=q[0];html+=`<div class="sec"><h2>${SEC[last][0]}</h2><span>${SEC[last][1]}</span></div>`}
-    const ord=order(q[1]),pick=A[i],done=pick!==undefined;
-    html+=`<div class="q" id="q${i}">${done?`<span class="mark" style="color:${pick===0?'var(--ok)':'var(--red)'}">${pick===0?'✓':'✗'}</span>`:''}<p class="t"><span class="n">${i+1}.</span>${fr(q[1])}</p><p class="k">${q[2]}</p><div class="opts">`+
-    ord.map((o,j)=>{let c='';if(done){if(o===0)c='right';else if(o===pick)c='wrong'}return `<button class="o ${c}" data-q="${i}" data-o="${o}" ${done?'disabled':''}><span class="l">${L[j]}</span><span>${fr(q[3][o])}</span></button>`}).join('')+
-    `</div>${done?`<div class="pb"><b>${pick===0?'Benar!':'Belum tepat.'}</b> Jawaban: ${L[ord.indexOf(0)]}. ${fr(q[4])}</div>`:''}</div>`;
-  });
-  html+=`<div class="sec"><h2>Essay</h2><span>2 soal uraian</span></div>`;
-  lv.ES.forEach((e,i)=>{const k=st.lv+'-e'+i;
-    html+=`<div class="q es"><p class="t"><span class="n">${31+i}.</span>${fr(e[1])}</p><p class="k">Essay ${e[0]}</p><textarea data-e="${k}" placeholder="Tulis cara dan jawabanmu di sini…">${(A['e'+i]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><button class="kb" data-k="${i}">${A['k'+i]?'Sembunyikan kunci':'Lihat kunci jawaban'}</button>${A['k'+i]?`<div class="pb"><b>Kunci:</b><ol>${e[2].map(s=>'<li>'+fr(s)+'</li>').join('')}</ol></div>`:''}</div>`});
-  html+=`<div class="end" id="end"></div>`;
-  main.innerHTML=html;score();
-}
-function score(){
-  const A=st.ans[st.lv],n=D[st.lv].PG.length;let d=0,s=0;
-  for(let i=0;i<n;i++)if(A[i]!==undefined){d++;if(A[i]===0)s++}
-  document.getElementById('sc').textContent=s;document.getElementById('dn').textContent=d+' dijawab';
-  document.getElementById('mt').style.width=(d/n*100)+'%';
-  const e=document.getElementById('end');
-  if(e){if(d===n){e.style.display='block';e.innerHTML=`<b>${Math.round(s/n*100)}</b>Nilai pilihan ganda tingkat ${D[st.lv].label}: ${s} benar dari ${n} soal.${s<n?' Baca lagi pembahasan soal yang bertanda ✗.':' Luar biasa!'}`}else e.style.display='none'}
-}
-tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(!b)return;st.lv=b.dataset.lv;save();render();window.scrollTo({top:0})});
-main.addEventListener('click',ev=>{
-  const o=ev.target.closest('.o');
-  if(o&&!o.disabled){const i=+o.dataset.q;st.ans[st.lv][i]=+o.dataset.o;save();render();document.getElementById('q'+i).scrollIntoView({block:'nearest'});return}
-  const k=ev.target.closest('.kb');
-  if(k){const i=k.dataset.k,A=st.ans[st.lv];A['k'+i]=!A['k'+i];save();render();k&&document.querySelectorAll('.kb')[i].scrollIntoView({block:'nearest'})}
+const R=String.raw;
+/* ---------- helpers ---------- */
+const B=(id,en)=>`<div class="bi"><p>${id}</p><p class="en">${en}</p></div>`;
+const tin=t=>Array.isArray(t)?`<span class="ib"><span>${t[0]}</span><span class="en">${t[1]}</span></span>`:`<span>${t}</span>`;
+const H3=(id,en)=>`<h3>${id}</h3><p class="en">${en}</p>`;
+const box=(cls,tid,ten,body)=>`<div class="box ${cls}"><h4>${tid}</h4><p class="en">${ten}</p>${body}</div>`;
+const ex=(tid,ten,q,steps)=>`<div class="ex"><h4>${tid}</h4><p class="en">${ten}</p>${q?B(q[0],q[1]):''}<ol>${steps.map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol></div>`;
+const ul=items=>`<ul>${items.map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ul>`;
+const tbl=(head,rows)=>`<div class="scroll"><table class="t"><thead><tr>${head.map(h=>`<th>${tin(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${tin(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const fig=(inner,cid,cen)=>`<figure class="ill">${inner}${cid?`<figcaption>${B(cid,cen)}</figcaption>`:''}</figure>`;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- pictures ---------- */
+const tiles=(a2,a1,a0)=>`<div class="tiles">${'<span class="t2">$x^2$</span>'.repeat(a2)}${'<span class="t1">$x$</span>'.repeat(a1)}${'<span class="t0">$1$</span>'.repeat(a0)}</div>`;
+const tilesFig=(a2,a1,a0)=>fig(tiles(a2,a1,a0),R`Ubin aljabar: kotak besar biru $=x^2$, persegi panjang oranye $=x$, kotak kecil kuning $=1$.`,R`Algebra tiles: big blue square $=x^2$, orange rectangle $=x$, small yellow square $=1$.`);
+const crates=(groups,loose)=>`<div class="crates">${groups.map(g=>Array(g.n).fill(`<div class="crate ${g.c||''}">$${g.l}$</div>`).join('')).join('')}${loose?`<div style="display:flex;flex-wrap:wrap;gap:4px;max-width:120px;align-self:center">${'<span class="marble"></span>'.repeat(loose)}</div>`:''}</div>`;
+const book=`<svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><rect x="4" y="4" width="36" height="48" rx="3" fill="#2349c9"/><rect x="4" y="4" width="7" height="48" fill="#14287a"/><rect x="16" y="14" width="18" height="4" rx="2" fill="#ffc83d"/><rect x="40" y="8" width="3" height="40" fill="#e8eeff"/></svg>`;
+const pencil=`<svg width="18" height="64" viewBox="0 0 18 64" aria-hidden="true"><rect x="3" y="6" width="12" height="42" fill="#ffc83d"/><rect x="3" y="2" width="12" height="7" rx="2" fill="#ff7a4d"/><path d="M3 48h12L9 62z" fill="#f2d3a8"/><path d="M7 57h4L9 62z" fill="#333"/></svg>`;
+const eraser=`<svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="4" width="40" height="20" rx="4" fill="#ff9fb2"/><rect x="2" y="4" width="16" height="20" rx="4" fill="#2349c9"/></svg>`;
+const apple=`<svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-6-4-15-1-15 10 0 9 7 15 11 15 2 0 3-1 4-1s2 1 4 1c4 0 11-6 11-15 0-11-9-14-15-10z" fill="#e23b3b"/><path d="M17 10c0-4 2-7 5-8" stroke="#6b3a12" stroke-width="2.5" fill="none"/><ellipse cx="23" cy="5" rx="5" ry="2.5" fill="#3aa35a"/></svg>`;
+const orange=`<svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="14" fill="#ff9a1f"/><circle cx="12" cy="15" r="3" fill="#ffc46b"/><ellipse cx="20" cy="5" rx="5" ry="2.5" fill="#3aa35a"/></svg>`;
+const bike=`<svg width="150" height="90" viewBox="0 0 150 90" aria-hidden="true"><circle cx="32" cy="60" r="24" fill="none" stroke="#2349c9" stroke-width="6"/><circle cx="118" cy="60" r="24" fill="none" stroke="#2349c9" stroke-width="6"/><path d="M32 60 60 26h44l14 34M60 26l20 34h38M76 18h-18M104 26l-4-14h12" stroke="#ff7a4d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="60" r="5" fill="#ffc83d"/></svg>`;
+const shopFig=fig(`<div class="items"><div class="itm">${book}${book.replace('<svg','<svg style="margin-top:-6px"')}${book}<span>$3$ buku · $3$ books</span></div><div class="itm"><div>${pencil}${pencil}</div><span>$2$ pensil · $2$ pencils</span></div><div class="itm" style="align-self:center"><span style="font-size:24px">$3b+2p$</span></div></div>`,R`Harga 1 buku $=b$, harga 1 pensil $=p$. Belanja Rani: $3b+2p$.`,R`Price of 1 book $=b$, price of 1 pencil $=p$. Rani's shopping: $3b+2p$.`);
+const boardFig=fig(`<div class="board"><div class="bi"><p style="font-weight:800">Daftar Harga Toko Alat Tulis</p><p class="en">Stationery Shop Price List</p></div>
+<div class="row"><span style="display:flex;gap:8px;align-items:center">${pencil.replace('height="64"','height="40"')}${tin(['Pensil','Pencil'])}</span><span>$p$</span></div>
+<div class="row"><span style="display:flex;gap:8px;align-items:center">${book.replace('height="56"','height="40"')}${tin(['Buku tulis','Notebook'])}</span><span>$b$</span></div>
+<div class="row"><span style="display:flex;gap:8px;align-items:center">${eraser}${tin(['Penghapus','Eraser'])}</span><span>Rp$3.000$</span></div>
+<div class="bi" style="margin-top:10px"><p>Dina membeli: $2$ pensil, $1$ buku tulis, $1$ penghapus.</p><p class="en">Dina buys: $2$ pencils, $1$ notebook, $1$ eraser.</p></div></div>`);
+const bikeFig=fig(`<div class="items">${bike}<div class="board" style="max-width:260px"><div class="bi"><p>Sewa: Rp$5.000$ per jam</p><p class="en">Rent: Rp$5,000$ per hour</p></div><div class="bi"><p>Jaminan: Rp$10.000$ (sekali bayar)</p><p class="en">Deposit: Rp$10,000$ (paid once)</p></div></div></div>`,R`Lama sewa $=j$ jam. Biaya total: $5.000j+10.000$.`,R`Rental time $=j$ hours. Total cost: $5{,}000j+10{,}000$.`);
+const anat=`<div class="anat">
+<div class="term" style="border-color:#2349c9;background:var(--blue2)"><div class="big">$\\textcolor{#ff7a4d}{5}\\textcolor{#2349c9}{x^2}$</div><small>Suku ke-1</small><small class="en">1st term</small></div>
+<div class="term" style="border-color:#2349c9;background:var(--blue2)"><div class="big">$\\textcolor{#ff7a4d}{-3}\\textcolor{#2349c9}{xy}$</div><small>Suku ke-2</small><small class="en">2nd term</small></div>
+<div class="term" style="border-color:#c99a1a;background:var(--sun2)"><div class="big">$\\textcolor{#b07d00}{+7}$</div><small>Suku ke-3</small><small class="en">3rd term</small></div></div>
+<div class="grid2" style="text-align:left">
+${box('c','Koefisien (oranye)','Coefficients (orange)',R`<p>$5$ (koefisien $x^2$) dan $-3$ (koefisien $xy$)</p><p class="en">$5$ (coefficient of $x^2$) and $-3$ (coefficient of $xy$)</p>`)}
+${box('b','Variabel (biru)','Variables (blue)',R`<p>$x$ dan $y$</p><p class="en">$x$ and $y$</p>`)}
+${box('y','Konstanta (kuning)','Constant (yellow)',R`<p>$7$ (suku tanpa variabel)</p><p class="en">$7$ (the term without a variable)</p>`)}</div>`;
+const fruits=fig(`<div class="fr">${apple.repeat(3)}<span class="op">+</span>${apple.repeat(2)}<span class="op">=</span>${apple.repeat(5)}</div>
+<p>$3a+2a=5a$ · ${tin(['apel dengan apel → bisa digabung (sejenis)','apples with apples → can be combined (like terms)'])}</p>
+<div class="fr">${apple.repeat(3)}<span class="op">+</span>${orange.repeat(2)}<span class="op">≠</span><span>${tin(['5 "apel-jeruk"','5 "apple-oranges"'])}</span></div>
+<p>$3a+2j$ · ${tin(['apel dengan jeruk → tidak bisa digabung (tidak sejenis)','apples with oranges → cannot be combined (unlike terms)'])}</p>`);
+const numline=()=>{let s='<div class="nl"><div class="arr">$+4$</div>';for(let v=-10;v<=1;v++)s+=`<div class="tk${v===-9||v===-5?' h':''}">$${v}$</div>`;return fig(s+'</div>',R`Mulai dari $-9$, bergerak $4$ langkah ke kanan, berhenti di $-5$.`,R`Start at $-9$, move $4$ steps to the right, stop at $-5$.`)};
+
+/* ---------- question engine ---------- */
+const TYPES={mcq:['Pilihan ganda','Multiple choice'],multi:['Pilih semua yang benar','Select all that apply'],fill:['Isian singkat','Fill in the blank'],tf:['Benar atau Salah','True or False'],sort:['Mengurutkan','Sorting'],pair:['Menjodohkan','Matching'],dnd:['Seret & lepas','Drag and drop']};
+const HINT={sort:['Seret baris atau gunakan tombol ▲▼ untuk mengurutkan.','Drag the rows or use the ▲▼ buttons to sort.'],pair:['Klik sebuah pilihan lalu klik kotak tujuan, atau seret pilihan ke kotak yang cocok.','Click an option then click the target box, or drag the option into the matching box.'],dnd:['Klik sebuah kartu lalu klik kelompoknya, atau seret kartu ke kelompok yang tepat.','Click a card then click its group, or drag the card into the correct group.'],fill:['Ketik jawabanmu. Gunakan tanda minus "-" untuk bilangan negatif.','Type your answer. Use the minus sign "-" for negative numbers.']};
+const REG={};let uid=0;
+const chip=(t,i)=>`<span class="chip" draggable="true" tabindex="0" data-i="${i}">${tin(t)}</span>`;
+function qHTML(q,n,sec){q.k='q'+(uid++);q.n=n;q.sec=sec;REG[q.k]=q;return build(q)}
+function build(q){const k=q.k;let body='';const hint=h=>`<p class="hint">${h[0]} <span class="en">${h[1]}</span></p>`;
+ if(q.type==='mcq'||q.type==='multi'){const t=q.type==='mcq'?'radio':'checkbox';body=`<div class="opts">${shuffle(q.opts.map((_,i)=>i)).map(i=>`<label class="opt"><input type="${t}" name="${k}" value="${i}">${tin(q.opts[i])}</label>`).join('')}</div>`}
+ else if(q.type==='tf'){body=`<div class="opts">${shuffle([[1,['Benar','True']],[0,['Salah','False']]]).map(([v,t])=>`<label class="opt"><input type="radio" name="${k}" value="${v}">${tin(t)}</label>`).join('')}</div>`}
+ else if(q.type==='fill'){body=hint(HINT.fill)+`<div class="blanks">${q.blanks.map((b,j)=>`<label class="blank"><span>${tin(b.l)}</span><input type="text" data-b="${j}" autocomplete="off" spellcheck="false" aria-label="jawaban / answer"></label>`).join('')}</div>`}
+ else if(q.type==='sort'){let o;do{o=shuffle(q.items.map((_,i)=>i))}while(o.every((v,i)=>v===i));body=hint(HINT.sort)+`<ol class="sortl">${o.map(i=>`<li draggable="true" data-i="${i}"><span class="grip">⋮⋮</span><span class="st">${tin(q.items[i])}</span><span class="mv"><button type="button" class="up" aria-label="Naik / Up">▲</button><button type="button" class="dn" aria-label="Turun / Down">▼</button></span></li>`).join('')}</ol>`}
+ else if(q.type==='pair'){body=hint(HINT.pair)+`<div>${q.pairs.map((p,i)=>`<div class="prow"><div class="pl">${tin(p[0])}</div><div class="zone slot" data-s="${i}"></div></div>`).join('')}</div><div class="zone pool">${shuffle(q.pairs.map((_,i)=>i)).map(i=>chip(q.pairs[i][1],i)).join('')}</div>`}
+ else if(q.type==='dnd'){body=hint(HINT.dnd)+`<div class="buckets">${q.buckets.map((b,j)=>`<div><div class="bkh">${tin(b)}</div><div class="zone bucket" data-b="${j}"></div></div>`).join('')}</div><div class="zone pool">${shuffle(q.items.map((_,i)=>i)).map(i=>chip(q.items[i].t,i)).join('')}</div>`}
+ return `<article class="q" data-k="${k}"><div class="qh"><span class="qn">Soal ${q.n} · Question ${q.n}</span><span class="qt">${TYPES[q.type][0]} · <i>${TYPES[q.type][1]}</i></span></div>${B(q.q[0],q.q[1])}${q.fig||''}${body}
+<div class="qa"><button type="button" class="chk">Periksa · <i>Check</i></button><button type="button" class="rst">Ulangi · <i>Reset</i></button></div><div class="fb" role="status"></div>
+<details><summary>Lihat Pembahasan <span class="en">See the Solution</span></summary><div class="sol"><ol>${q.sol.map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol></div></details></article>`}
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[×*·]/g,'').replace(/^\+/,'');
+function fb(el,kind){const f=el.querySelector('.fb');const m={ok:['Benar! Kerja bagus.','Correct! Great job.'],no:['Belum tepat. Coba lagi atau buka pembahasan.','Not quite. Try again or open the solution.'],w:['Lengkapi semua bagian jawaban terlebih dahulu.','Complete every part of the answer first.']}[kind];f.className='fb '+kind;f.innerHTML=`${m[0]} <span class="en">${m[1]}</span>`}
+function check(el){const q=REG[el.dataset.k];let ok;
+ if(q.type==='mcq'||q.type==='tf'){const s=el.querySelector('input:checked');if(!s)return fb(el,'w');ok=q.type==='mcq'?+s.value===q.ans:+s.value===(q.ans?1:0)}
+ else if(q.type==='multi'){const s=[...el.querySelectorAll('input:checked')].map(x=>+x.value).sort();if(!s.length)return fb(el,'w');ok=s.join()===q.ans.slice().sort().join()}
+ else if(q.type==='fill'){const ins=[...el.querySelectorAll('.blank input')];if(ins.some(i=>!i.value.trim()))return fb(el,'w');ok=true;ins.forEach(i=>{const r=q.blanks[i.dataset.b].a.map(norm).includes(norm(i.value));i.classList.toggle('good',r);i.classList.toggle('badi',!r);if(!r)ok=false})}
+ else if(q.type==='sort'){ok=[...el.querySelectorAll('.sortl li')].every((li,i)=>+li.dataset.i===i)}
+ else if(q.type==='pair'){if(el.querySelector('.pool .chip'))return fb(el,'w');ok=true;el.querySelectorAll('.slot').forEach(z=>{const c=z.querySelector('.chip');const r=c&&c.dataset.i===z.dataset.s;z.classList.toggle('ok',r);z.classList.toggle('no',!r);if(!r)ok=false})}
+ else if(q.type==='dnd'){if(el.querySelector('.pool .chip'))return fb(el,'w');ok=true;el.querySelectorAll('.bucket .chip').forEach(c=>{const r=q.items[c.dataset.i].b===+c.closest('.bucket').dataset.b;c.classList.toggle('ok',r);c.classList.toggle('no',!r);if(!r)ok=false})}
+ fb(el,ok?'ok':'no');if(ok&&!q.done){q.done=true;updScore(q.sec)}}
+function updScore(sec){const s=document.querySelector(`.score[data-sec="${sec}"]`);if(!s)return;const qs=Object.values(REG).filter(q=>q.sec===sec);s.innerHTML=`Skor: ${qs.filter(q=>q.done).length} / ${qs.length} <i>· Score</i>`}
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})};
+
+/* ---------- content ---------- */
+const S=[];
+/* 1. Warm-up */
+S.push({id:'warmup',time:'00:00–00:10',t:['Pemanasan: Review Spiral','Spiral Review Warm-up'],
+body:B('Sebelum mempelajari bentuk aljabar, kita perlu lancar menghitung bilangan bulat. Mengapa? Karena koefisien dan konstanta pada bentuk aljabar bisa bernilai negatif, misalnya pada $4x-7$.','Before learning algebraic expressions, we need to be fluent with integers. Why? Because coefficients and constants in algebraic expressions can be negative, for example in $4x-7$.')
++box('b','1. Aturan tanda perkalian dan pembagian','1. Sign rules for multiplication and division',tbl([['Operasi','Operation'],['Hasil','Result'],['Contoh','Example']],[[R`$(+)\times(+)$`,['positif $(+)$','positive $(+)$'],R`$3\times4=12$`],[R`$(-)\times(-)$`,['positif $(+)$','positive $(+)$'],R`$(-3)\times(-4)=12$`],[R`$(+)\times(-)$`,['negatif $(-)$','negative $(-)$'],R`$3\times(-4)=-12$`],[R`$(-)\times(+)$`,['negatif $(-)$','negative $(-)$'],R`$(-3)\times4=-12$`]])+B('Ingat: tanda sama → positif, tanda berbeda → negatif. Aturan ini juga berlaku untuk pembagian.','Remember: same signs → positive, different signs → negative. This rule also works for division.'))
++box('c','2. Penjumlahan dan pengurangan bilangan bulat','2. Adding and subtracting integers',ul([[R`Tanda sama: jumlahkan nilainya, tandanya tetap. Contoh: $-5+(-4)=-9$.`,R`Same signs: add the values, keep the sign. Example: $-5+(-4)=-9$.`],[R`Tanda berbeda: kurangkan nilai yang besar dengan yang kecil, lalu pakai tanda bilangan yang nilainya (tanpa tanda) lebih besar. Contoh: $-9+4=-(9-4)=-5$.`,R`Different signs: subtract the smaller value from the larger, then use the sign of the number whose value (ignoring the sign) is larger. Example: $-9+4=-(9-4)=-5$.`],[R`Mengurangi bilangan negatif sama dengan menambah bilangan positif: $6-(-2)=6+2=8$.`,R`Subtracting a negative number is the same as adding a positive number: $6-(-2)=6+2=8$.`]])+numline())
++box('y','3. Urutan operasi hitung','3. Order of operations',B(R`Kerjakan berurutan: (1) tanda kurung, (2) pangkat, (3) perkalian/pembagian dari kiri, (4) penjumlahan/pengurangan dari kiri. Contoh pangkat: $(-3)^2=(-3)\times(-3)=9$ dan $2^3=2\times2\times2=8$.`,R`Work in order: (1) brackets, (2) powers, (3) multiplication/division from the left, (4) addition/subtraction from the left. Power examples: $(-3)^2=(-3)\times(-3)=9$ and $2^3=2\times2\times2=8$.`))
++H3('Contoh soal dan langkah penyelesaian','Worked examples and solution steps')
++'<div class="grid2">'
++ex('Contoh 1','Example 1',[R`Hitung $(-4)\times5$.`,R`Compute $(-4)\times5$.`],[[R`Tandanya berbeda ($-$ dan $+$), jadi hasilnya negatif.`,R`The signs are different ($-$ and $+$), so the result is negative.`],[R`Kalikan angkanya: $4\times5=20$.`,R`Multiply the numbers: $4\times5=20$.`],[R`Jadi, $(-4)\times5=-20$.`,R`So, $(-4)\times5=-20$.`]])
++ex('Contoh 2','Example 2',[R`Hitung $-8+3$.`,R`Compute $-8+3$.`],[[R`Tandanya berbeda, maka kurangkan: $8-3=5$.`,R`The signs are different, so subtract: $8-3=5$.`],[R`Nilai $8$ lebih besar dan bertanda negatif, maka hasilnya negatif.`,R`The value $8$ is larger and negative, so the result is negative.`],[R`Jadi, $-8+3=-5$.`,R`So, $-8+3=-5$.`]])
++ex('Contoh 3','Example 3',[R`Hitung $7-(-3)$.`,R`Compute $7-(-3)$.`],[[R`Ubah "dikurangi negatif" menjadi "ditambah positif": $7-(-3)=7+3$.`,R`Change "minus a negative" into "plus a positive": $7-(-3)=7+3$.`],[R`Jadi, $7+3=10$.`,R`So, $7+3=10$.`]])
++ex('Contoh 4','Example 4',[R`Hitung $2\times3^2-5$.`,R`Compute $2\times3^2-5$.`],[[R`Pangkat dulu: $3^2=9$.`,R`Powers first: $3^2=9$.`],[R`Lalu perkalian: $2\times9=18$.`,R`Then multiplication: $2\times9=18$.`],[R`Terakhir pengurangan: $18-5=13$.`,R`Finally subtraction: $18-5=13$.`]])
++'</div>'
++ex('Contoh 5: Mengurutkan hasil','Example 5: Ordering results',[R`Urutkan dari yang terkecil: $(-2)^2$, $-3\times2$, $0$.`,R`Order from smallest: $(-2)^2$, $-3\times2$, $0$.`],[[R`Hitung tiap bentuk: $(-2)^2=4$, $-3\times2=-6$, dan $0$.`,R`Compute each form: $(-2)^2=4$, $-3\times2=-6$, and $0$.`],[R`Pada garis bilangan, makin ke kiri makin kecil: $-6<0<4$.`,R`On the number line, further left means smaller: $-6<0<4$.`],[R`Urutannya: $-3\times2,\;0,\;(-2)^2$.`,R`The order is: $-3\times2,\;0,\;(-2)^2$.`]]),
+qs:[
+{type:'mcq',q:[R`Hasil dari $(-6)\times(-3)$ adalah …`,R`The result of $(-6)\times(-3)$ is …`],opts:[R`$18$`,R`$-18$`,R`$9$`,R`$-9$`],ans:0,sol:[[R`Kedua bilangan negatif (tanda sama), jadi hasilnya positif.`,R`Both numbers are negative (same signs), so the result is positive.`],[R`$6\times3=18$, maka $(-6)\times(-3)=18$.`,R`$6\times3=18$, so $(-6)\times(-3)=18$.`]]},
+{type:'fill',q:[R`Hitunglah $-9+4$.`,R`Compute $-9+4$.`],blanks:[{l:R`$-9+4=$`,a:['-5']}],sol:[[R`Tanda berbeda, kurangkan nilainya: $9-4=5$.`,R`Different signs, subtract the values: $9-4=5$.`],[R`Nilai $9$ lebih besar dan negatif, jadi hasilnya negatif: $-9+4=-5$ (lihat garis bilangan di atas).`,R`The value $9$ is larger and negative, so the result is negative: $-9+4=-5$ (see the number line above).`]]},
+{type:'tf',q:[R`Pernyataan: $5-(-2)=3$.`,R`Statement: $5-(-2)=3$.`],ans:false,sol:[[R`Dikurangi negatif berarti ditambah positif: $5-(-2)=5+2$.`,R`Minus a negative means plus a positive: $5-(-2)=5+2$.`],[R`$5+2=7$, bukan $3$. Jadi pernyataan <b>Salah</b>.`,R`$5+2=7$, not $3$. So the statement is <b>False</b>.`]]},
+{type:'sort',q:[R`Urutkan dari hasil yang <b>terkecil</b> (atas) ke <b>terbesar</b> (bawah).`,R`Order from the <b>smallest</b> result (top) to the <b>largest</b> (bottom).`],items:[R`$-3\times2$`,R`$-4+1$`,R`$0$`,R`$(-2)^2$`,R`$3\times3$`],sol:[[R`Hitung tiap bentuk: $-3\times2=-6$; $-4+1=-3$; $0$; $(-2)^2=(-2)\times(-2)=4$; $3\times3=9$.`,R`Compute each: $-3\times2=-6$; $-4+1=-3$; $0$; $(-2)^2=(-2)\times(-2)=4$; $3\times3=9$.`],[R`Urutkan: $-6<-3<0<4<9$.`,R`Order them: $-6<-3<0<4<9$.`],[R`Jadi urutannya $-3\times2,\;-4+1,\;0,\;(-2)^2,\;3\times3$.`,R`So the order is $-3\times2,\;-4+1,\;0,\;(-2)^2,\;3\times3$.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> bentuk yang hasilnya <b>negatif</b>.`,R`Select <b>all</b> forms whose result is <b>negative</b>.`],opts:[R`$-2\times5$`,R`$(-3)\times(-4)$`,R`$-6+2$`,R`$(-1)^2$`,R`$4-9$`],ans:[0,2,4],sol:[[R`$-2\times5=-10$ (tanda berbeda → negatif) ✔`,R`$-2\times5=-10$ (different signs → negative) ✔`],[R`$(-3)\times(-4)=12$ (tanda sama → positif) ✘`,R`$(-3)\times(-4)=12$ (same signs → positive) ✘`],[R`$-6+2=-4$ ✔`,R`$-6+2=-4$ ✔`],[R`$(-1)^2=(-1)\times(-1)=1$ ✘`,R`$(-1)^2=(-1)\times(-1)=1$ ✘`],[R`$4-9=-5$ ✔`,R`$4-9=-5$ ✔`]]}]});
+
+/* 2. Intro */
+S.push({id:'intro',time:'00:10–00:15',t:['Pengenalan & Hubungan dengan Dunia Nyata','Introduction & Real-World Connection'],
+body:B('Dalam kehidupan sehari-hari, kita sering menghadapi nilai yang belum diketahui: harga barang, umur seseorang, atau isi sebuah kotak. Dalam matematika, nilai yang belum diketahui itu kita wakili dengan <b>huruf</b>. Kalimat matematika yang memuat huruf seperti ini disebut <b>bentuk aljabar</b>.','In daily life we often face values we do not know yet: prices of items, a person\'s age, or the contents of a box. In mathematics we represent unknown values with <b>letters</b>. A mathematical phrase containing letters like this is called an <b>algebraic expression</b>.')
++shopFig
++ex('Contoh 1: Belanja di toko','Example 1: Shopping',[R`Rani membeli $3$ buku dan $2$ pensil, lalu membayar parkir Rp$2.000$. Nyatakan total biayanya dalam bentuk aljabar.`,R`Rani buys $3$ books and $2$ pencils, then pays Rp$2{,}000$ for parking. Write the total cost as an algebraic expression.`],[[R`Tentukan nilai yang belum diketahui dan beri huruf: harga 1 buku $=b$, harga 1 pensil $=p$.`,R`Name the unknown values with letters: price of 1 book $=b$, price of 1 pencil $=p$.`],[R`Banyaknya barang menjadi angka di depan huruf: $3$ buku → $3b$, $2$ pensil → $2p$.`,R`The number of items becomes the number in front of the letter: $3$ books → $3b$, $2$ pencils → $2p$.`],[R`Gabungkan dengan tanda $+$ dan tambahkan biaya tetap: $3b+2p+2.000$.`,R`Join with $+$ and add the fixed cost: $3b+2p+2{,}000$.`]])
++H3('Kata kunci: dari kalimat ke bentuk aljabar','Key words: from sentences to algebraic expressions')
++tbl([['Kata kunci','Key word'],['Operasi','Operation'],['Contoh','Example']],[[['"ditambah", "lebih dari"','"plus", "more than"'],R`$+$`,[R`"$5$ lebih dari $n$" → $n+5$`,R`"$5$ more than $n$" → $n+5$`]],[['"dikurangi"','"minus"'],R`$-$`,[R`"$a$ dikurangi $3$" → $a-3$`,R`"$a$ minus $3$" → $a-3$`]],[['"kurang dari" (urutan dibalik!)','"less than" (order is reversed!)'],R`$-$`,[R`"$7$ kurang dari $m$" → $m-7$`,R`"$7$ less than $m$" → $m-7$`]],[['"kali", "lipat"','"times"'],R`$\times$`,[R`"$3$ kali $a$" → $3a$`,R`"$3$ times $a$" → $3a$`]],[['"dibagi"','"divided by"'],R`$\div$`,[R`"$a$ dibagi $3$" → $\frac{a}{3}$`,R`"$a$ divided by $3$" → $\frac{a}{3}$`]]])
++fig(crates([{n:4,l:'k'}],6),R`$4$ kotak berisi $k$ kelereng dan $6$ kelereng lepas → $4k+6$.`,R`$4$ boxes with $k$ marbles each and $6$ loose marbles → $4k+6$.`)
++'<div class="grid2">'
++ex('Contoh 2: Kotak kelereng','Example 2: Marble boxes',[R`Setiap kotak berisi $k$ kelereng. Ada $4$ kotak dan $6$ kelereng lepas.`,R`Each box holds $k$ marbles. There are $4$ boxes and $6$ loose marbles.`],[[R`$4$ kotak masing-masing $k$ → $4\times k=4k$.`,R`$4$ boxes of $k$ each → $4\times k=4k$.`],[R`Kelereng lepas adalah bilangan tetap: $6$.`,R`Loose marbles are a fixed number: $6$.`],[R`Total: $4k+6$.`,R`Total: $4k+6$.`]])
++ex('Contoh 3: Kalimat ke aljabar','Example 3: Sentence to algebra',[R`"Dua kali suatu bilangan $x$ dikurangi $3$."`,R`"Two times a number $x$, minus $3$."`],[[R`"Dua kali $x$" → $2x$.`,R`"Two times $x$" → $2x$.`],[R`"dikurangi $3$" → $-3$.`,R`"minus $3$" → $-3$.`],[R`Hasilnya $2x-3$.`,R`The result is $2x-3$.`]])
++'</div>',
+qs:[
+{type:'mcq',q:[R`Bentuk aljabar dari "$7$ kurang dari suatu bilangan $m$" adalah …`,R`The algebraic expression for "$7$ less than a number $m$" is …`],opts:[R`$m-7$`,R`$7-m$`,R`$7m$`,R`$m+7$`],ans:0,sol:[[R`"$7$ kurang dari $m$" artinya mulai dari $m$, lalu dikurangi $7$ (urutan dibalik, lihat tabel kata kunci).`,R`"$7$ less than $m$" means start from $m$, then subtract $7$ (order reversed, see the key word table).`],[R`Jadi bentuknya $m-7$.`,R`So the expression is $m-7$.`]]},
+{type:'pair',q:[R`Jodohkan setiap kalimat dengan bentuk aljabarnya.`,R`Match each sentence with its algebraic expression.`],pairs:[[[R`Tiga kali bilangan $a$`,R`Three times a number $a$`],R`$3a$`],[[R`Bilangan $a$ ditambah $3$`,R`A number $a$ plus $3$`],R`$a+3$`],[[R`Bilangan $a$ dikurangi $3$`,R`A number $a$ minus $3$`],R`$a-3$`],[[R`Bilangan $a$ dibagi $3$`,R`A number $a$ divided by $3$`],R`$\frac{a}{3}$`]],sol:[[R`"kali" → perkalian: $3\times a=3a$.`,R`"times" → multiplication: $3\times a=3a$.`],[R`"ditambah" → $+$: $a+3$.`,R`"plus" → $+$: $a+3$.`],[R`"dikurangi" → $-$: $a-3$.`,R`"minus" → $-$: $a-3$.`],[R`"dibagi" → pecahan: $a\div3=\frac{a}{3}$.`,R`"divided by" → fraction: $a\div3=\frac{a}{3}$.`]]},
+{type:'fill',q:[R`Harga $1$ kg apel adalah $a$ rupiah. Tuliskan bentuk aljabar harga $4$ kg apel.`,R`The price of $1$ kg of apples is $a$ rupiah. Write the algebraic expression for the price of $4$ kg of apples.`],blanks:[{l:['Harga $4$ kg apel =','Price of $4$ kg of apples ='],a:['4a','4×a','4*a']}],sol:[[R`$1$ kg harganya $a$, maka $4$ kg harganya $4\times a$.`,R`$1$ kg costs $a$, so $4$ kg costs $4\times a$.`],[R`$4\times a$ ditulis $4a$ (angka di depan huruf).`,R`$4\times a$ is written $4a$ (number in front of the letter).`]]},
+{type:'tf',q:[R`Harga sebuah pensil $p$ dan sebuah penghapus $h$. Harga $2$ pensil dan $1$ penghapus adalah $2p+h$.`,R`A pencil costs $p$ and an eraser costs $h$. The price of $2$ pencils and $1$ eraser is $2p+h$.`],ans:true,sol:[[R`$2$ pensil → $2\times p=2p$.`,R`$2$ pencils → $2\times p=2p$.`],[R`$1$ penghapus → $1\times h=h$ (angka $1$ tidak perlu ditulis).`,R`$1$ eraser → $1\times h=h$ (the number $1$ need not be written).`],[R`Total $2p+h$, jadi pernyataan <b>Benar</b>.`,R`Total $2p+h$, so the statement is <b>True</b>.`]]},
+{type:'mcq',q:[R`Setiap kotak berisi $k$ kelereng. Bentuk aljabar dari banyak kelereng pada gambar adalah …`,R`Each box contains $k$ marbles. The algebraic expression for the number of marbles in the picture is …`],fig:fig(crates([{n:3,l:'k'}],5)),opts:[R`$3k+5$`,R`$5k+3$`,R`$8k$`,R`$k+8$`],ans:0,sol:[[R`Hitung kotak: ada $3$ kotak, masing-masing $k$ → $3k$.`,R`Count the boxes: $3$ boxes of $k$ each → $3k$.`],[R`Hitung kelereng lepas: $5$.`,R`Count the loose marbles: $5$.`],[R`Total: $3k+5$. ($8k$ salah karena kelereng lepas bukan kotak.)`,R`Total: $3k+5$. ($8k$ is wrong because loose marbles are not boxes.)`]]}]});
+
+/* 3. Review */
+S.push({id:'review',time:'00:15–00:20',t:['Mengingat Pengetahuan Sebelumnya','Review of Prior Knowledge'],
+body:B('Di SD kita sudah belajar perkalian sebagai penjumlahan berulang dan perpangkatan. Sekarang kita pakai pengetahuan itu untuk menulis bentuk aljabar dengan rapi.','In primary school we learned multiplication as repeated addition, and powers. Now we use that knowledge to write algebraic expressions neatly.')
++H3('Aturan penulisan bentuk aljabar','Rules for writing algebraic expressions')
++tbl([['Aturan','Rule'],['Ditulis','Written as']],[[['Angka dikali huruf: angka ditulis di depan, tanpa tanda $\\times$','Number times letter: number in front, no $\\times$ sign'],R`$3\times a=3a$`],[['Huruf dikali huruf: ditulis berdampingan, biasanya urut abjad','Letter times letter: written side by side, usually alphabetical'],R`$b\times a=ab$`],[['Huruf yang sama dikali berulang: pakai pangkat','Same letter multiplied repeatedly: use a power'],R`$a\times a=a^2,\;a\times a\times a=a^3$`],[['Penjumlahan berulang: hitung banyaknya','Repeated addition: count them'],R`$x+x+x=3x$`],[['Dikali $1$: angka $1$ tidak ditulis','Times $1$: the $1$ is not written'],R`$1\times x=x,\;-1\times x=-x$`],[['Dibagi: ditulis sebagai pecahan','Divided: written as a fraction'],R`$a\div4=\frac{a}{4}$`]])
++tilesFig(2,3,4)
++'<div class="grid2">'
++ex('Contoh 1','Example 1',[R`Sederhanakan penulisan $2\times y\times x\times5$.`,R`Write $2\times y\times x\times5$ neatly.`],[[R`Kalikan angkanya: $2\times5=10$.`,R`Multiply the numbers: $2\times5=10$.`],[R`Huruf ditulis urut abjad: $x$ lalu $y$ → $xy$.`,R`Letters in alphabetical order: $x$ then $y$ → $xy$.`],[R`Hasil: $10xy$.`,R`Result: $10xy$.`]])
++ex('Contoh 2','Example 2',[R`Sederhanakan penulisan $y\times y\times4$.`,R`Write $y\times y\times4$ neatly.`],[[R`Angka di depan: $4$.`,R`Number in front: $4$.`],[R`$y\times y=y^2$.`,R`$y\times y=y^2$.`],[R`Hasil: $4y^2$.`,R`Result: $4y^2$.`]])
++ex('Contoh 3','Example 3',[R`Tuliskan $m+m+m+m$ secara singkat.`,R`Write $m+m+m+m$ in short form.`],[[R`Ada $4$ buah $m$ yang dijumlahkan.`,R`There are $4$ copies of $m$ being added.`],[R`Jadi $m+m+m+m=4m$.`,R`So $m+m+m+m=4m$.`]])
++ex('Contoh 4: Membaca ubin aljabar','Example 4: Reading algebra tiles',[R`Tuliskan bentuk aljabar dari ubin pada gambar di atas.`,R`Write the algebraic expression for the tiles in the picture above.`],[[R`Hitung kotak besar ($x^2$): $2$ buah → $2x^2$.`,R`Count big squares ($x^2$): $2$ → $2x^2$.`],[R`Hitung persegi panjang ($x$): $3$ buah → $3x$.`,R`Count rectangles ($x$): $3$ → $3x$.`],[R`Hitung kotak kecil ($1$): $4$ buah → $4$.`,R`Count small squares ($1$): $4$ → $4$.`],[R`Hasil: $2x^2+3x+4$.`,R`Result: $2x^2+3x+4$.`]])
++'</div>',
+qs:[
+{type:'fill',q:[R`Tuliskan secara singkat: $p+p+p+p+p$.`,R`Write in short form: $p+p+p+p+p$.`],blanks:[{l:R`$p+p+p+p+p=$`,a:['5p','5×p','5*p']}],sol:[[R`Hitung banyaknya $p$: ada $5$.`,R`Count the $p$'s: there are $5$.`],[R`Penjumlahan berulang $5$ kali → $5\times p=5p$.`,R`Repeated addition $5$ times → $5\times p=5p$.`]]},
+{type:'mcq',q:[R`Penulisan yang benar untuk $3\times b\times a\times2$ adalah …`,R`The correct way to write $3\times b\times a\times2$ is …`],opts:[R`$6ab$`,R`$5ab$`,R`$32ab$`,R`$ab+6$`],ans:0,sol:[[R`Kalikan angka: $3\times2=6$ (bukan dijumlah menjadi $5$, bukan ditempel menjadi $32$).`,R`Multiply the numbers: $3\times2=6$ (not added to get $5$, not stuck together as $32$).`],[R`Urutkan huruf: $ab$. Hasil: $6ab$.`,R`Order the letters: $ab$. Result: $6ab$.`]]},
+{type:'tf',q:[R`Pernyataan: $x\times x\times x=3x$.`,R`Statement: $x\times x\times x=3x$.`],ans:false,sol:[[R`$x$ dikali dirinya sendiri $3$ kali ditulis dengan pangkat: $x\times x\times x=x^3$.`,R`$x$ multiplied by itself $3$ times is written with a power: $x\times x\times x=x^3$.`],[R`$3x$ adalah $x+x+x$ (penjumlahan). Jadi pernyataan <b>Salah</b>.`,R`$3x$ is $x+x+x$ (addition). So the statement is <b>False</b>.`]]},
+{type:'pair',q:[R`Jodohkan setiap bentuk dengan penulisan singkatnya.`,R`Match each form with its short form.`],pairs:[[R`$a\times a$`,R`$a^2$`],[R`$a+a$`,R`$2a$`],[R`$1\times a$`,R`$a$`],[R`$-1\times a$`,R`$-a$`]],sol:[[R`$a\times a=a^2$ (perkalian berulang → pangkat).`,R`$a\times a=a^2$ (repeated multiplication → power).`],[R`$a+a=2a$ (penjumlahan berulang).`,R`$a+a=2a$ (repeated addition).`],[R`$1\times a=a$ dan $-1\times a=-a$ (angka $1$ tidak ditulis, tandanya tetap).`,R`$1\times a=a$ and $-1\times a=-a$ (the $1$ is not written, the sign stays).`]]},
+{type:'mcq',q:[R`Bentuk aljabar yang ditunjukkan ubin berikut adalah …`,R`The algebraic expression shown by these tiles is …`],fig:tilesFig(1,4,2),opts:[R`$x^2+4x+2$`,R`$4x^2+x+2$`,R`$x^2+2x+4$`,R`$7x$`],ans:0,sol:[[R`Kotak besar ($x^2$): $1$ → $x^2$.`,R`Big squares ($x^2$): $1$ → $x^2$.`],[R`Persegi panjang ($x$): $4$ → $4x$.`,R`Rectangles ($x$): $4$ → $4x$.`],[R`Kotak kecil ($1$): $2$ → $2$. Hasil: $x^2+4x+2$.`,R`Small squares ($1$): $2$ → $2$. Result: $x^2+4x+2$.`]]}]});
+
+/* 4. Problem intro */
+S.push({id:'problem',time:'00:20–00:25',t:['Pengenalan Masalah: Unsur-Unsur Bentuk Aljabar','Problem Introduction: Elements of Algebraic Expressions'],
+body:bikeFig+B(R`<b>Masalah:</b> Biaya sewa sepeda adalah $5.000j+10.000$ rupiah, dengan $j$ = lama sewa (jam). Bagian mana yang berubah-ubah dan bagian mana yang tetap? Untuk menjawabnya, kita perlu mengenal <b>unsur-unsur bentuk aljabar</b>.`,R`<b>Problem:</b> The bike rental cost is $5{,}000j+10{,}000$ rupiah, where $j$ = rental time (hours). Which part changes and which part stays fixed? To answer, we need to know the <b>elements of an algebraic expression</b>.`)
++tbl([['Unsur','Element'],['Pengertian','Meaning'],[R`Pada $5.000j+10.000$`,R`In $5{,}000j+10{,}000$`]],[[['Variabel','Variable'],['Huruf pengganti nilai yang belum diketahui atau bisa berubah','A letter that stands for an unknown or changing value'],R`$j$`],[['Koefisien','Coefficient'],['Bilangan yang dikalikan dengan variabel, <b>termasuk tandanya</b>','The number multiplied by a variable, <b>including its sign</b>'],R`$5.000$`],[['Konstanta','Constant'],['Suku yang berupa bilangan saja (tanpa variabel), termasuk tandanya','A term that is only a number (no variable), including its sign'],R`$10.000$`],[['Suku','Term'],['Bagian bentuk aljabar yang dipisahkan oleh tanda $+$ atau $-$','A part of the expression separated by a $+$ or $-$ sign'],R`$5.000j$ dan $10.000$ ($2$ suku)`]])
++H3('Anatomi bentuk aljabar','Anatomy of an algebraic expression')
++B(R`Perhatikan bentuk $5x^2-3xy+7$:`,R`Look at the expression $5x^2-3xy+7$:`)+anat
++box('y','Langkah mengidentifikasi unsur (dipakai di semua latihan)','Steps to identify the elements (used in every exercise)',`<ol>${[[R`Pisahkan suku-suku menggunakan tanda $+$ dan $-$. Tanda di depan suku <b>ikut</b> suku itu.`,R`Split the terms using the $+$ and $-$ signs. The sign in front of a term <b>belongs</b> to that term.`],[R`Cari huruf → itulah <b>variabel</b>.`,R`Find the letters → those are the <b>variables</b>.`],[R`Bilangan di depan variabel (beserta tandanya) → <b>koefisien</b>. Jika tidak ada bilangan, koefisiennya $1$ (atau $-1$ jika ada tanda minus).`,R`The number in front of a variable (with its sign) → <b>coefficient</b>. If no number is written, the coefficient is $1$ (or $-1$ if there is a minus sign).`],[R`Suku tanpa variabel → <b>konstanta</b> (beserta tandanya). Jika tidak ada, konstantanya $0$.`,R`The term without a variable → <b>constant</b> (with its sign). If there is none, the constant is $0$.`]].map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol>`)
++'<div class="grid2">'
++ex('Contoh 1','Example 1',[R`Tentukan unsur-unsur $4a-b-9$.`,R`Find the elements of $4a-b-9$.`],[[R`Suku: $4a$, $-b$, $-9$ ($3$ suku).`,R`Terms: $4a$, $-b$, $-9$ ($3$ terms).`],[R`Variabel: $a$ dan $b$.`,R`Variables: $a$ and $b$.`],[R`Koefisien $a$ $=4$; koefisien $b=-1$ (karena $-b=-1\times b$).`,R`Coefficient of $a$ $=4$; coefficient of $b=-1$ (since $-b=-1\times b$).`],[R`Konstanta $=-9$.`,R`Constant $=-9$.`]])
++ex('Contoh 2','Example 2',[R`Tentukan unsur-unsur $x^2-5x+6$.`,R`Find the elements of $x^2-5x+6$.`],[[R`Suku: $x^2$, $-5x$, $6$.`,R`Terms: $x^2$, $-5x$, $6$.`],[R`Variabel: $x$.`,R`Variable: $x$.`],[R`Koefisien $x^2=1$ (angka $1$ tersembunyi); koefisien $x=-5$.`,R`Coefficient of $x^2=1$ (the hidden $1$); coefficient of $x=-5$.`],[R`Konstanta $=6$.`,R`Constant $=6$.`]])
++'</div>',
+qs:[
+{type:'mcq',q:[R`Koefisien $y$ pada bentuk $4x-7y+2$ adalah …`,R`The coefficient of $y$ in $4x-7y+2$ is …`],opts:[R`$-7$`,R`$7$`,R`$4$`,R`$2$`],ans:0,sol:[[R`Pisahkan suku: $4x$, $-7y$, $2$.`,R`Split the terms: $4x$, $-7y$, $2$.`],[R`Suku yang memuat $y$ adalah $-7y$. Bilangan di depan $y$ beserta tandanya: $-7$.`,R`The term with $y$ is $-7y$. The number in front of $y$ with its sign: $-7$.`]]},
+{type:'fill',q:[R`Tentukan konstanta pada $6a^2+a-8$.`,R`Find the constant in $6a^2+a-8$.`],blanks:[{l:['Konstanta =','Constant ='],a:['-8']}],sol:[[R`Suku-suku: $6a^2$, $a$, $-8$.`,R`Terms: $6a^2$, $a$, $-8$.`],[R`Suku tanpa variabel adalah $-8$; tanda minus ikut. Konstanta $=-8$.`,R`The term without a variable is $-8$; the minus sign comes with it. Constant $=-8$.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> variabel pada bentuk $3p-2q+5r-1$.`,R`Select <b>all</b> the variables in $3p-2q+5r-1$.`],opts:[R`$p$`,R`$q$`,R`$r$`,R`$3$`,R`$-1$`],ans:[0,1,2],sol:[[R`Variabel adalah huruf: $p$, $q$, $r$.`,R`Variables are the letters: $p$, $q$, $r$.`],[R`$3$ adalah koefisien $p$ dan $-1$ adalah konstanta, keduanya bukan variabel.`,R`$3$ is the coefficient of $p$ and $-1$ is the constant; neither is a variable.`]]},
+{type:'dnd',q:[R`Kelompokkan unsur-unsur dari $9k-4m+15$.`,R`Group the elements of $9k-4m+15$.`],buckets:[['Variabel','Variable'],['Koefisien','Coefficient'],['Konstanta','Constant']],items:[{t:R`$k$`,b:0},{t:R`$m$`,b:0},{t:R`$9$`,b:1},{t:R`$-4$`,b:1},{t:R`$15$`,b:2}],sol:[[R`Suku: $9k$, $-4m$, $15$.`,R`Terms: $9k$, $-4m$, $15$.`],[R`Variabel (huruf): $k$, $m$.`,R`Variables (letters): $k$, $m$.`],[R`Koefisien: $9$ (untuk $k$) dan $-4$ (untuk $m$).`,R`Coefficients: $9$ (for $k$) and $-4$ (for $m$).`],[R`Konstanta: $15$.`,R`Constant: $15$.`]]},
+{type:'tf',q:[R`Pada bentuk $x^2-5x+6$, koefisien $x^2$ adalah $0$.`,R`In $x^2-5x+6$, the coefficient of $x^2$ is $0$.`],ans:false,sol:[[R`$x^2$ sama dengan $1\times x^2$.`,R`$x^2$ is the same as $1\times x^2$.`],[R`Jadi koefisien $x^2$ adalah $1$, bukan $0$. Pernyataan <b>Salah</b>.`,R`So the coefficient of $x^2$ is $1$, not $0$. The statement is <b>False</b>.`]]}]});
+
+/* 5. Guided */
+S.push({id:'guided',time:'00:25–00:40',t:['Latihan Terbimbing','Guided Practice'],
+body:H3('A. Suku sejenis dan tidak sejenis','A. Like terms and unlike terms')
++B('<b>Suku sejenis</b> adalah suku-suku yang memiliki variabel yang sama dan pangkat variabel yang sama. Koefisiennya boleh berbeda.','<b>Like terms</b> are terms that have the same variables with the same powers. Their coefficients may be different.')
++fruits
++box('y','Langkah memeriksa suku sejenis','Steps to check like terms',`<ol>${[[R`Tulis bagian variabel tiap suku (abaikan koefisien).`,R`Write the variable part of each term (ignore the coefficient).`],[R`Bandingkan huruf dan pangkatnya. Urutan huruf tidak berpengaruh: $ab=ba$.`,R`Compare the letters and their powers. Letter order does not matter: $ab=ba$.`],[R`Jika sama persis → sejenis. Jika berbeda (hurufnya atau pangkatnya) → tidak sejenis. Konstanta selalu sejenis dengan konstanta.`,R`If exactly the same → like terms. If different (letters or powers) → unlike terms. Constants are always like terms with constants.`]].map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol>`)
++tbl([['Pasangan suku','Pair of terms'],['Sejenis?','Like terms?'],['Alasan','Reason']],[[R`$3x$ dan $-7x$`,['Ya','Yes'],['variabel sama: $x$','same variable: $x$']],[R`$2a^2$ dan $5a^2$`,['Ya','Yes'],['sama-sama $a^2$','both are $a^2$']],[R`$4x$ dan $4x^2$`,['Tidak','No'],['pangkat beda: $x$ vs $x^2$','different powers: $x$ vs $x^2$']],[R`$2ab$ dan $3ba$`,['Ya','Yes'],['$ab=ba$','$ab=ba$']],[R`$5p$ dan $5q$`,['Tidak','No'],['huruf beda, walau koefisien sama','different letters, even with equal coefficients']],[R`$4$ dan $-9$`,['Ya','Yes'],['keduanya konstanta','both are constants']]])
++H3('B. Banyak suku','B. Number of terms')
++tbl([['Nama','Name'],['Banyak suku','Number of terms'],['Contoh','Example']],[[['Suku satu','Monomial'],R`$1$`,R`$7x^2$, $-3ab$`],[['Suku dua','Binomial'],R`$2$`,R`$2x-5$`],[['Suku tiga','Trinomial'],R`$3$`,R`$x^2+3x-1$`],[['Suku banyak','Polynomial'],['$4$ atau lebih','$4$ or more'],R`$a^3-a^2+a-1$`]])
++H3('C. Faktor','C. Factors')
++B(R`<b>Faktor</b> suatu suku adalah bilangan atau variabel yang dikalikan untuk membentuk suku itu. Contoh: $6xy=6\times x\times y$, maka faktor-faktornya antara lain $1,2,3,6,x,y$ (karena $6=2\times3$).`,R`A <b>factor</b> of a term is a number or variable multiplied to form that term. Example: $6xy=6\times x\times y$, so its factors include $1,2,3,6,x,y$ (because $6=2\times3$).`)
++'<div class="grid2">'
++ex('Contoh 1: Mencari suku sejenis','Example 1: Finding like terms',[R`Manakah yang sejenis dengan $6ab$: $-2ab$, $6a$, $ab^2$?`,R`Which is a like term of $6ab$: $-2ab$, $6a$, $ab^2$?`],[[R`Variabel $6ab$ adalah $ab$.`,R`The variable part of $6ab$ is $ab$.`],[R`$-2ab$ → $ab$ (sama ✔); $6a$ → $a$ (beda ✘); $ab^2$ → pangkat $b$ beda ✘.`,R`$-2ab$ → $ab$ (same ✔); $6a$ → $a$ (different ✘); $ab^2$ → power of $b$ differs ✘.`]])
++ex('Contoh 2: Menghitung banyak suku','Example 2: Counting terms',[R`Berapa banyak suku pada $4x^2-3xy+y^2-8$?`,R`How many terms are in $4x^2-3xy+y^2-8$?`],[[R`Pisahkan dengan tanda: $4x^2\;|\;-3xy\;|\;+y^2\;|\;-8$.`,R`Split at the signs: $4x^2\;|\;-3xy\;|\;+y^2\;|\;-8$.`],[R`Ada $4$ suku → suku banyak.`,R`There are $4$ terms → polynomial.`]])
++'</div>',
+qs:[
+{type:'mcq',q:[R`Manakah pasangan suku sejenis?`,R`Which pair is a pair of like terms?`],opts:[R`$3x^2$ dan $-5x^2$`,R`$3x$ dan $3y$`,R`$4a$ dan $4a^2$`,R`$2p$ dan $2$`],ans:0,sol:[[R`$3x^2$ dan $-5x^2$: variabel dan pangkat sama ($x^2$) ✔.`,R`$3x^2$ and $-5x^2$: same variable and power ($x^2$) ✔.`],[R`$3x$ dan $3y$: huruf beda ✘. $4a$ dan $4a^2$: pangkat beda ✘. $2p$ dan $2$: yang satu tanpa variabel ✘.`,R`$3x$ and $3y$: different letters ✘. $4a$ and $4a^2$: different powers ✘. $2p$ and $2$: one has no variable ✘.`]]},
+{type:'dnd',q:[R`Kelompokkan bentuk aljabar berikut berdasarkan banyak sukunya.`,R`Group these algebraic expressions by their number of terms.`],buckets:[['Suku satu','Monomial'],['Suku dua','Binomial'],['Suku tiga','Trinomial']],items:[{t:R`$7xy$`,b:0},{t:R`$-4m^2$`,b:0},{t:R`$3a-5$`,b:1},{t:R`$x^2+y$`,b:1},{t:R`$p^2-2p+1$`,b:2},{t:R`$a+b+c$`,b:2}],sol:[[R`Hitung suku dengan memisahkan di tanda $+$/$-$.`,R`Count the terms by splitting at the $+$/$-$ signs.`],[R`$7xy$ dan $-4m^2$: $1$ suku (tanda minus di depan tidak memisahkan suku).`,R`$7xy$ and $-4m^2$: $1$ term (a leading minus sign does not split terms).`],[R`$3a-5$ dan $x^2+y$: $2$ suku.`,R`$3a-5$ and $x^2+y$: $2$ terms.`],[R`$p^2-2p+1$ dan $a+b+c$: $3$ suku.`,R`$p^2-2p+1$ and $a+b+c$: $3$ terms.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> suku yang sejenis dengan $6ab$.`,R`Select <b>all</b> terms that are like terms of $6ab$.`],opts:[R`$-2ab$`,R`$ba$`,R`$6a$`,R`$ab^2$`,R`$\frac{1}{2}ab$`],ans:[0,1,4],sol:[[R`Bagian variabel $6ab$ adalah $ab$.`,R`The variable part of $6ab$ is $ab$.`],[R`$-2ab$ → $ab$ ✔; $ba=ab$ ✔; $\frac{1}{2}ab$ → $ab$ ✔.`,R`$-2ab$ → $ab$ ✔; $ba=ab$ ✔; $\frac{1}{2}ab$ → $ab$ ✔.`],[R`$6a$ tidak memuat $b$ ✘; $ab^2$ pangkat $b$ adalah $2$ ✘.`,R`$6a$ has no $b$ ✘; in $ab^2$ the power of $b$ is $2$ ✘.`]]},
+{type:'fill',q:[R`Berapa banyak suku pada $4x^2-3xy+y^2-8$?`,R`How many terms are in $4x^2-3xy+y^2-8$?`],blanks:[{l:['Banyak suku =','Number of terms ='],a:['4','empat','four']}],sol:[[R`Pisahkan di setiap tanda: $4x^2$, $-3xy$, $y^2$, $-8$.`,R`Split at every sign: $4x^2$, $-3xy$, $y^2$, $-8$.`],[R`Ada $4$ suku.`,R`There are $4$ terms.`]]},
+{type:'tf',q:[R`$5mn$ dan $-3nm$ adalah suku sejenis.`,R`$5mn$ and $-3nm$ are like terms.`],ans:true,sol:[[R`Bagian variabel: $mn$ dan $nm$.`,R`Variable parts: $mn$ and $nm$.`],[R`Karena urutan perkalian tidak berpengaruh, $nm=mn$. Jadi sejenis: <b>Benar</b>.`,R`Since the order of multiplication does not matter, $nm=mn$. So they are like terms: <b>True</b>.`]]}]});
+
+/* 6. Independent */
+S.push({id:'independent',time:'00:40–00:55',t:['Latihan Mandiri','Independent Practice'],
+body:B('Sekarang kamu bekerja sendiri. Gunakan daftar periksa berikut untuk setiap bentuk aljabar.','Now you work on your own. Use this checklist for every algebraic expression.')
++box('b','Daftar periksa 5 langkah','5-step checklist',`<ol>${[[R`Pisahkan suku berdasarkan tanda $+$ dan $-$.`,R`Split the terms at the $+$ and $-$ signs.`],[R`Tentukan variabel (huruf).`,R`Identify the variables (letters).`],[R`Tentukan koefisien setiap variabel beserta tandanya.`,R`Identify each variable's coefficient with its sign.`],[R`Tentukan konstanta (suku tanpa variabel).`,R`Identify the constant (term without a variable).`],[R`Bandingkan suku-suku untuk mencari suku sejenis.`,R`Compare the terms to find like terms.`]].map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol>`)
++ex('Contoh 1: Analisis lengkap','Example 1: Full analysis',[R`Analisis $-x^2+4xy-6y+10$.`,R`Analyse $-x^2+4xy-6y+10$.`],[[R`Suku: $-x^2$, $4xy$, $-6y$, $10$ → $4$ suku (suku banyak).`,R`Terms: $-x^2$, $4xy$, $-6y$, $10$ → $4$ terms (polynomial).`],[R`Variabel: $x$ dan $y$.`,R`Variables: $x$ and $y$.`],[R`Koefisien: $x^2$ → $-1$; $xy$ → $4$; $y$ → $-6$.`,R`Coefficients: $x^2$ → $-1$; $xy$ → $4$; $y$ → $-6$.`],[R`Konstanta: $10$.`,R`Constant: $10$.`],[R`Suku sejenis: tidak ada (bagian variabelnya $x^2$, $xy$, $y$ semuanya berbeda).`,R`Like terms: none (the variable parts $x^2$, $xy$, $y$ are all different).`]])
++'<div class="grid2">'
++ex('Contoh 2: Dari cerita','Example 2: From a story',[R`Ibu membeli $2$ kg gula (harga per kg $g$) dan $3$ kg beras (harga per kg $r$), lalu membayar ongkos kirim Rp$5.000$.`,R`Mother buys $2$ kg of sugar (price per kg $g$) and $3$ kg of rice (price per kg $r$), then pays Rp$5{,}000$ delivery.`],[[R`Bentuk aljabar: $2g+3r+5.000$.`,R`Expression: $2g+3r+5{,}000$.`],[R`Koefisien $g=2$, koefisien $r=3$.`,R`Coefficient of $g=2$, coefficient of $r=3$.`],[R`Konstanta $=5.000$ (biaya tetap).`,R`Constant $=5{,}000$ (fixed cost).`]])
++ex('Contoh 3: Faktor','Example 3: Factors',[R`Tentukan faktor-faktor dari $8pq$.`,R`Find the factors of $8pq$.`],[[R`Uraikan: $8pq=8\times p\times q$.`,R`Break it down: $8pq=8\times p\times q$.`],[R`Faktor dari $8$: $1,2,4,8$.`,R`Factors of $8$: $1,2,4,8$.`],[R`Jadi faktor $8pq$ antara lain $1,2,4,8,p,q$. Bilangan $3$ bukan faktor karena $8\div3$ tidak bulat; $p+q$ bukan faktor karena bukan perkalian.`,R`So the factors of $8pq$ include $1,2,4,8,p,q$. $3$ is not a factor because $8\div3$ is not whole; $p+q$ is not a factor because it is not a product.`]])
++'</div>',
+qs:[
+{type:'mcq',q:[R`Koefisien $x^2$ pada $-x^2+4x-9$ adalah …`,R`The coefficient of $x^2$ in $-x^2+4x-9$ is …`],opts:[R`$-1$`,R`$1$`,R`$0$`,R`$4$`],ans:0,sol:[[R`Suku pertama $-x^2=-1\times x^2$.`,R`The first term $-x^2=-1\times x^2$.`],[R`Jadi koefisien $x^2$ adalah $-1$ (angka $1$ tersembunyi, tanda minus ikut).`,R`So the coefficient of $x^2$ is $-1$ (hidden $1$, the minus sign comes with it).`]]},
+{type:'sort',q:[R`Urutkan langkah-langkah mengidentifikasi unsur bentuk aljabar.`,R`Put the steps for identifying the elements of an algebraic expression in order.`],items:[['Pisahkan suku berdasarkan tanda $+$ dan $-$','Split the terms at the $+$ and $-$ signs'],['Tentukan variabel (huruf)','Identify the variables (letters)'],['Tentukan koefisien setiap variabel beserta tandanya','Identify each variable\'s coefficient with its sign'],['Tentukan konstanta (suku tanpa variabel)','Identify the constant (term without a variable)'],['Bandingkan suku untuk mencari suku sejenis','Compare terms to find like terms']],sol:[[R`Urutan mengikuti daftar periksa 5 langkah: pisahkan suku → variabel → koefisien → konstanta → suku sejenis.`,R`The order follows the 5-step checklist: split terms → variables → coefficients → constant → like terms.`],[R`Memisahkan suku harus pertama, karena koefisien dan konstanta hanya bisa dibaca setelah suku-sukunya jelas.`,R`Splitting terms must come first, because coefficients and constants can only be read once the terms are clear.`]]},
+{type:'fill',q:[R`Perhatikan bentuk $2g+3r+5.000$ (Contoh 2). Lengkapi isian berikut.`,R`Look at $2g+3r+5{,}000$ (Example 2). Fill in the blanks.`],blanks:[{l:R`Koefisien $r$ = · <i>Coefficient of</i> $r$ =`,a:['3']},{l:['Konstanta =','Constant ='],a:['5000','5.000','5,000']}],sol:[[R`Suku-suku: $2g$, $3r$, $5.000$.`,R`Terms: $2g$, $3r$, $5{,}000$.`],[R`Bilangan di depan $r$ adalah $3$ → koefisien $r=3$.`,R`The number in front of $r$ is $3$ → coefficient of $r=3$.`],[R`Suku tanpa variabel: $5.000$ → konstanta.`,R`Term without a variable: $5{,}000$ → constant.`]]},
+{type:'pair',q:[R`Untuk bentuk $-x^2+4xy-6y+10$, jodohkan setiap unsur dengan nilainya.`,R`For $-x^2+4xy-6y+10$, match each element with its value.`],pairs:[[[R`Koefisien $x^2$`,R`Coefficient of $x^2$`],R`$-1$`],[[R`Koefisien $xy$`,R`Coefficient of $xy$`],R`$4$`],[[R`Koefisien $y$`,R`Coefficient of $y$`],R`$-6$`],[['Konstanta','Constant'],R`$10$`]],sol:[[R`Suku: $-x^2$, $4xy$, $-6y$, $10$.`,R`Terms: $-x^2$, $4xy$, $-6y$, $10$.`],[R`$-x^2=-1\cdot x^2$ → $-1$; $4xy$ → $4$; $-6y$ → $-6$; konstanta $10$.`,R`$-x^2=-1\cdot x^2$ → $-1$; $4xy$ → $4$; $-6y$ → $-6$; constant $10$.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> faktor dari $8pq$.`,R`Select <b>all</b> factors of $8pq$.`],opts:[R`$2$`,R`$4$`,R`$p$`,R`$q$`,R`$3$`,R`$p+q$`],ans:[0,1,2,3],sol:[[R`$8pq=8\times p\times q$ dan $8=2\times4$.`,R`$8pq=8\times p\times q$ and $8=2\times4$.`],[R`Faktor: $2$ ✔, $4$ ✔, $p$ ✔, $q$ ✔.`,R`Factors: $2$ ✔, $4$ ✔, $p$ ✔, $q$ ✔.`],[R`$3$ ✘ ($8\div3$ tidak bulat). $p+q$ ✘ (penjumlahan, bukan perkalian).`,R`$3$ ✘ ($8\div3$ is not whole). $p+q$ ✘ (a sum, not a product).`]]}]});
+
+/* 7. Consolidation */
+const exitQs=[
+{type:'mcq',q:[R`Konstanta pada $3a-2b-11$ adalah …`,R`The constant in $3a-2b-11$ is …`],opts:[R`$-11$`,R`$11$`,R`$3$`,R`$-2$`],ans:0,sol:[[R`Suku: $3a$, $-2b$, $-11$.`,R`Terms: $3a$, $-2b$, $-11$.`],[R`Suku tanpa variabel beserta tandanya: $-11$.`,R`The term without a variable, with its sign: $-11$.`]]},
+{type:'tf',q:[R`$4x^2$ dan $4x$ adalah suku sejenis.`,R`$4x^2$ and $4x$ are like terms.`],ans:false,sol:[[R`Bagian variabel: $x^2$ dan $x$; pangkatnya berbeda.`,R`Variable parts: $x^2$ and $x$; the powers differ.`],[R`Koefisien sama tidak membuat sejenis. Pernyataan <b>Salah</b>.`,R`Equal coefficients do not make them alike. The statement is <b>False</b>.`]]},
+{type:'fill',q:[R`Berapa banyak suku pada $m^2-5m+6$?`,R`How many terms are in $m^2-5m+6$?`],blanks:[{l:['Banyak suku =','Number of terms ='],a:['3','tiga','three']}],sol:[[R`Suku: $m^2$, $-5m$, $6$.`,R`Terms: $m^2$, $-5m$, $6$.`],[R`Ada $3$ suku (suku tiga).`,R`There are $3$ terms (trinomial).`]]}];
+const follow=[
+[[R`Tentukan semua unsur dari $7p^2-pq+3q-4$.`,R`Find all the elements of $7p^2-pq+3q-4$.`],[[R`Suku: $7p^2$, $-pq$, $3q$, $-4$ ($4$ suku).`,R`Terms: $7p^2$, $-pq$, $3q$, $-4$ ($4$ terms).`],[R`Variabel: $p$, $q$.`,R`Variables: $p$, $q$.`],[R`Koefisien: $p^2$ → $7$; $pq$ → $-1$; $q$ → $3$. Konstanta: $-4$.`,R`Coefficients: $p^2$ → $7$; $pq$ → $-1$; $q$ → $3$. Constant: $-4$.`]]],
+[[R`Tulis bentuk aljabar: harga $5$ buku tulis ($b$ per buku) dan $2$ pulpen ($k$ per pulpen) ditambah biaya bungkus Rp$3.000$.`,R`Write the expression: the price of $5$ notebooks ($b$ each) and $2$ pens ($k$ each) plus a Rp$3{,}000$ wrapping fee.`],[[R`$5$ buku → $5b$; $2$ pulpen → $2k$; biaya tetap $3.000$.`,R`$5$ notebooks → $5b$; $2$ pens → $2k$; fixed fee $3{,}000$.`],[R`Bentuk aljabar: $5b+2k+3.000$.`,R`Expression: $5b+2k+3{,}000$.`]]],
+[[R`Kelompokkan suku sejenis dari $2x+5y-x^2+7x-3y+4x^2$.`,R`Group the like terms in $2x+5y-x^2+7x-3y+4x^2$.`],[[R`Bagian $x$: $2x$ dan $7x$.`,R`$x$ part: $2x$ and $7x$.`],[R`Bagian $y$: $5y$ dan $-3y$.`,R`$y$ part: $5y$ and $-3y$.`],[R`Bagian $x^2$: $-x^2$ dan $4x^2$.`,R`$x^2$ part: $-x^2$ and $4x^2$.`]]],
+[[R`Tentukan koefisien $a$ dan konstanta dari $\frac{a}{2}-3$.`,R`Find the coefficient of $a$ and the constant of $\frac{a}{2}-3$.`],[[R`$\frac{a}{2}=\frac{1}{2}\times a$, jadi koefisien $a=\frac{1}{2}$.`,R`$\frac{a}{2}=\frac{1}{2}\times a$, so the coefficient of $a=\frac{1}{2}$.`],[R`Konstanta $=-3$.`,R`Constant $=-3$.`]]],
+[[R`Buat sebuah bentuk aljabar suku tiga dengan variabel $m$, koefisien $m^2$ adalah $-2$, dan konstanta $9$.`,R`Create a trinomial in variable $m$ where the coefficient of $m^2$ is $-2$ and the constant is $9$.`],[[R`Bentuknya: $-2m^2+(\text{suku } m)+9$.`,R`The form is: $-2m^2+(\text{an } m \text{ term})+9$.`],[R`Contoh jawaban: $-2m^2+4m+9$ (koefisien $m$ boleh bilangan apa saja selain $0$, jawaban bisa berbeda).`,R`Sample answer: $-2m^2+4m+9$ (the coefficient of $m$ can be any number except $0$; answers may vary).`]]]];
+S.push({id:'consolidation',time:'00:55–01:00',t:['Konsolidasi & Refleksi','Consolidation & Reflection'],
+body:H3('Poin penting','Key points')
++'<div class="grid2">'
++box('b','Variabel','Variable',B('Huruf pengganti nilai yang belum diketahui, contoh $x$, $y$, $a$.','A letter for an unknown value, e.g. $x$, $y$, $a$.'))
++box('c','Koefisien','Coefficient',B(R`Bilangan yang dikalikan dengan variabel, beserta tandanya. $x$ → $1$; $-x$ → $-1$; $\frac{a}{2}$ → $\frac{1}{2}$.`,R`The number multiplied by a variable, with its sign. $x$ → $1$; $-x$ → $-1$; $\frac{a}{2}$ → $\frac{1}{2}$.`))
++box('y','Konstanta','Constant',B('Suku tanpa variabel, beserta tandanya. Jika tidak ada, konstantanya $0$.','The term without a variable, with its sign. If none, the constant is $0$.'))
++box('b','Suku','Term',B('Bagian yang dipisahkan tanda $+$ atau $-$; tanda ikut suku di belakangnya. Suku satu, dua, tiga, banyak.','Parts separated by $+$ or $-$; the sign goes with the term after it. Monomial, binomial, trinomial, polynomial.'))
++box('c','Suku sejenis','Like terms',B('Variabel dan pangkatnya sama; koefisien boleh beda; $ab=ba$.','Same variables and powers; coefficients may differ; $ab=ba$.'))
++box('y','Faktor','Factor',B(R`Bilangan/variabel yang dikalikan membentuk suku: $6xy=2\times3\times x\times y$.`,R`Numbers/variables multiplied to form a term: $6xy=2\times3\times x\times y$.`))
++'</div>'
++H3('Pertanyaan refleksi','Reflection questions')
++[[ 'Bagaimana cara kamu membedakan koefisien dan konstanta?','How do you tell a coefficient from a constant?'],['Mengapa tanda di depan suatu suku harus ikut dengan suku itu?','Why must the sign in front of a term go with that term?'],['Bagian mana dari materi hari ini yang masih membingungkan?','Which part of today\'s lesson is still confusing?'],['Di mana kamu bisa menemukan bentuk aljabar dalam kehidupan sehari-hari?','Where can you find algebraic expressions in daily life?']].map((r,i)=>`<div class="box">${B((i+1)+'. '+r[0],r[1])}<textarea aria-label="Jawaban refleksi / Reflection answer" placeholder="Tulis jawabanmu… / Write your answer…"></textarea></div>`).join('')
++H3('Exit Ticket','Exit Ticket')+B('Jawab 3 soal singkat ini sebelum kelas berakhir.','Answer these 3 short questions before the class ends.')
++'@@EXIT@@'
++H3('Latihan lanjutan (pekerjaan rumah)','Follow-up practice (homework)')
++follow.map((f,i)=>`<div class="box">${B((i+1)+'. '+f[0][0],f[0][1])}<details><summary>Lihat Jawaban <span class="en">See the Answer</span></summary><div class="sol"><ol>${f[1].map(s=>`<li>${B(s[0],s[1])}</li>`).join('')}</ol></div></details></div>`).join(''),
+qs:[]});
+
+/* ---------- Tasks ---------- */
+const T=[];
+T.push({t:['Tugas 1: Variabel dan Konstanta','Task 1: Variables and Constants'],ex:ul([[R`Variabel = huruf. Konstanta = suku tanpa huruf, beserta tandanya.`,R`Variable = letter. Constant = term without a letter, with its sign.`],[R`Contoh: pada $5x-12$, variabelnya $x$ dan konstantanya $-12$.`,R`Example: in $5x-12$, the variable is $x$ and the constant is $-12$.`],[R`Jika semua suku memuat variabel (misal $4m+7n$), maka tidak ada konstanta (konstanta $=0$).`,R`If every term contains a variable (e.g. $4m+7n$), there is no constant (constant $=0$).`]]),qs:[
+{type:'mcq',q:[R`Variabel pada bentuk $8t+3$ adalah …`,R`The variable in $8t+3$ is …`],opts:[R`$t$`,R`$8$`,R`$3$`,R`$8t$`],ans:0,sol:[[R`Variabel adalah huruf pada bentuk aljabar.`,R`The variable is the letter in the expression.`],[R`Hurufnya $t$. ($8$ = koefisien, $3$ = konstanta, $8t$ = suku.)`,R`The letter is $t$. ($8$ = coefficient, $3$ = constant, $8t$ = term.)`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> variabel pada $2a-3b+c-4$.`,R`Select <b>all</b> variables in $2a-3b+c-4$.`],opts:[R`$a$`,R`$b$`,R`$c$`,R`$2$`,R`$-4$`],ans:[0,1,2],sol:[[R`Huruf-hurufnya: $a$, $b$, $c$ → variabel.`,R`The letters: $a$, $b$, $c$ → variables.`],[R`$2$ adalah koefisien, $-4$ adalah konstanta.`,R`$2$ is a coefficient, $-4$ is the constant.`]]},
+{type:'fill',q:[R`Tentukan konstanta pada $5x-12$.`,R`Find the constant in $5x-12$.`],blanks:[{l:['Konstanta =','Constant ='],a:['-12']}],sol:[[R`Suku: $5x$ dan $-12$.`,R`Terms: $5x$ and $-12$.`],[R`Suku tanpa variabel beserta tandanya: $-12$.`,R`The term without a variable, with its sign: $-12$.`]]},
+{type:'tf',q:[R`Bentuk $4m+7n$ tidak memiliki konstanta.`,R`The expression $4m+7n$ has no constant.`],ans:true,sol:[[R`Suku: $4m$ (memuat $m$) dan $7n$ (memuat $n$).`,R`Terms: $4m$ (contains $m$) and $7n$ (contains $n$).`],[R`Tidak ada suku yang berupa bilangan saja, jadi tidak ada konstanta (konstanta $=0$). <b>Benar</b>.`,R`No term is a number alone, so there is no constant (constant $=0$). <b>True</b>.`]]},
+{type:'mcq',q:[R`Konstanta dari $-3p^2+p+20$ adalah …`,R`The constant of $-3p^2+p+20$ is …`],opts:[R`$20$`,R`$-3$`,R`$1$`,R`$2$`],ans:0,sol:[[R`Suku: $-3p^2$, $p$, $20$.`,R`Terms: $-3p^2$, $p$, $20$.`],[R`Suku tanpa variabel: $20$. ($-3$ dan $1$ adalah koefisien, $2$ adalah pangkat.)`,R`Term without a variable: $20$. ($-3$ and $1$ are coefficients, $2$ is a power.)`]]},
+{type:'dnd',q:[R`Kelompokkan unsur dari $x+2y-6$ dan $k+15$.`,R`Group the elements of $x+2y-6$ and $k+15$.`],buckets:[['Variabel','Variable'],['Konstanta','Constant']],items:[{t:R`$x$`,b:0},{t:R`$y$`,b:0},{t:R`$k$`,b:0},{t:R`$-6$`,b:1},{t:R`$15$`,b:1}],sol:[[R`Dari $x+2y-6$: variabel $x$, $y$; konstanta $-6$.`,R`From $x+2y-6$: variables $x$, $y$; constant $-6$.`],[R`Dari $k+15$: variabel $k$; konstanta $15$.`,R`From $k+15$: variable $k$; constant $15$.`]]},
+{type:'fill',q:[R`Ada berapa variabel <b>berbeda</b> pada $3x^2+2xy-y+1$?`,R`How many <b>different</b> variables are in $3x^2+2xy-y+1$?`],blanks:[{l:['Banyak variabel =','Number of variables ='],a:['2','dua','two']}],sol:[[R`Huruf yang muncul: $x$ (pada $3x^2$, $2xy$) dan $y$ (pada $2xy$, $-y$).`,R`Letters that appear: $x$ (in $3x^2$, $2xy$) and $y$ (in $2xy$, $-y$).`],[R`Huruf yang berbeda hanya $x$ dan $y$ → $2$ variabel.`,R`The different letters are only $x$ and $y$ → $2$ variables.`]]},
+{type:'tf',q:[R`Pada $9-2r$, konstantanya adalah $9$.`,R`In $9-2r$, the constant is $9$.`],ans:true,sol:[[R`Suku: $9$ dan $-2r$. Urutan suku boleh berbeda.`,R`Terms: $9$ and $-2r$. The order of terms may vary.`],[R`Suku tanpa variabel adalah $9$. <b>Benar</b>.`,R`The term without a variable is $9$. <b>True</b>.`]]},
+{type:'mcq',q:[R`Konstanta dari bentuk aljabar yang ditunjukkan ubin berikut adalah …`,R`The constant of the expression shown by these tiles is …`],fig:tilesFig(0,3,5),opts:[R`$5$`,R`$3$`,R`$8$`,R`$x$`],ans:0,sol:[[R`Ubin: $3$ persegi panjang ($x$) dan $5$ kotak kecil ($1$) → $3x+5$.`,R`Tiles: $3$ rectangles ($x$) and $5$ small squares ($1$) → $3x+5$.`],[R`Konstanta = suku tanpa variabel = $5$.`,R`Constant = term without a variable = $5$.`]]},
+{type:'pair',q:[R`Jodohkan setiap bentuk aljabar dengan konstantanya.`,R`Match each expression with its constant.`],pairs:[[R`$2x+7$`,R`$7$`],[R`$4y-1$`,R`$-1$`],[R`$10-z$`,R`$10$`],[R`$3a$`,['Tidak ada ($0$)','None ($0$)']]],sol:[[R`$2x+7$ → $7$; $4y-1$ → $-1$ (tanda ikut).`,R`$2x+7$ → $7$; $4y-1$ → $-1$ (sign included).`],[R`$10-z$ → $10$ (suku pertama tanpa variabel).`,R`$10-z$ → $10$ (the first term has no variable).`],[R`$3a$ hanya memiliki satu suku yang memuat variabel → konstanta tidak ada ($0$).`,R`$3a$ has only one term, which contains a variable → no constant ($0$).`]]}]});
+
+T.push({t:['Tugas 2: Koefisien','Task 2: Coefficients'],ex:ul([[R`Koefisien = bilangan yang dikalikan dengan variabel, <b>termasuk tandanya</b>: pada $3m-8n$, koefisien $n$ adalah $-8$.`,R`Coefficient = the number multiplied by a variable, <b>including its sign</b>: in $3m-8n$, the coefficient of $n$ is $-8$.`],[R`Koefisien tersembunyi: $x$ → $1$, $-x$ → $-1$.`,R`Hidden coefficients: $x$ → $1$, $-x$ → $-1$.`],[R`Koefisien pecahan: $\frac{2}{3}x$ → $\frac{2}{3}$; $\frac{ab}{3}=\frac{1}{3}ab$ → $\frac{1}{3}$.`,R`Fraction coefficients: $\frac{2}{3}x$ → $\frac{2}{3}$; $\frac{ab}{3}=\frac{1}{3}ab$ → $\frac{1}{3}$.`]]),qs:[
+{type:'mcq',q:[R`Koefisien $a$ pada $6a-5b$ adalah …`,R`The coefficient of $a$ in $6a-5b$ is …`],opts:[R`$6$`,R`$-5$`,R`$5$`,R`$1$`],ans:0,sol:[[R`Suku yang memuat $a$: $6a$.`,R`The term containing $a$: $6a$.`],[R`Bilangan di depan $a$ adalah $6$.`,R`The number in front of $a$ is $6$.`]]},
+{type:'fill',q:[R`Tentukan koefisien $n$ pada $3m-8n+1$.`,R`Find the coefficient of $n$ in $3m-8n+1$.`],blanks:[{l:R`Koefisien $n$ = · <i>Coefficient of</i> $n$ =`,a:['-8']}],sol:[[R`Suku: $3m$, $-8n$, $1$.`,R`Terms: $3m$, $-8n$, $1$.`],[R`Suku dengan $n$ adalah $-8n$, maka koefisiennya $-8$.`,R`The term with $n$ is $-8n$, so its coefficient is $-8$.`]]},
+{type:'mcq',q:[R`Koefisien $x$ pada $x^2-x+4$ adalah …`,R`The coefficient of $x$ in $x^2-x+4$ is …`],opts:[R`$-1$`,R`$1$`,R`$0$`,R`$4$`],ans:0,sol:[[R`Suku dengan $x$ (pangkat $1$) adalah $-x$.`,R`The term with $x$ (power $1$) is $-x$.`],[R`$-x=-1\times x$, jadi koefisiennya $-1$. (Koefisien $x^2$ adalah $1$, itu suku yang lain.)`,R`$-x=-1\times x$, so the coefficient is $-1$. (The coefficient of $x^2$ is $1$; that is a different term.)`]]},
+{type:'tf',q:[R`Koefisien $y$ pada $2x+y$ adalah $1$.`,R`The coefficient of $y$ in $2x+y$ is $1$.`],ans:true,sol:[[R`$y=1\times y$.`,R`$y=1\times y$.`],[R`Jadi koefisien $y$ adalah $1$. <b>Benar</b>.`,R`So the coefficient of $y$ is $1$. <b>True</b>.`]]},
+{type:'multi',q:[R`Untuk $4p^2-3p+7q-2$, pilih <b>semua</b> pernyataan yang benar.`,R`For $4p^2-3p+7q-2$, select <b>all</b> true statements.`],opts:[[R`Koefisien $p^2$ adalah $4$`,R`The coefficient of $p^2$ is $4$`],[R`Koefisien $p$ adalah $-3$`,R`The coefficient of $p$ is $-3$`],[R`Koefisien $q$ adalah $7$`,R`The coefficient of $q$ is $7$`],[R`Konstantanya $2$`,R`The constant is $2$`],[R`Koefisien $p$ adalah $3$`,R`The coefficient of $p$ is $3$`]],ans:[0,1,2],sol:[[R`Suku: $4p^2$, $-3p$, $7q$, $-2$.`,R`Terms: $4p^2$, $-3p$, $7q$, $-2$.`],[R`Koefisien $p^2=4$ ✔, $p=-3$ ✔, $q=7$ ✔.`,R`Coefficient of $p^2=4$ ✔, $p=-3$ ✔, $q=7$ ✔.`],[R`Konstanta $=-2$, bukan $2$ ✘; koefisien $p$ bukan $3$ karena tanda minus ikut ✘.`,R`The constant is $-2$, not $2$ ✘; the coefficient of $p$ is not $3$ because the minus sign is included ✘.`]]},
+{type:'sort',q:[R`Urutkan suku-suku dari koefisien <b>terkecil</b> (atas) ke <b>terbesar</b> (bawah).`,R`Order the terms from the <b>smallest</b> coefficient (top) to the <b>largest</b> (bottom).`],items:[R`$-7x$`,R`$-2x$`,R`$\frac{1}{2}x$`,R`$x$`,R`$5x$`],sol:[[R`Koefisien: $-7x$ → $-7$; $-2x$ → $-2$; $\frac{1}{2}x$ → $\frac{1}{2}$; $x$ → $1$; $5x$ → $5$.`,R`Coefficients: $-7x$ → $-7$; $-2x$ → $-2$; $\frac{1}{2}x$ → $\frac{1}{2}$; $x$ → $1$; $5x$ → $5$.`],[R`Urutkan: $-7<-2<\frac{1}{2}<1<5$.`,R`Order: $-7<-2<\frac{1}{2}<1<5$.`]]},
+{type:'pair',q:[R`Jodohkan setiap suku dengan koefisiennya.`,R`Match each term with its coefficient.`],pairs:[[R`$-4ab$`,R`$-4$`],[R`$ab$`,R`$1$`],[R`$-ab$`,R`$-1$`],[R`$\frac{ab}{3}$`,R`$\frac{1}{3}$`]],sol:[[R`$-4ab$ → $-4$.`,R`$-4ab$ → $-4$.`],[R`$ab=1\times ab$ → $1$; $-ab=-1\times ab$ → $-1$.`,R`$ab=1\times ab$ → $1$; $-ab=-1\times ab$ → $-1$.`],[R`$\frac{ab}{3}=\frac{1}{3}\times ab$ → $\frac{1}{3}$.`,R`$\frac{ab}{3}=\frac{1}{3}\times ab$ → $\frac{1}{3}$.`]]},
+{type:'fill',q:[R`Tentukan koefisien $xy$ pada $5x^2-9xy+y^2$.`,R`Find the coefficient of $xy$ in $5x^2-9xy+y^2$.`],blanks:[{l:R`Koefisien $xy$ = · <i>Coefficient of</i> $xy$ =`,a:['-9']}],sol:[[R`Suku: $5x^2$, $-9xy$, $y^2$.`,R`Terms: $5x^2$, $-9xy$, $y^2$.`],[R`Suku dengan $xy$: $-9xy$ → koefisien $-9$.`,R`The term with $xy$: $-9xy$ → coefficient $-9$.`]]},
+{type:'mcq',q:[R`Peti cokelat berisi $k$ buah mangga, peti biru berisi $m$ buah jeruk. Bentuk aljabar dari gambar adalah $4k+2m$. Berapa koefisien $k$?`,R`Each brown crate holds $k$ mangoes, each blue crate holds $m$ oranges. The picture shows $4k+2m$. What is the coefficient of $k$?`],fig:fig(crates([{n:4,l:'k'},{n:2,l:'m',c:'m'}],0)),opts:[R`$4$`,R`$2$`,R`$6$`,R`$k$`],ans:0,sol:[[R`Ada $4$ peti $k$ → $4k$, dan $2$ peti $m$ → $2m$.`,R`There are $4$ crates of $k$ → $4k$, and $2$ crates of $m$ → $2m$.`],[R`Koefisien $k$ adalah bilangan di depan $k$, yaitu $4$.`,R`The coefficient of $k$ is the number in front of $k$, which is $4$.`]]},
+{type:'tf',q:[R`Pada $\frac{2}{3}x-5$, koefisien $x$ adalah $2$.`,R`In $\frac{2}{3}x-5$, the coefficient of $x$ is $2$.`],ans:false,sol:[[R`Bilangan yang dikalikan dengan $x$ adalah seluruh pecahan $\frac{2}{3}$.`,R`The number multiplied by $x$ is the whole fraction $\frac{2}{3}$.`],[R`Jadi koefisien $x=\frac{2}{3}$, bukan $2$. <b>Salah</b>.`,R`So the coefficient of $x=\frac{2}{3}$, not $2$. <b>False</b>.`]]}]});
+
+T.push({t:['Tugas 3: Suku dan Banyak Suku','Task 3: Terms and Number of Terms'],ex:ul([[R`Suku dipisahkan oleh $+$ atau $-$; tanda ikut suku di belakangnya: $-4x+9$ → suku $-4x$ dan $9$.`,R`Terms are separated by $+$ or $-$; the sign goes with the term after it: $-4x+9$ → terms $-4x$ and $9$.`],[R`Tanda minus di paling depan tidak memisahkan suku: $-9pq$ tetap $1$ suku.`,R`A leading minus does not split terms: $-9pq$ is still $1$ term.`],[R`$1$ suku = suku satu, $2$ = suku dua, $3$ = suku tiga, $\ge4$ = suku banyak.`,R`$1$ term = monomial, $2$ = binomial, $3$ = trinomial, $\ge4$ = polynomial.`]]),qs:[
+{type:'mcq',q:[R`Banyak suku pada $3x^2-2x+5$ adalah …`,R`The number of terms in $3x^2-2x+5$ is …`],opts:[R`$3$`,R`$2$`,R`$4$`,R`$5$`],ans:0,sol:[[R`Pisahkan: $3x^2$, $-2x$, $5$.`,R`Split: $3x^2$, $-2x$, $5$.`],[R`Ada $3$ suku.`,R`There are $3$ terms.`]]},
+{type:'dnd',q:[R`Kelompokkan berdasarkan banyak suku.`,R`Group by the number of terms.`],buckets:[['Suku satu','Monomial'],['Suku dua','Binomial'],['Suku tiga','Trinomial']],items:[{t:R`$12m^2$`,b:0},{t:R`$-9pq$`,b:0},{t:R`$2a+b$`,b:1},{t:R`$x^2-4$`,b:1},{t:R`$a^2+2ab+b^2$`,b:2},{t:R`$p-q+1$`,b:2}],sol:[[R`$12m^2$, $-9pq$: $1$ suku.`,R`$12m^2$, $-9pq$: $1$ term.`],[R`$2a+b$, $x^2-4$: $2$ suku.`,R`$2a+b$, $x^2-4$: $2$ terms.`],[R`$a^2+2ab+b^2$, $p-q+1$: $3$ suku.`,R`$a^2+2ab+b^2$, $p-q+1$: $3$ terms.`]]},
+{type:'fill',q:[R`Tuliskan suku <b>ketiga</b> dari $4a-3b+7c-2$.`,R`Write the <b>third</b> term of $4a-3b+7c-2$.`],blanks:[{l:['Suku ketiga =','Third term ='],a:['7c','+7c']}],sol:[[R`Suku ke-1: $4a$; ke-2: $-3b$; ke-3: $7c$; ke-4: $-2$.`,R`1st: $4a$; 2nd: $-3b$; 3rd: $7c$; 4th: $-2$.`],[R`Jadi suku ketiga adalah $7c$.`,R`So the third term is $7c$.`]]},
+{type:'tf',q:[R`$2x-3y+5$ disebut suku tiga (trinomial).`,R`$2x-3y+5$ is called a trinomial.`],ans:true,sol:[[R`Suku: $2x$, $-3y$, $5$ → $3$ suku.`,R`Terms: $2x$, $-3y$, $5$ → $3$ terms.`],[R`$3$ suku = suku tiga. <b>Benar</b>.`,R`$3$ terms = trinomial. <b>True</b>.`]]},
+{type:'multi',q:[R`Manakah yang merupakan <b>suku</b> dari $6m^2-m+8$? Pilih semua.`,R`Which are <b>terms</b> of $6m^2-m+8$? Select all.`],opts:[R`$6m^2$`,R`$-m$`,R`$8$`,R`$6$`,R`$m^2$`],ans:[0,1,2],sol:[[R`Pisahkan: $6m^2$, $-m$, $8$ ✔.`,R`Split: $6m^2$, $-m$, $8$ ✔.`],[R`$6$ hanya koefisien dan $m^2$ hanya bagian variabel; keduanya bukan suku utuh ✘.`,R`$6$ is only a coefficient and $m^2$ only the variable part; neither is a whole term ✘.`]]},
+{type:'mcq',q:[R`Bentuk $x^2y$ termasuk …`,R`The expression $x^2y$ is a …`],opts:[['Suku satu','Monomial'],['Suku dua','Binomial'],['Suku tiga','Trinomial'],['Suku banyak','Polynomial']],ans:0,sol:[[R`$x^2y=x\times x\times y$ adalah satu perkalian, tidak ada tanda $+$ atau $-$.`,R`$x^2y=x\times x\times y$ is one product, with no $+$ or $-$ sign.`],[R`Jadi hanya $1$ suku → suku satu.`,R`So only $1$ term → monomial.`]]},
+{type:'sort',q:[R`Urutkan dari banyak suku <b>paling sedikit</b> (atas) ke <b>paling banyak</b> (bawah).`,R`Order from the <b>fewest</b> terms (top) to the <b>most</b> (bottom).`],items:[R`$7k$`,R`$k+2$`,R`$k^2-k+3$`,R`$k^3+k^2-k+1$`],sol:[[R`$7k$ → $1$; $k+2$ → $2$; $k^2-k+3$ → $3$; $k^3+k^2-k+1$ → $4$ suku.`,R`$7k$ → $1$; $k+2$ → $2$; $k^2-k+3$ → $3$; $k^3+k^2-k+1$ → $4$ terms.`]]},
+{type:'fill',q:[R`Berapa banyak suku pada $a^3-2a^2b+ab^2-b^3+5$?`,R`How many terms are in $a^3-2a^2b+ab^2-b^3+5$?`],blanks:[{l:['Banyak suku =','Number of terms ='],a:['5','lima','five']}],sol:[[R`Suku: $a^3$, $-2a^2b$, $ab^2$, $-b^3$, $5$.`,R`Terms: $a^3$, $-2a^2b$, $ab^2$, $-b^3$, $5$.`],[R`Ada $5$ suku.`,R`There are $5$ terms.`]]},
+{type:'pair',q:[R`Jodohkan bentuk aljabar dengan namanya.`,R`Match each expression with its name.`],pairs:[[R`$5y$`,['Suku satu','Monomial']],[R`$y-5$`,['Suku dua','Binomial']],[R`$y^2+5y-1$`,['Suku tiga','Trinomial']],[R`$y^3-y^2+y-5$`,['Suku banyak','Polynomial']]],sol:[[R`Hitung suku: $5y$ → $1$; $y-5$ → $2$; $y^2+5y-1$ → $3$; $y^3-y^2+y-5$ → $4$.`,R`Count terms: $5y$ → $1$; $y-5$ → $2$; $y^2+5y-1$ → $3$; $y^3-y^2+y-5$ → $4$.`],[R`Cocokkan dengan nama: $1$ = suku satu, $2$ = suku dua, $3$ = suku tiga, $4$ = suku banyak.`,R`Match with names: $1$ = monomial, $2$ = binomial, $3$ = trinomial, $4$ = polynomial.`]]},
+{type:'tf',q:[R`Pada $-4x+9$, suku pertamanya adalah $4x$.`,R`In $-4x+9$, the first term is $4x$.`],ans:false,sol:[[R`Tanda di depan suku ikut suku tersebut.`,R`The sign in front of a term belongs to it.`],[R`Suku pertama adalah $-4x$, bukan $4x$. <b>Salah</b>.`,R`The first term is $-4x$, not $4x$. <b>False</b>.`]]}]});
+
+T.push({t:['Tugas 4: Suku Sejenis dan Faktor','Task 4: Like Terms and Factors'],ex:ul([[R`Suku sejenis: bagian variabel <b>dan</b> pangkatnya sama persis; koefisien boleh berbeda; $xy=yx$.`,R`Like terms: the variable part <b>and</b> its powers are exactly the same; coefficients may differ; $xy=yx$.`],[R`$m^2n$ dan $mn^2$ tidak sejenis karena pangkat $m$ dan $n$ tertukar.`,R`$m^2n$ and $mn^2$ are not like terms because the powers of $m$ and $n$ are swapped.`],[R`Faktor: uraikan suku menjadi perkalian, misal $12ab=2\times2\times3\times a\times b$; faktornya antara lain $1,2,3,4,6,12,a,b$.`,R`Factors: break the term into a product, e.g. $12ab=2\times2\times3\times a\times b$; its factors include $1,2,3,4,6,12,a,b$.`]]),qs:[
+{type:'mcq',q:[R`Suku yang sejenis dengan $7y^2$ adalah …`,R`The term that is a like term of $7y^2$ is …`],opts:[R`$-3y^2$`,R`$7y$`,R`$7x^2$`,R`$y^3$`],ans:0,sol:[[R`Bagian variabel $7y^2$ adalah $y^2$.`,R`The variable part of $7y^2$ is $y^2$.`],[R`$-3y^2$ → $y^2$ ✔. $7y$ (pangkat $1$), $7x^2$ (huruf $x$), $y^3$ (pangkat $3$) ✘.`,R`$-3y^2$ → $y^2$ ✔. $7y$ (power $1$), $7x^2$ (letter $x$), $y^3$ (power $3$) ✘.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> pasangan suku sejenis.`,R`Select <b>all</b> pairs of like terms.`],opts:[[R`$4a$ dan $-a$`,R`$4a$ and $-a$`],[R`$2xy$ dan $5yx$`,R`$2xy$ and $5yx$`],[R`$3p^2$ dan $3p$`,R`$3p^2$ and $3p$`],[R`$8$ dan $-2$`,R`$8$ and $-2$`],[R`$m^2n$ dan $mn^2$`,R`$m^2n$ and $mn^2$`]],ans:[0,1,3],sol:[[R`$4a$, $-a$: sama-sama $a$ ✔. $2xy$, $5yx$: $yx=xy$ ✔. $8$, $-2$: keduanya konstanta ✔.`,R`$4a$, $-a$: both $a$ ✔. $2xy$, $5yx$: $yx=xy$ ✔. $8$, $-2$: both constants ✔.`],[R`$3p^2$, $3p$: pangkat beda ✘. $m^2n$, $mn^2$: pangkat $m$ dan $n$ berbeda ✘.`,R`$3p^2$, $3p$: different powers ✘. $m^2n$, $mn^2$: powers of $m$ and $n$ differ ✘.`]]},
+{type:'tf',q:[R`$6x$ dan $6y$ adalah suku sejenis karena koefisiennya sama.`,R`$6x$ and $6y$ are like terms because their coefficients are equal.`],ans:false,sol:[[R`Suku sejenis ditentukan oleh variabel dan pangkat, bukan koefisien.`,R`Like terms are decided by variables and powers, not coefficients.`],[R`Variabelnya berbeda ($x$ dan $y$). <b>Salah</b>.`,R`The variables are different ($x$ and $y$). <b>False</b>.`]]},
+{type:'dnd',q:[R`Kelompokkan setiap suku ke kelompok suku sejenisnya.`,R`Put each term into its like-term group.`],buckets:[[R`Sejenis dengan $x$`,R`Like $x$`],[R`Sejenis dengan $x^2$`,R`Like $x^2$`],[R`Sejenis dengan $xy$`,R`Like $xy$`]],items:[{t:R`$5x$`,b:0},{t:R`$-x$`,b:0},{t:R`$3x^2$`,b:1},{t:R`$-\frac{1}{2}x^2$`,b:1},{t:R`$2xy$`,b:2},{t:R`$-yx$`,b:2}],sol:[[R`$5x$, $-x$ → bagian variabel $x$.`,R`$5x$, $-x$ → variable part $x$.`],[R`$3x^2$, $-\frac{1}{2}x^2$ → bagian variabel $x^2$.`,R`$3x^2$, $-\frac{1}{2}x^2$ → variable part $x^2$.`],[R`$2xy$, $-yx$ → bagian variabel $xy$ (karena $yx=xy$).`,R`$2xy$, $-yx$ → variable part $xy$ (since $yx=xy$).`]]},
+{type:'fill',q:[R`Pada $3a+2b-5a+b^2$, suku yang sejenis dengan $3a$ adalah …`,R`In $3a+2b-5a+b^2$, the like term of $3a$ is …`],blanks:[{l:['Jawaban =','Answer ='],a:['-5a']}],sol:[[R`Suku: $3a$, $2b$, $-5a$, $b^2$.`,R`Terms: $3a$, $2b$, $-5a$, $b^2$.`],[R`Yang memiliki bagian variabel $a$ adalah $-5a$ (tanda minus ikut).`,R`The one with variable part $a$ is $-5a$ (minus sign included).`]]},
+{type:'mcq',q:[R`Manakah yang <b>bukan</b> faktor dari $15xy$?`,R`Which is <b>not</b> a factor of $15xy$?`],opts:[R`$4$`,R`$3$`,R`$5$`,R`$y$`],ans:0,sol:[[R`$15xy=3\times5\times x\times y$.`,R`$15xy=3\times5\times x\times y$.`],[R`$3$, $5$, $y$ adalah faktor. $4$ bukan faktor karena $15\div4$ tidak bulat.`,R`$3$, $5$, $y$ are factors. $4$ is not, because $15\div4$ is not whole.`]]},
+{type:'multi',q:[R`Pilih <b>semua</b> faktor dari $12ab$.`,R`Select <b>all</b> factors of $12ab$.`],opts:[R`$3$`,R`$4$`,R`$a$`,R`$b$`,R`$5$`,R`$7$`],ans:[0,1,2,3],sol:[[R`$12ab=3\times4\times a\times b$.`,R`$12ab=3\times4\times a\times b$.`],[R`Faktor: $3$ ✔, $4$ ✔, $a$ ✔, $b$ ✔. $5$ dan $7$ tidak membagi $12$ ✘.`,R`Factors: $3$ ✔, $4$ ✔, $a$ ✔, $b$ ✔. $5$ and $7$ do not divide $12$ ✘.`]]},
+{type:'fill',q:[R`Ada berapa <b>kelompok</b> suku sejenis pada $2x+3y-x+4-7y+1$?`,R`How many like-term <b>groups</b> are in $2x+3y-x+4-7y+1$?`],blanks:[{l:['Banyak kelompok =','Number of groups ='],a:['3','tiga','three']}],sol:[[R`Suku: $2x$, $3y$, $-x$, $4$, $-7y$, $1$.`,R`Terms: $2x$, $3y$, $-x$, $4$, $-7y$, $1$.`],[R`Kelompok $x$: $2x,-x$. Kelompok $y$: $3y,-7y$. Kelompok konstanta: $4,1$.`,R`$x$ group: $2x,-x$. $y$ group: $3y,-7y$. Constant group: $4,1$.`],[R`Jadi ada $3$ kelompok.`,R`So there are $3$ groups.`]]},
+{type:'tf',q:[R`$-2p^2q$ dan $5qp^2$ adalah suku sejenis.`,R`$-2p^2q$ and $5qp^2$ are like terms.`],ans:true,sol:[[R`$qp^2=p^2q$ (urutan perkalian boleh ditukar).`,R`$qp^2=p^2q$ (the order of multiplication can be swapped).`],[R`Keduanya berbagian variabel $p^2q$. <b>Benar</b>.`,R`Both have variable part $p^2q$. <b>True</b>.`]]},
+{type:'pair',q:[R`Jodohkan setiap suku dengan suku yang sejenis.`,R`Match each term with its like term.`],pairs:[[R`$4m$`,R`$-m$`],[R`$4m^2$`,R`$\frac{1}{2}m^2$`],[R`$4mn$`,R`$-3nm$`],[R`$4$`,R`$-10$`]],sol:[[R`$4m$ ↔ $-m$ (bagian $m$).`,R`$4m$ ↔ $-m$ (part $m$).`],[R`$4m^2$ ↔ $\frac{1}{2}m^2$ (bagian $m^2$).`,R`$4m^2$ ↔ $\frac{1}{2}m^2$ (part $m^2$).`],[R`$4mn$ ↔ $-3nm$ ($nm=mn$); $4$ ↔ $-10$ (konstanta).`,R`$4mn$ ↔ $-3nm$ ($nm=mn$); $4$ ↔ $-10$ (constants).`]]}]});
+
+T.push({t:['Tugas 5: Campuran dan Soal Cerita','Task 5: Mixed and Word Problems'],ex:ul([[R`Dari cerita: tentukan nilai yang belum diketahui → variabel; banyaknya → koefisien; biaya/nilai tetap → konstanta.`,R`From a story: unknown values → variables; how many → coefficients; fixed costs/values → constant.`],[R`Gunakan daftar periksa 5 langkah: pisahkan suku → variabel → koefisien → konstanta → suku sejenis.`,R`Use the 5-step checklist: split terms → variables → coefficients → constant → like terms.`],[R`Ingat: koefisien tersembunyi $1$ atau $-1$, dan tanda selalu ikut suku.`,R`Remember: hidden coefficients $1$ or $-1$, and the sign always goes with the term.`]]),qs:[
+{type:'mcq',q:[R`Harga $1$ kg mangga $m$ rupiah dan $1$ kg jeruk $j$ rupiah. Ibu membeli $3$ kg mangga dan $2$ kg jeruk, lalu membayar ongkos kirim Rp$10.000$. Bentuk aljabar total biayanya adalah …`,R`$1$ kg of mangoes costs $m$ rupiah and $1$ kg of oranges costs $j$ rupiah. Mother buys $3$ kg of mangoes and $2$ kg of oranges, then pays Rp$10{,}000$ delivery. The total cost expression is …`],opts:[R`$3m+2j+10.000$`,R`$2m+3j+10.000$`,R`$5mj+10.000$`,R`$3m+2j-10.000$`],ans:0,sol:[[R`$3$ kg mangga → $3m$; $2$ kg jeruk → $2j$.`,R`$3$ kg mangoes → $3m$; $2$ kg oranges → $2j$.`],[R`Ongkos kirim ditambahkan (bukan dikurangi): $+10.000$.`,R`Delivery is added (not subtracted): $+10{,}000$.`],[R`Total: $3m+2j+10.000$.`,R`Total: $3m+2j+10{,}000$.`]]},
+{type:'fill',q:[R`Dari bentuk $3m+2j+10.000$ pada soal 1, tentukan koefisien $j$ dan konstantanya.`,R`From $3m+2j+10{,}000$ in question 1, find the coefficient of $j$ and the constant.`],blanks:[{l:R`Koefisien $j$ = · <i>Coefficient of</i> $j$ =`,a:['2']},{l:['Konstanta =','Constant ='],a:['10000','10.000','10,000']}],sol:[[R`Suku: $3m$, $2j$, $10.000$.`,R`Terms: $3m$, $2j$, $10{,}000$.`],[R`Koefisien $j=2$; konstanta $=10.000$.`,R`Coefficient of $j=2$; constant $=10{,}000$.`]]},
+{type:'pair',q:[R`Biaya sewa sepeda $5.000j+10.000$ (lihat Pengenalan Masalah). Jodohkan unsurnya.`,R`The bike rental cost is $5{,}000j+10{,}000$ (see Problem Introduction). Match its elements.`],pairs:[[['Variabel','Variable'],R`$j$`],[[R`Koefisien $j$`,R`Coefficient of $j$`],R`$5.000$`],[['Konstanta','Constant'],R`$10.000$`],[['Banyak suku','Number of terms'],R`$2$`]],sol:[[R`Suku: $5.000j$ dan $10.000$ → $2$ suku.`,R`Terms: $5{,}000j$ and $10{,}000$ → $2$ terms.`],[R`Variabel $j$; koefisien $j=5.000$; konstanta $10.000$.`,R`Variable $j$; coefficient of $j=5{,}000$; constant $10{,}000$.`]]},
+{type:'tf',q:[R`Ubin berikut menyatakan $x^2+2x+3$, dan bentuk tersebut adalah suku tiga.`,R`These tiles represent $x^2+2x+3$, and it is a trinomial.`],fig:tilesFig(1,2,3),ans:true,sol:[[R`Ubin: $1$ kotak besar → $x^2$; $2$ persegi panjang → $2x$; $3$ kotak kecil → $3$.`,R`Tiles: $1$ big square → $x^2$; $2$ rectangles → $2x$; $3$ small squares → $3$.`],[R`$x^2+2x+3$ memiliki $3$ suku → suku tiga. <b>Benar</b>.`,R`$x^2+2x+3$ has $3$ terms → trinomial. <b>True</b>.`]]},
+{type:'multi',q:[R`Untuk $-2a^2+ab-4b+7$, pilih <b>semua</b> pernyataan yang benar.`,R`For $-2a^2+ab-4b+7$, select <b>all</b> true statements.`],opts:[['Ada $4$ suku','There are $4$ terms'],['Variabelnya $a$ dan $b$','The variables are $a$ and $b$'],[R`Koefisien $ab$ adalah $0$`,R`The coefficient of $ab$ is $0$`],['Konstantanya $7$','The constant is $7$'],[R`Koefisien $a^2$ adalah $2$`,R`The coefficient of $a^2$ is $2$`]],ans:[0,1,3],sol:[[R`Suku: $-2a^2$, $ab$, $-4b$, $7$ → $4$ suku ✔; variabel $a$, $b$ ✔; konstanta $7$ ✔.`,R`Terms: $-2a^2$, $ab$, $-4b$, $7$ → $4$ terms ✔; variables $a$, $b$ ✔; constant $7$ ✔.`],[R`Koefisien $ab$ adalah $1$ (tersembunyi), bukan $0$ ✘. Koefisien $a^2$ adalah $-2$, bukan $2$ ✘.`,R`The coefficient of $ab$ is $1$ (hidden), not $0$ ✘. The coefficient of $a^2$ is $-2$, not $2$ ✘.`]]},
+{type:'sort',q:[R`Urutkan bentuk aljabar dari konstanta <b>terkecil</b> (atas) ke <b>terbesar</b> (bawah).`,R`Order the expressions from the <b>smallest</b> constant (top) to the <b>largest</b> (bottom).`],items:[R`$x-8$`,R`$2x-3$`,R`$5x$`,R`$x+4$`,R`$9+2x$`],sol:[[R`Konstanta: $x-8$ → $-8$; $2x-3$ → $-3$; $5x$ → $0$ (tidak ada konstanta); $x+4$ → $4$; $9+2x$ → $9$.`,R`Constants: $x-8$ → $-8$; $2x-3$ → $-3$; $5x$ → $0$ (no constant); $x+4$ → $4$; $9+2x$ → $9$.`],[R`Urutkan: $-8<-3<0<4<9$.`,R`Order: $-8<-3<0<4<9$.`]]},
+{type:'dnd',q:[R`Kelompokkan suku-suku berikut.`,R`Group the following terms.`],buckets:[[R`Sejenis dengan $3p$`,R`Like terms of $3p$`],[R`Tidak sejenis dengan $3p$`,R`Not like terms of $3p$`]],items:[{t:R`$-p$`,b:0},{t:R`$10p$`,b:0},{t:R`$\frac{p}{2}$`,b:0},{t:R`$3p^2$`,b:1},{t:R`$3q$`,b:1},{t:R`$3$`,b:1}],sol:[[R`Sejenis (bagian variabel $p$): $-p$, $10p$, $\frac{p}{2}=\frac{1}{2}p$.`,R`Like terms (variable part $p$): $-p$, $10p$, $\frac{p}{2}=\frac{1}{2}p$.`],[R`Tidak sejenis: $3p^2$ (pangkat $2$), $3q$ (huruf beda), $3$ (konstanta).`,R`Not like terms: $3p^2$ (power $2$), $3q$ (different letter), $3$ (constant).`]]},
+{type:'fill',q:[R`Umur kakak $4$ tahun lebih dari $2$ kali umur adik ($u$ tahun), sehingga umur kakak $=2u+4$. Tentukan koefisien $u$ dan konstantanya.`,R`The older sibling's age is $4$ years more than $2$ times the younger sibling's age ($u$ years), so the older sibling's age $=2u+4$. Find the coefficient of $u$ and the constant.`],blanks:[{l:R`Koefisien $u$ = · <i>Coefficient of</i> $u$ =`,a:['2']},{l:['Konstanta =','Constant ='],a:['4']}],sol:[[R`"$2$ kali umur adik" → $2u$; "$4$ lebih dari" → $+4$.`,R`"$2$ times the younger age" → $2u$; "$4$ more than" → $+4$.`],[R`Pada $2u+4$: koefisien $u=2$, konstanta $=4$.`,R`In $2u+4$: coefficient of $u=2$, constant $=4$.`]]},
+{type:'mcq',q:[R`Perhatikan papan harga. Belanja Dina dapat ditulis $2p+b+3.000$. Berapa koefisien $b$?`,R`Look at the price board. Dina's shopping is $2p+b+3{,}000$. What is the coefficient of $b$?`],fig:boardFig,opts:[R`$1$`,R`$0$`,R`$2$`,R`$3.000$`],ans:0,sol:[[R`$2$ pensil → $2p$; $1$ buku → $1\times b=b$; penghapus → $3.000$.`,R`$2$ pencils → $2p$; $1$ notebook → $1\times b=b$; eraser → $3{,}000$.`],[R`Suku $b$ tidak menuliskan angka, artinya koefisiennya $1$.`,R`The term $b$ shows no number, which means its coefficient is $1$.`]]},
+{type:'tf',q:[R`Pada $7-3x+x^2$, koefisien $x$ adalah $3$.`,R`In $7-3x+x^2$, the coefficient of $x$ is $3$.`],ans:false,sol:[[R`Suku: $7$, $-3x$, $x^2$.`,R`Terms: $7$, $-3x$, $x^2$.`],[R`Suku dengan $x$ adalah $-3x$, jadi koefisien $x=-3$, bukan $3$. <b>Salah</b>.`,R`The term with $x$ is $-3x$, so the coefficient of $x=-3$, not $3$. <b>False</b>.`]]}]});
+T.forEach((t,i)=>S.push({id:'task'+(i+1),time:'',t:t.t,task:true,body:`<details><summary>Penjelasan Materi <span class="en">Explanation</span></summary><div class="sol">${t.ex}</div></details>`,qs:t.qs}));
+
+/* ---------- render ---------- */
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=`<div class="grp">ALUR PELAJARAN · <i>LESSON FLOW</i></div>`+S.map((s,i)=>(i===7?`<div class="grp">TUGAS · <i>TASKS</i></div>`:'')+`<button type="button" data-go="${s.id}"><span class="dot" style="${s.task?'background:var(--coral)':''}"></span><span>${s.time?`<span class="tm">${s.time}</span>`:''}<b>${s.t[0]}</b><span class="en">${s.t[1]}</span></span></button>`).join('');
+main.innerHTML=S.map((s,i)=>{const qs=s.qs.map((q,j)=>qHTML(q,j+1,s.id)).join('');let body=s.body;if(s.id==='consolidation')body=body.replace('@@EXIT@@',exitQs.map((q,j)=>qHTML(q,j+1,'exit')).join(''));
+ const prev=S[i-1],next=S[i+1];
+ return `<section class="sec" id="sec-${s.id}"><div class="shead"><div><h2>${s.t[0]}</h2><p class="en">${s.t[1]}</p></div>${s.time?`<span class="time">${s.time}</span>`:''}${s.qs.length?`<span class="score" data-sec="${s.id}"></span>`:''}</div>${body}
+${s.qs.length?`<div class="exh"><h3>${s.task?'Soal':'Latihan'} (${s.qs.length})</h3><span class="en">${s.task?'Questions':'Exercises'} (${s.qs.length})</span></div>`:''}${qs}
+<div class="navb">${prev?`<button type="button" class="nx" style="background:var(--blue)" data-go="${prev.id}">← ${prev.t[0]}<small>${prev.t[1]}</small></button>`:'<span></span>'}${next?`<button type="button" class="nx" data-go="${next.id}">${next.t[0]} →<small>${next.t[1]}</small></button>`:''}</div></section>`}).join('');
+S.forEach(s=>updScore(s.id));
+math(document.body);
+function show(id){if(!S.some(s=>s.id===id))id=S[0].id;document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id==='sec-'+id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));}
+show(location.hash.slice(1));
+addEventListener('hashchange',()=>{show(location.hash.slice(1));scrollTo({top:0})});
+
+/* ---------- interactions ---------- */
+let sel=null,dragChip=null,dragLi=null;
+const clearMarks=q=>{q.querySelectorAll('.ok,.no').forEach(e=>{if(!e.classList.contains('fb'))e.classList.remove('ok','no')});const f=q.querySelector('.fb');f.className='fb'};
+function place(c,z){const q=z.closest('.q');if(!q||c.closest('.q')!==q)return;if(z.classList.contains('slot')){const ex=z.querySelector('.chip');if(ex&&ex!==c)q.querySelector('.pool').appendChild(ex)}z.appendChild(c);c.classList.remove('sel');sel=null;clearMarks(q)}
+document.addEventListener('click',e=>{const t=e.target;
+ const go=t.closest('[data-go]');if(go){location.hash=go.dataset.go;return}
+ if(t.closest('#openRules')){document.getElementById('rules').classList.add('on');document.getElementById('closeRules').focus();return}
+ if(t.closest('#closeRules')||t.id==='rules'){document.getElementById('rules').classList.remove('on');return}
+ const qEl=t.closest('.q');if(!qEl)return;
+ if(t.closest('.chk')){check(qEl);return}
+ if(t.closest('.rst')){const q=REG[qEl.dataset.k];const d=document.createElement('div');d.innerHTML=build(q);const ne=d.firstElementChild;qEl.replaceWith(ne);math(ne);return}
+ const up=t.closest('.up,.dn');if(up){const li=up.closest('li');if(up.classList.contains('up')&&li.previousElementSibling)li.parentNode.insertBefore(li,li.previousElementSibling);else if(up.classList.contains('dn')&&li.nextElementSibling)li.parentNode.insertBefore(li.nextElementSibling,li);clearMarks(qEl);return}
+ const c=t.closest('.chip');if(c){if(sel===c){c.classList.remove('sel');sel=null}else{if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')}return}
+ const z=t.closest('.zone');if(z&&sel)place(sel,z);
 });
-main.addEventListener('input',ev=>{const t=ev.target.closest('textarea');if(!t)return;st.ans[st.lv]['e'+t.dataset.e.split('-e')[1]]=t.value;save()});
-document.getElementById('rs').addEventListener('click',()=>{st.ans[st.lv]={};save();render();window.scrollTo({top:0})});
-const nl=document.getElementById('nl');
-const drawNL=()=>{const W=nl.clientWidth,H=nl.clientHeight,n=W<520?10:20,lo=-n/2,step=(W-40)/n,y=H/2;let s=`<line x1="10" x2="${W-10}" y1="${y}" y2="${y}" stroke="var(--blue)" stroke-width="2"/><path d="M${W-10} ${y}l-9 -5v10z M10 ${y}l9 -5v10z" fill="var(--blue)"/>`;
-  for(let k=0;k<=n;k++){const x=20+k*step,v=lo+k;s+=`<line x1="${x}" x2="${x}" y1="${y-6}" y2="${y+6}" stroke="var(--blue)" stroke-width="${v===0?2.5:1.5}"/><text x="${x}" y="${y+24}" text-anchor="middle" font-size="13" fill="${v<0?'var(--red)':'var(--mut)'}" font-family="Lexend,sans-serif">${v<0?'−'+(-v):v}</text>`}
-  const x1=20+(-3-lo)*step,x2=20+(1-lo)*step;s+=`<path d="M${x2} ${y-8}Q${(x1+x2)/2} ${y-34} ${x1} ${y-8}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x1}" cy="${y}" r="5" fill="var(--red)"/>`;nl.innerHTML=s};
-const ro=new ResizeObserver(drawNL);ro.observe(nl);
-render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('rules').classList.remove('on');const c=e.target.closest&&e.target.closest('.chip');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+document.addEventListener('input',e=>{const q=e.target.closest('.q');if(q){e.target.classList&&e.target.classList.remove('good','badi');q.querySelector('.fb').className='fb'}});
+document.addEventListener('change',e=>{const q=e.target.closest('.q');if(q)q.querySelector('.fb').className='fb'});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip');const li=e.target.closest&&e.target.closest('.sortl li');if(c){dragChip=c;e.dataTransfer.setData('text/plain','c')}else if(li){dragLi=li;li.classList.add('drag');e.dataTransfer.setData('text/plain','l')}});
+document.addEventListener('dragend',()=>{if(dragLi)dragLi.classList.remove('drag');dragChip=dragLi=null;document.querySelectorAll('.zone.over').forEach(z=>z.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.zone');if(dragChip&&z){e.preventDefault();z.classList.add('over')}
+ const li=e.target.closest&&e.target.closest('.sortl li');if(dragLi&&li&&li!==dragLi&&li.parentNode===dragLi.parentNode){e.preventDefault();const r=li.getBoundingClientRect();li.parentNode.insertBefore(dragLi,e.clientY>r.top+r.height/2?li.nextSibling:li);clearMarks(li.closest('.q'))}else if(dragLi&&e.target.closest&&e.target.closest('.sortl'))e.preventDefault()});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.zone');if(z)z.classList.remove('over')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.zone');if(dragChip&&z){e.preventDefault();z.classList.remove('over');place(dragChip,z)}else if(dragLi)e.preventDefault()});
 }
 </script>
 </body>
