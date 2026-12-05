@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sifat-sifat dan Operasi Aljabar</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: a friendly, clear math tutor at the whiteboard; calm, encouraging.
+   IDEA: a squared-paper exercise book with highlighter marks and algebra tiles.
+   PICTURE: algebra tiles, number line, area model, labelled expressions drawn per section.
+   COLOUR and TYPE: ink blue + highlighter yellow + coral accent on paper white; Lexend headings, Atkinson Hyperlegible body.
+   LAYOUT: header band, 1:3 grid (sticky nav : lesson), one section at a time. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fb,#0f121b);--card:light-dark(#ffffff,#171b27);--ink:light-dark(#1a1d2b,#e9ebf3);--mut:light-dark(#5b6175,#9ea5bb);--line:light-dark(#e2e4ee,#2a3044);--blue:light-dark(#2747d6,#93a6ff);--blue2:light-dark(#e8ecff,#1e2747);--org:light-dark(#e8562a,#ff8b65);--org2:light-dark(#fff0ea,#3a2119);--yel:light-dark(#ffe58a,#5c4c12);--ok:light-dark(#15834f,#4fd28f);--ok2:light-dark(#e4f6ec,#123526);--bad:light-dark(#c62f2f,#ff8080);--bad2:light-dark(#fde8e8,#3e1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+.en{display:block;font-size:.86em;font-style:italic;color:var(--mut);font-weight:400;font-family:"Atkinson Hyperlegible",sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;flex:none}
+.top .b1{font-family:Lexend;font-weight:700;font-size:20px;letter-spacing:.01em}
+.top .b2{font-size:15px;opacity:.95}.top .b2 i{display:block;opacity:.85}
+.rbtn{background:#fff;color:#1d2f9c;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-family:Lexend;font-weight:700;display:flex;gap:8px;align-items:center}
+.rbtn small{font-weight:500;font-style:italic;opacity:.75}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="12" fill="#fff"/><rect x="9" y="10" width="34" height="9" rx="2" fill="#2747d6"/><rect x="9" y="23" width="9" height="9" rx="2" fill="#ffd23f"/><rect x="21" y="23" width="9" height="9" rx="2" fill="#ffd23f"/><rect x="33" y="23" width="9" height="9" rx="2" fill="#e8562a"/><rect x="9" y="36" width="34" height="7" rx="2" fill="#2747d6" opacity=".55"/></svg>
+    <div>
+      <div class="b1">Math Tutoring by Deni</div>
+      <div class="b2">Topik: Sifat-sifat dan Operasi Aljabar<i>Topic: Properties and Operations of Algebra</i></div>
+    </div>
+  </div>
+  <button class="rbtn" id="openRules" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zM14 3v5h5M9 12h8v2H9zm0 4h8v2H9z"/></svg>
+    Class rules
+  </button>
+</header>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,14,30,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox ol{padding-left:0;list-style:none;margin:14px 0 18px;display:grid;gap:12px}
+.mbox li{display:flex;gap:12px;align-items:flex-start;background:var(--blue2);border-radius:12px;padding:12px 14px}
+.mbox li svg{flex:none;margin-top:3px}
+.mbtn{background:var(--blue);color:#fff;border:0;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:700}
+</style>
+<div class="modal" id="rules" hidden role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="mbox">
+    <h3 id="rt">Aturan Kelas<span class="en">Class Rules</span></h3>
+    <ol>
+      <li><svg width="24" height="24" viewBox="0 0 24 24"><path fill="var(--blue)" d="M4 4h16v11H8l-4 4zM7 8h10v2H7zm0 3h7v2H7z"/></svg><div>Berbicara secara bergantian.<span class="en">Speak in turns.</span></div></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24"><path fill="var(--blue)" d="M11 2a2 2 0 0 1 2 2v6h1V5a2 2 0 0 1 4 0v9a8 8 0 0 1-8 8 7 7 0 0 1-6-4l-2-5a2 2 0 0 1 3.6-1.6L7 13V6a2 2 0 0 1 2-2v6h1V4a1 1 0 0 1 1-2z"/></svg><div>Meminta izin jika ingin meninggalkan kelas.<span class="en">Ask for permission if you want to leave the class.</span></div></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24"><path fill="var(--blue)" d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11z"/></svg><div>Menyalakan microphone dan camera jika diperlukan.<span class="en">Turn on your microphone and camera when needed.</span></div></li>
+    </ol>
+    <button class="mbtn" id="closeRules" type="button">Tutup <i style="font-weight:400">· Close</i></button>
+  </div>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;max-width:1360px;margin:0 auto;padding:24px max(3vw,14px) 60px}
+nav.side{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;max-height:calc(100vh - 32px);overflow:auto}
+nav.side a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;min-height:44px}
+nav.side a:hover{background:var(--blue2)}
+nav.side a.on{background:var(--blue);color:#fff}nav.side a.on .en,nav.side a.on .tm{color:#dfe5ff}
+nav.side .tm{font-size:12px;color:var(--mut);display:block;font-variant-numeric:tabular-nums}
+nav.side .en{font-size:12.5px}
+nav.side .grp{font-family:Lexend;font-size:13px;color:var(--mut);margin:12px 10px 4px}
+nav.side .dot{flex:none;width:26px;height:26px;border-radius:8px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-family:Lexend;font-weight:700;font-size:13px}
+nav.side a.on .dot{background:#fff;color:var(--blue)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.side{position:static;display:flex;overflow-x:auto;gap:6px;max-height:none;padding:8px}nav.side a{flex:none;width:200px}nav.side .grp{display:none}}
+</style>
+<div class="wrap">
+<nav class="side" aria-label="Bagian pelajaran">
+  <div class="grp">Alur Kelas · Lesson flow</div>
+  <a href="#warmup"><span class="dot">1</span><span>Spiral Review Warm-up<span class="tm">00:00–00:10</span><span class="en">Pemanasan</span></span></a>
+  <a href="#intro"><span class="dot">2</span><span>Introduction &amp; Real-World Connection<span class="tm">00:10–00:15</span><span class="en">Pengenalan &amp; Kaitan Kehidupan Nyata</span></span></a>
+  <a href="#review"><span class="dot">3</span><span>Review of Prior Knowledge<span class="tm">00:15–00:20</span><span class="en">Mengulas Pengetahuan Awal</span></span></a>
+  <a href="#problem"><span class="dot">4</span><span>Problem Introduction<span class="tm">00:20–00:25</span><span class="en">Pengenalan Masalah</span></span></a>
+  <a href="#guided"><span class="dot">5</span><span>Guided Practice<span class="tm">00:25–00:40</span><span class="en">Latihan Terbimbing</span></span></a>
+  <a href="#independent"><span class="dot">6</span><span>Independent Practice<span class="tm">00:40–00:55</span><span class="en">Latihan Mandiri</span></span></a>
+  <a href="#consolidation"><span class="dot">7</span><span>Consolidation &amp; Reflection<span class="tm">00:55–01:00</span><span class="en">Konsolidasi &amp; Refleksi</span></span></a>
+  <div class="grp">Tugas · Tasks</div>
+  <a href="#task1"><span class="dot">T1</span><span>Task 1<span class="en">Unsur Bentuk Aljabar · Parts of Expressions</span></span></a>
+  <a href="#task2"><span class="dot">T2</span><span>Task 2<span class="en">Sifat Operasi &amp; Suku Sejenis · Properties &amp; Like Terms</span></span></a>
+  <a href="#task3"><span class="dot">T3</span><span>Task 3<span class="en">Penjumlahan &amp; Pengurangan · Addition &amp; Subtraction</span></span></a>
+  <a href="#task4"><span class="dot">T4</span><span>Task 4<span class="en">Perkalian &amp; Pembagian · Multiplication &amp; Division</span></span></a>
+  <a href="#task5"><span class="dot">T5</span><span>Task 5<span class="en">Substitusi &amp; Soal Cerita · Substitution &amp; Word Problems</span></span></a>
+</nav>
+
+<style>
+main{display:block}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,36px)}
+.shead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:18px}
+.shead h2{font-size:clamp(24px,3.2vw,34px);margin:0}.shead h2 .en{font-size:clamp(15px,1.8vw,19px);margin-top:4px}
+.time{background:var(--yel);color:var(--ink);font-family:Lexend;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.sc{font-size:14px;font-family:Lexend;color:var(--blue);background:var(--blue2);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.sc:empty{display:none}
+.sec h3{font-size:21px;margin-top:28px;color:var(--blue)}
+.sec h4{font-size:17px;margin-top:18px}
+.sec p{margin:.5em 0 .8em;max-width:78ch}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;background:var(--blue2);border-left:0}
+.box.o{background:var(--org2)}.box.y{background:color-mix(in srgb,var(--yel) 45%,var(--card))}
+.box h4{margin-top:0}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0;background:var(--card)}
+.ex .lbl{font-family:Lexend;font-weight:700;color:var(--org);font-size:15px}
+.steps{margin:8px 0;padding-left:1.3em}.steps li{margin:6px 0}
+.mark{background:var(--yel);padding:0 4px;border-radius:4px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--blue2);font-family:Lexend;font-size:15px}
+.scroll{overflow-x:auto}
+.fig{display:block;width:100%;height:auto;margin:10px 0}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.pn a{background:var(--blue);color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;min-height:44px;font-family:Lexend;font-size:15px;display:flex;align-items:center}
+.pn a.ghost{background:var(--blue2);color:var(--blue)}
+details.recap{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:12px 0;background:var(--blue2)}
+details.recap>summary{cursor:pointer;font-family:Lexend;font-weight:700;padding:10px 0;min-height:44px}
+</style>
+<main id="main">
+
+<!-- ================= 1 WARM-UP ================= -->
+<section class="sec" id="warmup">
+<div class="shead"><h2>Spiral Review Warm-up<span class="en">Pemanasan: Bilangan Bulat &amp; Sifat Operasi · Integers &amp; Properties of Operations</span></h2><span class="time">00:00–00:10</span></div>
+
+<p>Aljabar memakai aturan yang sama dengan bilangan bulat. Jadi, sebelum belajar aljabar, kita segarkan dulu aturan tanda, urutan operasi, dan sifat-sifat operasi bilangan.<span class="en">Algebra uses the same rules as integers. So before learning algebra, let's refresh the sign rules, the order of operations, and the properties of number operations.</span></p>
+
+<h3>A. Aturan Tanda<span class="en">A. Sign Rules</span></h3>
+<div class="g2">
+<div class="box"><h4>Penjumlahan &amp; Pengurangan<span class="en">Addition &amp; Subtraction</span></h4>
+<ul class="steps">
+<li>Tanda sama: jumlahkan, tanda tetap. \((-4)+(-6)=-10\)<span class="en">Same signs: add, keep the sign.</span></li>
+<li>Tanda beda: kurangkan nilai mutlak, tanda mengikuti bilangan yang nilai mutlaknya lebih besar. \(-9+15=6\)<span class="en">Different signs: subtract the absolute values; the sign follows the number with the larger absolute value.</span></li>
+<li>Mengurangi = menjumlah lawannya. \(a-(-b)=a+b\)<span class="en">Subtracting = adding the opposite.</span></li>
+</ul></div>
+<div class="box o"><h4>Perkalian &amp; Pembagian<span class="en">Multiplication &amp; Division</span></h4>
+$$\begin{array}{l}(+)\times(+)=(+)\\(-)\times(-)=(+)\\(+)\times(-)=(-)\\(-)\times(+)=(-)\end{array}$$
+<p>Aturan yang sama berlaku untuk pembagian.<span class="en">The same rules apply to division.</span></p></div>
+</div>
+
+<svg class="fig" viewBox="0 0 640 120" role="img" aria-label="Garis bilangan: dari −9 melompat 15 ke kanan sampai 6">
+  <line x1="15" y1="80" x2="625" y2="80" stroke="currentColor" stroke-width="2"/>
+  <g font-size="13" text-anchor="middle" fill="currentColor">
+    <g id="tk"></g>
+  </g>
+  <path d="M50 76 Q275 -10 500 76" fill="none" stroke="#e8562a" stroke-width="3" stroke-dasharray="7 5"/>
+  <polygon points="500,78 490,64 504,66" fill="#e8562a"/>
+  <circle cx="50" cy="80" r="7" fill="#2747d6"/><circle cx="500" cy="80" r="7" fill="#e8562a"/>
+  <text x="275" y="22" text-anchor="middle" font-size="15" fill="#e8562a" font-weight="700">+15</text>
+</svg>
+<p style="text-align:center;color:var(--mut);font-size:15px;margin-top:-6px">Garis bilangan untuk \(-9+15=6\): mulai di \(-9\), melangkah 15 satuan ke kanan.<span class="en">Number line for \(-9+15=6\): start at \(-9\), move 15 units to the right.</span></p>
+
+<h3>B. Urutan Operasi<span class="en">B. Order of Operations</span></h3>
+<p>Kerjakan dengan urutan: <span class="mark">(1) tanda kurung → (2) pangkat → (3) perkalian &amp; pembagian dari kiri → (4) penjumlahan &amp; pengurangan dari kiri</span>.<span class="en">Work in this order: (1) brackets → (2) powers → (3) multiplication &amp; division from the left → (4) addition &amp; subtraction from the left.</span></p>
+
+<h3>C. Sifat-sifat Operasi Bilangan<span class="en">C. Properties of Number Operations</span></h3>
+<div class="scroll"><table class="tbl">
+<tr><th>Sifat<span class="en">Property</span></th><th>Rumus<span class="en">Formula</span></th><th>Contoh<span class="en">Example</span></th></tr>
+<tr><td>Komutatif (tukar)<span class="en">Commutative (swap)</span></td><td>\(a+b=b+a\)<br>\(a\times b=b\times a\)</td><td>\(3+8=8+3\)<br>\(4\times7=7\times4\)</td></tr>
+<tr><td>Asosiatif (kelompok)<span class="en">Associative (group)</span></td><td>\((a+b)+c=a+(b+c)\)<br>\((a\times b)\times c=a\times(b\times c)\)</td><td>\((2\times5)\times4=2\times(5\times4)\)</td></tr>
+<tr><td>Distributif (sebar)<span class="en">Distributive (spread)</span></td><td>\(a(b+c)=ab+ac\)<br>\(a(b-c)=ab-ac\)</td><td>\(7(10+2)=70+14\)</td></tr>
+</table></div>
+
+<h3>Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+<div class="ex"><span class="lbl">Contoh 1 · Example 1</span>
+<p>Hitung \(-7+12\).<span class="en">Compute \(-7+12\).</span></p>
+<ol class="steps"><li>Tanda berbeda → kurangkan nilai mutlak: \(12-7=5\).<span class="en">Different signs → subtract the absolute values: \(12-7=5\).</span></li>
+<li>Nilai mutlak terbesar adalah 12 (positif), jadi hasilnya positif: \(-7+12=5\).<span class="en">The larger absolute value is 12 (positive), so the result is positive.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2</span>
+<p>Hitung \(5-(-6)\) dan \((-3)\times(-4)\).<span class="en">Compute \(5-(-6)\) and \((-3)\times(-4)\).</span></p>
+<ol class="steps"><li>\(5-(-6)=5+6=11\) (mengurangi negatif sama dengan menambah positif).<span class="en">Subtracting a negative equals adding a positive.</span></li>
+<li>\((-3)\times(-4)=12\) karena negatif × negatif = positif.<span class="en">Because negative × negative = positive.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 3 · Example 3 (Distributif · Distributive)</span>
+<p>Hitung \(4\times(25+3)\) dengan sifat distributif.<span class="en">Compute \(4\times(25+3)\) using the distributive property.</span></p>
+$$4\times(25+3)=4\times25+4\times3=100+12=112$$</div>
+<div class="ex"><span class="lbl">Contoh 4 · Example 4 (Urutan operasi · Order of operations)</span>
+<p>Hitung \(18-3\times(2-5)\).<span class="en">Compute \(18-3\times(2-5)\).</span></p>
+<ol class="steps"><li>Kurung dulu: \(2-5=-3\).<span class="en">Brackets first.</span></li>
+<li>Perkalian: \(3\times(-3)=-9\).<span class="en">Then multiplication.</span></li>
+<li>Pengurangan: \(18-(-9)=18+9=27\).<span class="en">Then subtraction.</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+
+<div class="q" data-t="mc">
+<div class="qt">Hasil dari \(-9+15\) adalah ….<span class="en">The result of \(-9+15\) is ….</span></div>
+<ul class="o"><li data-c>\(6\)</li><li>\(-6\)</li><li>\(24\)</li><li>\(-24\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Tandanya berbeda, maka kurangkan nilai mutlaknya: \(15-9=6\).<span class="en">The signs are different, so subtract the absolute values: \(15-9=6\).</span></li>
+<li>Nilai mutlak terbesar 15 bertanda positif, jadi \(-9+15=6\).<span class="en">The larger absolute value, 15, is positive, so \(-9+15=6\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="tf">
+<div class="qt">Tentukan Benar atau Salah untuk setiap pernyataan.<span class="en">Decide True or False for each statement.</span></div>
+<ul class="tf"><li data-c="1">\((-5)\times(-6)=30\)</li><li data-c="0">\(-8-(-3)=-11\)</li><li data-c="1">\(7+(-10)=-3\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\((-5)\times(-6)=30\) → <b>Benar</b>, negatif × negatif = positif.<span class="en">True: negative × negative = positive.</span></li>
+<li>\(-8-(-3)=-8+3=-5\), bukan \(-11\) → <b>Salah</b>.<span class="en">False: the result is \(-5\), not \(-11\).</span></li>
+<li>\(7+(-10)=7-10=-3\) → <b>Benar</b>.<span class="en">True.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Lengkapi dengan sifat distributif.<span class="en">Complete using the distributive property.</span></div>
+<div class="fl">\(6\times(10+4)=6\times10+6\times\) <input class="bl" data-a="4"> \(=\) <input class="bl" data-a="84"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Sifat distributif: \(a(b+c)=ab+ac\), sehingga \(6\times(10+4)=6\times10+6\times4\).<span class="en">Distributive property: \(a(b+c)=ab+ac\), so \(6\times(10+4)=6\times10+6\times4\).</span></li>
+<li>\(6\times10+6\times4=60+24=84\).<span class="en">Then add the products.</span></li>
+<li>Jawaban: kotak pertama \(4\), kotak kedua \(84\).<span class="en">Answer: first box \(4\), second box \(84\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="pair">
+<div class="qt">Pasangkan setiap persamaan dengan sifat yang digunakan. Klik satu kartu di kiri, lalu satu kartu di kanan.<span class="en">Match each equation with the property used. Click a card on the left, then a card on the right.</span></div>
+<ul class="p">
+<li><span>\(3+8=8+3\)</span><span>Komutatif<span class="en">Commutative</span></span></li>
+<li><span>\((2\times5)\times4=2\times(5\times4)\)</span><span>Asosiatif<span class="en">Associative</span></span></li>
+<li><span>\(7(10+2)=70+14\)</span><span>Distributif<span class="en">Distributive</span></span></li>
+</ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(3+8=8+3\): urutan bilangan ditukar → <b>Komutatif</b>.<span class="en">The order is swapped → Commutative.</span></li>
+<li>\((2\times5)\times4=2\times(5\times4)\): pengelompokan (letak kurung) berubah → <b>Asosiatif</b>.<span class="en">The grouping (bracket position) changes → Associative.</span></li>
+<li>\(7(10+2)=70+14\): pengali 7 disebar ke setiap suku dalam kurung → <b>Distributif</b>.<span class="en">The factor 7 is spread to each term in the bracket → Distributive.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Hitung hasil dari \(20-4\times(3-5)\).<span class="en">Compute \(20-4\times(3-5)\).</span></div>
+<div class="fl">\(20-4\times(3-5)=\) <input class="bl" data-a="28"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Kurung: \(3-5=-2\).<span class="en">Brackets first: \(3-5=-2\).</span></li>
+<li>Perkalian: \(4\times(-2)=-8\).<span class="en">Multiplication: \(4\times(-2)=-8\).</span></li>
+<li>Pengurangan: \(20-(-8)=20+8=28\).<span class="en">Subtraction: \(20-(-8)=20+8=28\).</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 2 INTRO ================= -->
+<section class="sec" id="intro" hidden>
+<div class="shead"><h2>Introduction &amp; Real-World Connection<span class="en">Pengenalan &amp; Kaitan dengan Kehidupan Nyata</span></h2><span class="time">00:10–00:15</span></div>
+
+<p>Di toko alat tulis, Rina membeli 3 buku dan 2 pensil. Ia lupa harganya. Bagaimana menuliskan total belanjanya? Kita bisa memakai <b>huruf</b> untuk mewakili nilai yang belum diketahui. Huruf seperti ini disebut <b>variabel</b>.<span class="en">At a stationery shop, Rina buys 3 books and 2 pencils. She forgot the prices. How can we write her total? We can use <b>letters</b> to stand for unknown values. Such letters are called <b>variables</b>.</span></p>
+
+<svg class="fig" viewBox="0 0 640 190" role="img" aria-label="Tiga buku berlabel b dan dua pensil berlabel p">
+  <defs>
+    <g id="book"><rect x="0" y="0" width="62" height="84" rx="6" fill="#2747d6"/><rect x="0" y="0" width="12" height="84" rx="4" fill="#1a2f99"/><rect x="20" y="16" width="32" height="8" rx="3" fill="#fff" opacity=".85"/><circle cx="50" cy="74" r="15" fill="#ffd23f"/><text x="50" y="80" font-size="17" text-anchor="middle" font-style="italic" font-weight="700" fill="#1a1d2b">b</text></g>
+    <g id="pen"><rect x="0" y="0" width="16" height="110" rx="3" fill="#e8562a"/><polygon points="0,110 16,110 8,134" fill="#f3c58f"/><polygon points="5,126 11,126 8,134" fill="#1a1d2b"/><rect x="0" y="0" width="16" height="12" fill="#f08aa0"/><circle cx="8" cy="60" r="14" fill="#ffd23f"/><text x="8" y="66" font-size="17" text-anchor="middle" font-style="italic" font-weight="700" fill="#1a1d2b">p</text></g>
+  </defs>
+  <ellipse cx="320" cy="172" rx="300" ry="10" fill="currentColor" opacity=".08"/>
+  <use href="#book" x="40" y="70"/><use href="#book" x="115" y="70"/><use href="#book" x="190" y="70"/>
+  <text x="300" y="125" font-size="36" fill="currentColor" font-weight="700">+</text>
+  <g transform="rotate(-8 380 100)"><use href="#pen" x="370" y="30"/></g><g transform="rotate(6 430 100)"><use href="#pen" x="420" y="30"/></g>
+  <text x="530" y="122" font-size="28" fill="currentColor" font-weight="700">= ?</text>
+</svg>
+<div class="box y" style="text-align:center">Total belanja · Total cost: $$3b+2p$$
+<span class="en" style="text-align:center">\(b\) = harga 1 buku (price of 1 book), \(p\) = harga 1 pensil (price of 1 pencil)</span></div>
+<p>Jika \(b=5.000\) dan \(p=2.000\), maka totalnya: \(3(5.000)+2(2.000)=15.000+4.000=19.000\) rupiah. Proses mengganti variabel dengan bilangan disebut <b>substitusi</b>.<span class="en">If \(b=5{,}000\) and \(p=2{,}000\), the total is \(19{,}000\) rupiah. Replacing a variable with a number is called <b>substitution</b>.</span></p>
+
+<h3>Menerjemahkan Kalimat ke Bentuk Aljabar<span class="en">Translating Sentences into Algebraic Expressions</span></h3>
+<div class="scroll"><table class="tbl">
+<tr><th>Kata kunci<span class="en">Key words</span></th><th>Operasi<span class="en">Operation</span></th><th>Contoh (bilangan \(n\))<span class="en">Example (number \(n\))</span></th></tr>
+<tr><td>lebih dari, jumlah, ditambah<span class="en">more than, sum, plus</span></td><td>\(+\)</td><td>5 lebih dari n → \(n+5\)<span class="en">5 more than n</span></td></tr>
+<tr><td>kurang dari, selisih, dikurangi<span class="en">less than, difference, minus</span></td><td>\(-\)</td><td>5 kurang dari n → \(n-5\)<span class="en">5 less than n (not \(5-n\)!)</span></td></tr>
+<tr><td>kali, hasil kali, dua kali lipat<span class="en">times, product, twice</span></td><td>\(\times\)</td><td>dua kali n → \(2n\)<span class="en">twice n</span></td></tr>
+<tr><td>dibagi, dibagi rata<span class="en">divided by, shared equally</span></td><td>\(\div\)</td><td>n dibagi 4 → \(\dfrac{n}{4}\)<span class="en">n divided by 4</span></td></tr>
+</table></div>
+<div class="box o"><b>Ingat!</b> Dalam aljabar, tanda kali biasanya tidak ditulis: \(3\times b=3b\), \(a\times b=ab\). Angka ditulis di depan huruf.<span class="en"><b>Remember!</b> In algebra the multiplication sign is usually omitted: \(3\times b=3b\), \(a\times b=ab\). The number is written before the letter.</span></div>
+
+<h3>Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+<div class="ex"><span class="lbl">Contoh 1 · Example 1</span>
+<p>Umur Adi \(x\) tahun. Kakaknya 4 tahun lebih tua. Tulis umur kakak dan jumlah umur mereka.<span class="en">Adi is \(x\) years old. His sister is 4 years older. Write the sister's age and the sum of their ages.</span></p>
+<ol class="steps"><li>"4 tahun lebih tua" → tambah 4: umur kakak \(=x+4\).<span class="en">"4 years older" → add 4: sister's age \(=x+4\).</span></li>
+<li>Jumlah umur: \(x+(x+4)=2x+4\).<span class="en">Sum of ages: \(x+(x+4)=2x+4\).</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2</span>
+<p>Tulis keliling persegi panjang dengan panjang \(p\) dan lebar \(l\).<span class="en">Write the perimeter of a rectangle with length \(p\) and width \(l\).</span></p>
+<ol class="steps"><li>Keliling = jumlah semua sisi: \(p+l+p+l\).<span class="en">Perimeter = sum of all sides.</span></li>
+<li>Kelompokkan: \(2p+2l\), atau dengan distributif \(2(p+l)\). Ketiga bentuk ini <b>setara</b>.<span class="en">Group: \(2p+2l\), or with the distributive property \(2(p+l)\). All three forms are <b>equivalent</b>.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 3 · Example 3</span>
+<p>Harga 1 kg gula \(g\) rupiah. Ibu membeli 3 kg gula dan membayar dengan uang 50.000. Tulis uang kembaliannya.<span class="en">1 kg of sugar costs \(g\) rupiah. Mother buys 3 kg and pays with 50,000. Write her change.</span></p>
+<ol class="steps"><li>Harga 3 kg: \(3g\).<span class="en">Cost of 3 kg: \(3g\).</span></li>
+<li>Kembalian = uang dibayar − harga: \(50.000-3g\).<span class="en">Change = money paid − cost: \(50{,}000-3g\).</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+<div class="q" data-t="mc">
+<div class="qt">Harga 1 apel adalah \(a\) rupiah. Bentuk aljabar untuk harga 4 apel adalah ….<span class="en">One apple costs \(a\) rupiah. The algebraic expression for the price of 4 apples is ….</span></div>
+<ul class="o"><li data-c>\(4a\)</li><li>\(a+4\)</li><li>\(\dfrac{a}{4}\)</li><li>\(a^4\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>4 apel berarti harga 1 apel dikali 4: \(4\times a=4a\).<span class="en">4 apples means the price of one apple times 4: \(4\times a=4a\).</span></li>
+<li>\(a+4\) berarti "4 lebih dari a", dan \(a^4=a\times a\times a\times a\), keduanya bukan harga 4 apel.<span class="en">\(a+4\) means "4 more than a", and \(a^4=a\times a\times a\times a\); neither is the price of 4 apples.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Umur Budi \(n\) tahun. Umur ayahnya 3 kali umur Budi ditambah 5 tahun. Tulis umur ayah dalam bentuk aljabar.<span class="en">Budi is \(n\) years old. His father's age is 3 times Budi's age plus 5 years. Write the father's age as an algebraic expression.</span></div>
+<div class="fl">Umur ayah · Father's age \(=\) <input class="bl w" data-a="3n+5"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>"3 kali umur Budi" → \(3\times n=3n\).<span class="en">"3 times Budi's age" → \(3n\).</span></li>
+<li>"ditambah 5" → \(3n+5\).<span class="en">"plus 5" → \(3n+5\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="drag">
+<div class="qt">Seret (atau klik lalu klik kotak) setiap kata kunci ke operasi yang tepat.<span class="en">Drag (or click, then click a box) each key word to the correct operation.</span></div>
+<div class="cats"><div>\(+\)</div><div>\(-\)</div><div>\(\times\)</div><div>\(\div\)</div></div>
+<ul class="d">
+<li data-k="0">lebih dari<span class="en">more than</span></li><li data-k="0">jumlah dari<span class="en">sum of</span></li>
+<li data-k="1">selisih<span class="en">difference</span></li><li data-k="1">kurang dari<span class="en">less than</span></li>
+<li data-k="2">hasil kali<span class="en">product</span></li><li data-k="2">dua kali lipat<span class="en">twice</span></li>
+<li data-k="3">dibagi<span class="en">divided by</span></li><li data-k="3">dibagi rata<span class="en">shared equally</span></li>
+</ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(+\): "lebih dari", "jumlah dari".<span class="en">\(+\): "more than", "sum of".</span></li>
+<li>\(-\): "selisih", "kurang dari".<span class="en">\(-\): "difference", "less than".</span></li>
+<li>\(\times\): "hasil kali", "dua kali lipat" (dua kali lipat \(n\) = \(2n\)).<span class="en">\(\times\): "product", "twice" (twice \(n\) = \(2n\)).</span></li>
+<li>\(\div\): "dibagi", "dibagi rata".<span class="en">\(\div\): "divided by", "shared equally".</span></li></ol></details>
+</div>
+
+<div class="q" data-t="cb">
+<div class="qt">Pilih <b>semua</b> bentuk yang menyatakan keliling persegi panjang dengan panjang \(p\) dan lebar \(l\).<span class="en">Choose <b>all</b> expressions that give the perimeter of a rectangle with length \(p\) and width \(l\).</span></div>
+<ul class="o"><li data-c>\(2p+2l\)</li><li data-c>\(2(p+l)\)</li><li data-c>\(p+l+p+l\)</li><li>\(pl\)</li><li>\(2pl\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Keliling = jumlah keempat sisi: \(p+l+p+l\).<span class="en">Perimeter = sum of the four sides: \(p+l+p+l\).</span></li>
+<li>Kumpulkan suku sejenis: \(2p+2l\). Dengan distributif: \(2p+2l=2(p+l)\).<span class="en">Collect like terms: \(2p+2l\). By the distributive property: \(2(p+l)\).</span></li>
+<li>\(pl\) adalah <b>luas</b>, dan \(2pl\) bukan keliling.<span class="en">\(pl\) is the <b>area</b>, and \(2pl\) is not the perimeter.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Rina membeli 3 buku dan 2 pensil, totalnya \(3b+2p\). Jika \(b=6.000\) dan \(p=2.500\), berapa rupiah totalnya?<span class="en">Rina buys 3 books and 2 pencils; the total is \(3b+2p\). If \(b=6{,}000\) and \(p=2{,}500\), how many rupiah is the total?</span></div>
+<div class="fl">Total \(=\) Rp <input class="bl w" data-a="23000|23.000|23,000"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Substitusi: \(3b+2p=3(6.000)+2(2.500)\).<span class="en">Substitute the values.</span></li>
+<li>\(3\times6.000=18.000\) dan \(2\times2.500=5.000\).<span class="en">\(3\times6{,}000=18{,}000\) and \(2\times2{,}500=5{,}000\).</span></li>
+<li>\(18.000+5.000=23.000\). Total Rp23.000.<span class="en">The total is Rp23,000.</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 3 REVIEW ================= -->
+<section class="sec" id="review" hidden>
+<div class="shead"><h2>Review of Prior Knowledge<span class="en">Mengulas Pengetahuan Awal: Unsur-unsur Bentuk Aljabar · Parts of an Algebraic Expression</span></h2><span class="time">00:15–00:20</span></div>
+
+<p>Setiap bentuk aljabar tersusun dari beberapa bagian. Perhatikan bentuk berikut.<span class="en">Every algebraic expression is made of several parts. Look at the expression below.</span></p>
+<style>
+.anat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.anat .t{border:2px solid var(--blue);border-radius:14px;padding:10px 12px;text-align:center;min-width:120px;background:var(--card)}
+.anat .t.k{border-color:var(--org)}
+.anat .big{font-size:24px;margin-bottom:6px}
+.anat .t div.l{font-size:13.5px;line-height:1.35}
+</style>
+<div class="box y" style="text-align:center">$$5x^2-3xy+7y-8$$</div>
+<div class="anat">
+<div class="t"><div class="big">\(5x^2\)</div><div class="l">Koefisien \(5\)<br>Variabel \(x\)<span class="en">Coefficient 5, variable x</span></div></div>
+<div class="t"><div class="big">\(-3xy\)</div><div class="l">Koefisien \(-3\)<br>Variabel \(x,y\)<span class="en">Coefficient −3, variables x, y</span></div></div>
+<div class="t"><div class="big">\(+7y\)</div><div class="l">Koefisien \(7\)<br>Variabel \(y\)<span class="en">Coefficient 7, variable y</span></div></div>
+<div class="t k"><div class="big">\(-8\)</div><div class="l">Konstanta \(-8\)<span class="en">Constant −8</span></div></div>
+</div>
+<div class="scroll"><table class="tbl">
+<tr><th>Istilah<span class="en">Term</span></th><th>Arti<span class="en">Meaning</span></th><th>Pada \(5x^2-3xy+7y-8\)<span class="en">In the expression</span></th></tr>
+<tr><td><b>Variabel</b><span class="en">Variable</span></td><td>Huruf pengganti bilangan yang belum diketahui.<span class="en">A letter standing for an unknown number.</span></td><td>\(x\) dan \(y\)</td></tr>
+<tr><td><b>Koefisien</b><span class="en">Coefficient</span></td><td>Bilangan (beserta tandanya) di depan variabel.<span class="en">The number (with its sign) in front of a variable.</span></td><td>\(5,\ -3,\ 7\)</td></tr>
+<tr><td><b>Konstanta</b><span class="en">Constant</span></td><td>Suku berupa bilangan saja, tanpa variabel.<span class="en">A term that is only a number, with no variable.</span></td><td>\(-8\)</td></tr>
+<tr><td><b>Suku</b><span class="en">Term</span></td><td>Bagian yang dipisahkan oleh tanda \(+\) atau \(-\).<span class="en">Parts separated by \(+\) or \(-\) signs.</span></td><td>4 suku: \(5x^2,\ -3xy,\ 7y,\ -8\)<span class="en">4 terms</span></td></tr>
+</table></div>
+
+<h3>Suku Sejenis<span class="en">Like Terms</span></h3>
+<p>Suku sejenis adalah suku yang memiliki <span class="mark">variabel yang sama dengan pangkat yang sama</span>. Koefisiennya boleh berbeda.<span class="en">Like terms have <b>the same variables with the same powers</b>. Their coefficients may differ.</span></p>
+<div class="g2">
+<div class="box"><b>Sejenis ✓</b><span class="en">Like terms</span>\(3x\) dan \(-7x\)<br>\(2ab\) dan \(5ba\) (karena \(ab=ba\))<br>\(4x^2\) dan \(x^2\)</div>
+<div class="box o"><b>Tidak sejenis ✗</b><span class="en">Unlike terms</span>\(2x\) dan \(2x^2\) (pangkat beda · different powers)<br>\(3a\) dan \(3b\) (variabel beda · different variables)<br>\(5\) dan \(5x\)</div>
+</div>
+<div class="box y"><b>Hal penting · Important</b>
+<ul class="steps"><li>Koefisien 1 tidak ditulis: \(x=1x\), dan \(-y=-1y\).<span class="en">A coefficient of 1 is not written: \(x=1x\), \(-y=-1y\).</span></li>
+<li>Tanda di depan suku ikut menjadi milik suku itu: pada \(8x-3\), konstantanya \(-3\).<span class="en">The sign in front of a term belongs to that term: in \(8x-3\), the constant is \(-3\).</span></li>
+<li>Banyak suku: suku satu (\(7m\)), suku dua (\(x+5\)), suku tiga (\(a^2+2a+1\)).<span class="en">Number of terms: monomial (\(7m\)), binomial (\(x+5\)), trinomial (\(a^2+2a+1\)).</span></li></ul></div>
+
+<h3>Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+<div class="ex"><span class="lbl">Contoh 1 · Example 1</span>
+<p>Pada \(-2a^2+a-6\), tentukan koefisien \(a^2\), koefisien \(a\), konstanta, dan banyak suku.<span class="en">In \(-2a^2+a-6\), find the coefficient of \(a^2\), the coefficient of \(a\), the constant, and the number of terms.</span></p>
+<ol class="steps"><li>Pisahkan suku menurut tanda: \(-2a^2\), \(+a\), \(-6\) → 3 suku.<span class="en">Split by signs: 3 terms.</span></li>
+<li>Koefisien \(a^2\) adalah \(-2\); koefisien \(a\) adalah \(1\) (karena \(a=1a\)); konstanta \(-6\).<span class="en">Coefficient of \(a^2\) is \(-2\); coefficient of \(a\) is \(1\); constant \(-6\).</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2</span>
+<p>Manakah yang sejenis dengan \(4pq\): \(-pq\), \(4p\), \(qp\), \(4p^2q\)?<span class="en">Which are like terms with \(4pq\)?</span></p>
+<ol class="steps"><li>Cari suku dengan variabel \(p\) dan \(q\), masing-masing berpangkat 1.<span class="en">Look for terms with \(p\) and \(q\), each to the power 1.</span></li>
+<li>\(-pq\) ✓, \(qp=pq\) ✓; \(4p\) ✗ (tidak ada \(q\)), \(4p^2q\) ✗ (pangkat \(p\) berbeda).<span class="en">\(-pq\) and \(qp\) are like terms; \(4p\) and \(4p^2q\) are not.</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+<div class="q" data-t="mc">
+<div class="qt">Koefisien \(x\) pada bentuk \(4x^2-9x+2\) adalah ….<span class="en">The coefficient of \(x\) in \(4x^2-9x+2\) is ….</span></div>
+<ul class="o"><li data-c>\(-9\)</li><li>\(9\)</li><li>\(4\)</li><li>\(2\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Suku-sukunya: \(4x^2\), \(-9x\), \(2\).<span class="en">The terms are \(4x^2\), \(-9x\), \(2\).</span></li>
+<li>Suku yang memuat \(x\) (pangkat 1) adalah \(-9x\). Tanda minus ikut, jadi koefisiennya \(-9\).<span class="en">The term with \(x\) (power 1) is \(-9x\). The minus sign belongs to it, so the coefficient is \(-9\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Perhatikan bentuk \(3a-2b+5ab-7\).<span class="en">Look at the expression \(3a-2b+5ab-7\).</span></div>
+<div class="fl">Banyak suku · Number of terms: <input class="bl" data-a="4"> &nbsp; Konstanta · Constant: <input class="bl" data-a="-7"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Pisahkan menurut tanda: \(3a\), \(-2b\), \(5ab\), \(-7\) → <b>4 suku</b>.<span class="en">Split by signs → 4 terms.</span></li>
+<li>Suku tanpa variabel adalah \(-7\) → konstanta \(-7\).<span class="en">The term without a variable is \(-7\) → constant \(-7\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="cb">
+<div class="qt">Pilih <b>semua</b> suku yang sejenis dengan \(6xy\).<span class="en">Choose <b>all</b> terms that are like terms with \(6xy\).</span></div>
+<ul class="o"><li data-c>\(-2xy\)</li><li data-c>\(yx\)</li><li>\(6x\)</li><li>\(3x^2y\)</li><li data-c>\(\tfrac12xy\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Syarat sejenis: variabel \(x\) dan \(y\), masing-masing pangkat 1.<span class="en">Condition: variables \(x\) and \(y\), each to the power 1.</span></li>
+<li>\(-2xy\) ✓, \(yx=xy\) ✓ (komutatif), \(\tfrac12xy\) ✓.<span class="en">These three are like terms.</span></li>
+<li>\(6x\) ✗ (tidak ada \(y\)); \(3x^2y\) ✗ (pangkat \(x\) adalah 2).<span class="en">\(6x\) has no \(y\); \(3x^2y\) has \(x\) squared.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="drag">
+<div class="qt">Kelompokkan bentuk aljabar berikut menurut banyak sukunya.<span class="en">Group the expressions by their number of terms.</span></div>
+<div class="cats"><div>Suku satu<span class="en">Monomial</span></div><div>Suku dua<span class="en">Binomial</span></div><div>Suku tiga<span class="en">Trinomial</span></div></div>
+<ul class="d"><li data-k="0">\(7m\)</li><li data-k="0">\(-4ab\)</li><li data-k="1">\(x+5\)</li><li data-k="1">\(3p-q\)</li><li data-k="2">\(a^2+2a+1\)</li><li data-k="2">\(x-y+z\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Hitung bagian yang dipisahkan tanda \(+\)/\(-\).<span class="en">Count the parts separated by \(+\)/\(-\).</span></li>
+<li>Suku satu: \(7m\), \(-4ab\) (perkalian \(a\) dan \(b\) tetap 1 suku).<span class="en">Monomial: \(7m\), \(-4ab\) (a product is still one term).</span></li>
+<li>Suku dua: \(x+5\), \(3p-q\). Suku tiga: \(a^2+2a+1\), \(x-y+z\).<span class="en">Binomial: \(x+5\), \(3p-q\). Trinomial: \(a^2+2a+1\), \(x-y+z\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="tf">
+<div class="qt">Tentukan Benar atau Salah.<span class="en">Decide True or False.</span></div>
+<ul class="tf"><li data-c="1">Koefisien \(y\) pada \(-y+4\) adalah \(-1\).<span class="en">The coefficient of \(y\) in \(-y+4\) is \(-1\).</span></li>
+<li data-c="0">Konstanta pada \(8x-3\) adalah \(3\).<span class="en">The constant in \(8x-3\) is \(3\).</span></li>
+<li data-c="0">\(2x\) dan \(2x^2\) adalah suku sejenis.<span class="en">\(2x\) and \(2x^2\) are like terms.</span></li>
+<li data-c="1">\(ab\) dan \(-5ba\) adalah suku sejenis.<span class="en">\(ab\) and \(-5ba\) are like terms.</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(-y=-1y\) → koefisien \(-1\) → <b>Benar</b>.<span class="en">True.</span></li>
+<li>Tanda minus ikut konstanta: \(-3\) → <b>Salah</b>.<span class="en">False: the constant is \(-3\).</span></li>
+<li>Pangkat \(x\) berbeda (1 dan 2) → <b>Salah</b>.<span class="en">False: different powers.</span></li>
+<li>\(ba=ab\), variabel dan pangkat sama → <b>Benar</b>.<span class="en">True: \(ba=ab\).</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 4 PROBLEM INTRO ================= -->
+<section class="sec" id="problem" hidden>
+<div class="shead"><h2>Problem Introduction<span class="en">Pengenalan Masalah: Sifat-sifat Operasi pada Aljabar · Properties of Operations in Algebra</span></h2><span class="time">00:20–00:25</span></div>
+
+<p><b>Masalah:</b> Bagaimana menyederhanakan \(3x+5+2x-1\)? Kita tidak tahu nilai \(x\), tetapi kita bisa memakai <b>sifat-sifat operasi</b> untuk menyusun ulang dan mengelompokkan suku sejenis.<span class="en"><b>Problem:</b> How do we simplify \(3x+5+2x-1\)? We don't know \(x\), but we can use the <b>properties of operations</b> to rearrange and group like terms.</span></p>
+
+<div class="scroll"><table class="tbl">
+<tr><th>Sifat<span class="en">Property</span></th><th>Rumus<span class="en">Formula</span></th><th>Contoh aljabar<span class="en">Algebra example</span></th></tr>
+<tr><td>Komutatif penjumlahan<span class="en">Commutative (addition)</span></td><td>\(a+b=b+a\)</td><td>\(x+7=7+x\)</td></tr>
+<tr><td>Komutatif perkalian<span class="en">Commutative (multiplication)</span></td><td>\(ab=ba\)</td><td>\(3y=y\cdot3\), \(xy=yx\)</td></tr>
+<tr><td>Asosiatif penjumlahan<span class="en">Associative (addition)</span></td><td>\((a+b)+c=a+(b+c)\)</td><td>\((x+3)+5=x+(3+5)\)</td></tr>
+<tr><td>Asosiatif perkalian<span class="en">Associative (multiplication)</span></td><td>\((ab)c=a(bc)\)</td><td>\(3(ab)=(3a)b\)</td></tr>
+<tr><td>Distributif<span class="en">Distributive</span></td><td>\(a(b+c)=ab+ac\)<br>\(a(b-c)=ab-ac\)</td><td>\(4(x-2)=4x-8\)<br>\(7x+4x=(7+4)x\)</td></tr>
+<tr><td>Identitas<span class="en">Identity</span></td><td>\(a+0=a\), \(1\cdot a=a\)</td><td>\(y+0=y\)</td></tr>
+<tr><td>Invers penjumlahan<span class="en">Additive inverse</span></td><td>\(a+(-a)=0\)</td><td>\(t+(-t)=0\)</td></tr>
+</table></div>
+<div class="box o"><b>Perhatian!</b> Pengurangan dan pembagian <b>tidak</b> komutatif: \(x-5\neq5-x\) dan \(x\div2\neq2\div x\).<span class="en"><b>Careful!</b> Subtraction and division are <b>not</b> commutative.</span></div>
+
+<h3>Menyelesaikan Masalah dengan Ubin Aljabar<span class="en">Solving the Problem with Algebra Tiles</span></h3>
+<svg class="fig" viewBox="0 0 660 260" role="img" aria-label="Ubin aljabar: 3x+5+2x−1 dikelompokkan menjadi 5x+4">
+  <defs>
+    <g id="xb"><rect width="22" height="74" rx="4" fill="#2747d6"/><text x="11" y="43" font-size="15" fill="#fff" text-anchor="middle" font-style="italic">x</text></g>
+    <g id="u1"><rect width="22" height="22" rx="4" fill="#ffd23f"/><text x="11" y="16" font-size="12" fill="#1a1d2b" text-anchor="middle">1</text></g>
+    <g id="un"><rect width="22" height="22" rx="4" fill="#e8562a"/><text x="11" y="16" font-size="11" fill="#fff" text-anchor="middle">−1</text></g>
+  </defs>
+  <text x="10" y="22" font-size="14" fill="currentColor">Sebelum · Before</text>
+  <use href="#xb" x="10" y="34"/><use href="#xb" x="38" y="34"/><use href="#xb" x="66" y="34"/>
+  <use href="#u1" x="110" y="86"/><use href="#u1" x="136" y="86"/><use href="#u1" x="162" y="86"/><use href="#u1" x="188" y="86"/><use href="#u1" x="214" y="86"/>
+  <use href="#xb" x="262" y="34"/><use href="#xb" x="290" y="34"/>
+  <use href="#un" x="334" y="86"/>
+  <text x="400" y="80" font-size="34" fill="currentColor">→</text>
+  <text x="10" y="150" font-size="14" fill="currentColor">Sesudah dikelompokkan · After grouping</text>
+  <use href="#xb" x="10" y="162"/><use href="#xb" x="38" y="162"/><use href="#xb" x="66" y="162"/><use href="#xb" x="94" y="162"/><use href="#xb" x="122" y="162"/>
+  <use href="#u1" x="170" y="214"/><use href="#u1" x="196" y="214"/><use href="#u1" x="222" y="214"/><use href="#u1" x="248" y="214"/>
+  <g opacity=".5"><use href="#u1" x="300" y="214"/><use href="#un" x="326" y="214"/></g>
+  <text x="358" y="231" font-size="13" fill="currentColor">= 0 (pasangan nol · zero pair)</text>
+  <rect x="440" y="40" width="210" height="110" rx="12" fill="none" stroke="currentColor" opacity=".3"/>
+  <use href="#xb" x="452" y="58"/><text x="482" y="100" font-size="13" fill="currentColor">= x</text>
+  <use href="#u1" x="530" y="60"/><text x="558" y="76" font-size="13" fill="currentColor">= 1</text>
+  <use href="#un" x="530" y="100"/><text x="558" y="116" font-size="13" fill="currentColor">= −1</text>
+</svg>
+<p style="text-align:center;color:var(--mut);font-size:15px">Batang biru = \(x\), kotak kuning = \(+1\), kotak oranye = \(-1\).<span class="en">Blue bar = \(x\), yellow square = \(+1\), orange square = \(-1\).</span></p>
+
+<div class="ex"><span class="lbl">Contoh 1 · Example 1 — langkah demi langkah · step by step</span>
+<div class="scroll"><table class="tbl">
+<tr><th>Langkah<span class="en">Step</span></th><th>Bentuk<span class="en">Expression</span></th><th>Alasan<span class="en">Reason</span></th></tr>
+<tr><td>1</td><td>\(3x+5+2x-1\)</td><td>Soal awal<span class="en">Original</span></td></tr>
+<tr><td>2</td><td>\(3x+2x+5-1\)</td><td>Komutatif (tukar letak \(5\) dan \(2x\))<span class="en">Commutative (swap \(5\) and \(2x\))</span></td></tr>
+<tr><td>3</td><td>\((3x+2x)+(5-1)\)</td><td>Asosiatif (kelompokkan suku sejenis)<span class="en">Associative (group like terms)</span></td></tr>
+<tr><td>4</td><td>\((3+2)x+4\)</td><td>Distributif \(ac+bc=(a+b)c\)<span class="en">Distributive</span></td></tr>
+<tr><td>5</td><td>\(5x+4\)</td><td>Hasil akhir<span class="en">Final answer</span></td></tr>
+</table></div></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2 — distributif · distributive</span>
+<p>Jabarkan \(3(2x+5)\) dan \(-2(x-4)\).<span class="en">Expand \(3(2x+5)\) and \(-2(x-4)\).</span></p>
+<ol class="steps"><li>\(3(2x+5)=3\cdot2x+3\cdot5=6x+15\).<span class="en">Multiply 3 by each term in the bracket.</span></li>
+<li>\(-2(x-4)=(-2)(x)+(-2)(-4)=-2x+8\). Perhatikan: \((-2)(-4)=+8\).<span class="en">Note: \((-2)(-4)=+8\).</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+<div class="q" data-t="pair">
+<div class="qt">Pasangkan setiap persamaan dengan sifatnya.<span class="en">Match each equation with its property.</span></div>
+<ul class="p">
+<li><span>\(x+7=7+x\)</span><span>Komutatif penjumlahan<span class="en">Commutative (addition)</span></span></li>
+<li><span>\(3(ab)=(3a)b\)</span><span>Asosiatif perkalian<span class="en">Associative (multiplication)</span></span></li>
+<li><span>\(4(x-2)=4x-8\)</span><span>Distributif<span class="en">Distributive</span></span></li>
+<li><span>\(y+0=y\)</span><span>Identitas penjumlahan<span class="en">Additive identity</span></span></li>
+</ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(x+7=7+x\): urutan ditukar → komutatif penjumlahan.<span class="en">Order swapped → commutative (addition).</span></li>
+<li>\(3(ab)=(3a)b\): pengelompokan perkalian berubah → asosiatif perkalian.<span class="en">Grouping changes → associative (multiplication).</span></li>
+<li>\(4(x-2)=4x-8\): 4 disebar ke \(x\) dan \(-2\) → distributif.<span class="en">4 spread over \(x\) and \(-2\) → distributive.</span></li>
+<li>\(y+0=y\): ditambah 0 tidak berubah → identitas penjumlahan.<span class="en">Adding 0 changes nothing → additive identity.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="sort">
+<div class="qt">Urutkan langkah menyederhanakan \(4a+3+2a+6\) dari langkah pertama sampai hasil akhir. Seret kartu atau gunakan tombol ▲▼.<span class="en">Order the steps to simplify \(4a+3+2a+6\) from first step to final answer. Drag cards or use the ▲▼ buttons.</span></div>
+<ol class="s"><li>\(4a+3+2a+6\)</li><li>\(4a+2a+3+6\)</li><li>\((4a+2a)+(3+6)\)</li><li>\((4+2)a+9\)</li><li>\(6a+9\)</li></ol>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(4a+3+2a+6\) — soal awal.<span class="en">Original expression.</span></li>
+<li>\(4a+2a+3+6\) — komutatif: pindahkan suku sejenis berdekatan.<span class="en">Commutative: move like terms next to each other.</span></li>
+<li>\((4a+2a)+(3+6)\) — asosiatif: kelompokkan.<span class="en">Associative: group them.</span></li>
+<li>\((4+2)a+9\) — distributif dan \(3+6=9\).<span class="en">Distributive and \(3+6=9\).</span></li>
+<li>\(6a+9\) — hasil akhir.<span class="en">Final answer.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Gunakan sifat distributif untuk melengkapi.<span class="en">Use the distributive property to complete.</span></div>
+<div class="fl">\(5(2x+3)=\) <input class="bl" data-a="10">\(x+\) <input class="bl" data-a="15"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(5(2x+3)=5\cdot2x+5\cdot3\).<span class="en">Multiply 5 by each term.</span></li>
+<li>\(=10x+15\). Kotak: \(10\) dan \(15\).<span class="en">Boxes: \(10\) and \(15\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="mc">
+<div class="qt">Sifat yang digunakan pada \(7x+4x=(7+4)x\) adalah ….<span class="en">The property used in \(7x+4x=(7+4)x\) is ….</span></div>
+<ul class="o"><li data-c>Distributif<span class="en">Distributive</span></li><li>Komutatif<span class="en">Commutative</span></li><li>Asosiatif<span class="en">Associative</span></li><li>Identitas<span class="en">Identity</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Bentuk \(ac+bc=(a+b)c\) adalah sifat distributif yang dibaca dari kanan ke kiri (memfaktorkan \(x\)).<span class="en">The form \(ac+bc=(a+b)c\) is the distributive property read backwards (factoring out \(x\)).</span></li>
+<li>Inilah alasan kita boleh menjumlahkan koefisien suku sejenis: \(7x+4x=11x\).<span class="en">This is why we may add the coefficients of like terms.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Sederhanakan \(6y-4+y+9\).<span class="en">Simplify \(6y-4+y+9\).</span></div>
+<div class="fl">\(6y-4+y+9=\) <input class="bl w" data-a="7y+5"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Komutatif: \(6y+y-4+9\).<span class="en">Commutative: rearrange.</span></li>
+<li>Asosiatif: \((6y+y)+(-4+9)\).<span class="en">Associative: group like terms.</span></li>
+<li>\(y=1y\), jadi \((6+1)y+5=7y+5\).<span class="en">\(y=1y\), so \(7y+5\).</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 5 GUIDED ================= -->
+<section class="sec" id="guided" hidden>
+<div class="shead"><h2>Guided Practice<span class="en">Latihan Terbimbing: Penjumlahan &amp; Pengurangan Bentuk Aljabar · Adding &amp; Subtracting Expressions</span></h2><span class="time">00:25–00:40</span></div>
+
+<div class="box y"><h4>Rumus Kunci<span class="en">Key Rule</span></h4>
+Hanya <b>suku sejenis</b> yang dapat dijumlahkan atau dikurangkan: jumlahkan/kurangkan koefisiennya, variabelnya tetap.
+$$ax+bx=(a+b)x\qquad ax-bx=(a-b)x$$
+<span class="en">Only <b>like terms</b> can be added or subtracted: add/subtract the coefficients, keep the variable.</span></div>
+
+<div class="g2">
+<div class="box"><h4>Menghilangkan kurung dengan tanda \(+\)<span class="en">Removing brackets after \(+\)</span></h4>
+Tanda di dalam kurung <b>tetap</b>.
+$$+(a-b)=a-b$$
+<span class="en">Signs inside the bracket <b>stay the same</b>.</span></div>
+<div class="box o"><h4>Menghilangkan kurung dengan tanda \(-\)<span class="en">Removing brackets after \(-\)</span></h4>
+Setiap tanda di dalam kurung <b>berubah</b> (dikali \(-1\)).
+$$-(a-b)=-a+b$$
+<span class="en">Every sign inside the bracket <b>changes</b> (multiply by \(-1\)).</span></div>
+</div>
+<div class="box"><b>"Kurangkan A dari B"</b> artinya \(B-A\) (B ditulis dulu).<span class="en"><b>"Subtract A from B"</b> means \(B-A\) (B is written first).</span></div>
+
+<h3>Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+<div class="ex"><span class="lbl">Contoh 1 · Example 1</span>
+<p>Sederhanakan \(9m-4m+m\).<span class="en">Simplify \(9m-4m+m\).</span></p>
+<ol class="steps"><li>Semua suku sejenis (variabel \(m\)). Ingat \(m=1m\).<span class="en">All terms are like terms. Remember \(m=1m\).</span></li>
+<li>\((9-4+1)m=6m\).<span class="en">Combine the coefficients.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2 — penjumlahan · addition</span>
+<p>\((3a+4b)+(5a-6b)\)</p>
+<ol class="steps"><li>Hilangkan kurung (tanda \(+\), tanda tetap): \(3a+4b+5a-6b\).<span class="en">Remove brackets (\(+\) sign, signs unchanged).</span></li>
+<li>Kelompokkan: \((3a+5a)+(4b-6b)\).<span class="en">Group like terms.</span></li>
+<li>Hasil: \(8a-2b\).<span class="en">Result.</span></li></ol>
+<p>Cara bersusun · Column method:</p>
+$$\begin{array}{rr} & 3a+4b\\ + & 5a-6b\\ \hline & 8a-2b\end{array}$$</div>
+<div class="ex"><span class="lbl">Contoh 3 · Example 3 — pengurangan · subtraction</span>
+<p>\((5p-2q)-(2p-7q)\)</p>
+<ol class="steps"><li>Hilangkan kurung kedua (tanda \(-\), semua tanda berubah): \(5p-2q-2p+7q\).<span class="en">Remove the second bracket (\(-\) sign, all signs change).</span></li>
+<li>Kelompokkan: \((5p-2p)+(-2q+7q)\).<span class="en">Group like terms.</span></li>
+<li>Hasil: \(3p+5q\).<span class="en">Result.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 4 · Example 4 — "kurangkan … dari …"</span>
+<p>Kurangkan \(2x-3\) dari \(6x+1\).<span class="en">Subtract \(2x-3\) from \(6x+1\).</span></p>
+<ol class="steps"><li>Tulis: \((6x+1)-(2x-3)\).<span class="en">Write it as B − A.</span></li>
+<li>\(=6x+1-2x+3=4x+4\).<span class="en">Change the signs and combine.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 5 · Example 5 — dengan pangkat · with powers</span>
+<p>\(2x^2+3x-x^2+5x\)</p>
+<ol class="steps"><li>Suku \(x^2\): \(2x^2-x^2=x^2\). Suku \(x\): \(3x+5x=8x\).<span class="en">Combine \(x^2\) terms and \(x\) terms separately.</span></li>
+<li>Hasil: \(x^2+8x\). (\(x^2\) dan \(8x\) tidak sejenis, jadi berhenti di sini.)<span class="en">Result: \(x^2+8x\) (not like terms, so stop).</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+<div class="q" data-t="mc">
+<div class="qt">Bentuk sederhana dari \(9m-4m+m\) adalah ….<span class="en">The simplest form of \(9m-4m+m\) is ….</span></div>
+<ul class="o"><li data-c>\(6m\)</li><li>\(5m\)</li><li>\(4m\)</li><li>\(14m\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(m=1m\), jadi koefisiennya \(9,\ -4,\ 1\).<span class="en">The coefficients are \(9,\ -4,\ 1\).</span></li>
+<li>\((9-4+1)m=6m\). (Jawaban \(5m\) muncul jika lupa \(+m\).)<span class="en">\(5m\) appears if you forget the \(+m\).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Sederhanakan \((4x+7)+(3x-2)\).<span class="en">Simplify \((4x+7)+(3x-2)\).</span></div>
+<div class="fl">\((4x+7)+(3x-2)=\) <input class="bl w" data-a="7x+5"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Hilangkan kurung: \(4x+7+3x-2\).<span class="en">Remove brackets.</span></li>
+<li>\((4x+3x)+(7-2)=7x+5\).<span class="en">Group and combine.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Sederhanakan \((8a-3b)-(5a-4b)\).<span class="en">Simplify \((8a-3b)-(5a-4b)\).</span></div>
+<div class="fl">\((8a-3b)-(5a-4b)=\) <input class="bl w" data-a="3a+b"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Tanda \(-\) di depan kurung mengubah semua tanda: \(8a-3b-5a+4b\).<span class="en">The minus before the bracket changes all signs.</span></li>
+<li>\((8a-5a)+(-3b+4b)=3a+1b=3a+b\).<span class="en">Combine like terms.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="mc">
+<div class="qt">Hasil dari kurangkan \(3y+2\) dari \(7y-5\) adalah ….<span class="en">The result of subtracting \(3y+2\) from \(7y-5\) is ….</span></div>
+<ul class="o"><li data-c>\(4y-7\)</li><li>\(-4y+7\)</li><li>\(4y-3\)</li><li>\(10y-3\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>"Kurangkan A dari B" = \(B-A\): \((7y-5)-(3y+2)\).<span class="en">"Subtract A from B" = \(B-A\).</span></li>
+<li>\(=7y-5-3y-2\).<span class="en">Change the signs of the second bracket.</span></li>
+<li>\(=(7y-3y)+(-5-2)=4y-7\).<span class="en">Combine like terms.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="cb">
+<div class="qt">Pilih <b>semua</b> bentuk yang sama nilainya dengan \(5x^2-2x+3x^2+4x\).<span class="en">Choose <b>all</b> expressions equal to \(5x^2-2x+3x^2+4x\).</span></div>
+<ul class="o"><li data-c>\(8x^2+2x\)</li><li data-c>\(2x+8x^2\)</li><li data-c>\((5+3)x^2+(-2+4)x\)</li><li>\(10x^3\)</li><li>\(8x^2-6x\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Suku \(x^2\): \(5x^2+3x^2=(5+3)x^2=8x^2\).<span class="en">The \(x^2\) terms.</span></li>
+<li>Suku \(x\): \(-2x+4x=(-2+4)x=2x\).<span class="en">The \(x\) terms.</span></li>
+<li>Hasil \(8x^2+2x\); urutan boleh ditukar (komutatif) → \(2x+8x^2\) juga benar. Bentuk \((5+3)x^2+(-2+4)x\) adalah langkah tengahnya, jadi juga sama.<span class="en">Swapping order (commutative) is fine; the distributive middle step is also equal.</span></li>
+<li>\(10x^3\) ✗ (suku tidak sejenis tidak boleh digabung); \(8x^2-6x\) ✗ (salah tanda).<span class="en">\(10x^3\): unlike terms can't be combined; \(8x^2-6x\): sign error.</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 6 INDEPENDENT ================= -->
+<section class="sec" id="independent" hidden>
+<div class="shead"><h2>Independent Practice<span class="en">Latihan Mandiri: Perkalian, Pembagian &amp; Substitusi · Multiplication, Division &amp; Substitution</span></h2><span class="time">00:40–00:55</span></div>
+
+<h3>A. Perkalian<span class="en">A. Multiplication</span></h3>
+<div class="scroll"><table class="tbl">
+<tr><th>Jenis<span class="en">Type</span></th><th>Cara<span class="en">Method</span></th><th>Contoh<span class="en">Example</span></th></tr>
+<tr><td>Konstanta × suku<span class="en">Constant × term</span></td><td>Kalikan koefisien.<span class="en">Multiply the coefficient.</span></td><td>\(3\times4x=12x\)</td></tr>
+<tr><td>Suku × suku<span class="en">Term × term</span></td><td>Koefisien × koefisien, variabel × variabel.<span class="en">Coefficient × coefficient, variable × variable.</span></td><td>\(2x\cdot5y=10xy\)<br>\(3a\cdot4a=12a^2\)</td></tr>
+<tr><td>Suku × suku banyak (distributif)<span class="en">Term × bracket (distributive)</span></td><td>\(k(a+b)=ka+kb\)</td><td>\(-2(3x-5)=-6x+10\)<br>\(x(x+4)=x^2+4x\)</td></tr>
+<tr><td>Suku dua × suku dua<span class="en">Binomial × binomial</span></td><td>\((a+b)(c+d)=ac+ad+bc+bd\)</td><td>\((x+2)(x+3)=x^2+5x+6\)</td></tr>
+</table></div>
+<div class="box o"><b>Ingat:</b> \(x\cdot x=x^2\) (bukan \(2x\)), dan \(x+x=2x\) (bukan \(x^2\)).<span class="en"><b>Remember:</b> \(x\cdot x=x^2\) (not \(2x\)), and \(x+x=2x\) (not \(x^2\)).</span></div>
+
+<h4>Model luas untuk \((x+2)(x+3)\)<span class="en">Area model for \((x+2)(x+3)\)</span></h4>
+<style>
+.area{display:grid;grid-template-columns:44px 150px 90px;grid-template-rows:40px 150px 90px;gap:4px;margin:12px auto;width:max-content;max-width:100%}
+.area div{display:grid;place-items:center;border-radius:8px;font-size:18px}
+.area .h{background:transparent;font-weight:700;color:var(--blue)}
+.area .a1{background:#2747d6;color:#fff}.area .a2{background:#8ea2ff;color:#10184a}.area .a3{background:#ffd23f;color:#1a1d2b}
+@media(max-width:420px){.area{grid-template-columns:36px 110px 70px;grid-template-rows:36px 110px 70px}}
+</style>
+<div class="area" role="img" aria-label="Model luas: x kali x = x², x kali 3 = 3x, 2 kali x = 2x, 2 kali 3 = 6">
+<div class="h">\(\times\)</div><div class="h">\(x\)</div><div class="h">\(3\)</div>
+<div class="h">\(x\)</div><div class="a1">\(x^2\)</div><div class="a2">\(3x\)</div>
+<div class="h">\(2\)</div><div class="a2">\(2x\)</div><div class="a3">\(6\)</div>
+</div>
+<p style="text-align:center">\(x^2+3x+2x+6=x^2+5x+6\)<span class="en">Add the four areas and combine the like terms \(3x+2x\).</span></p>
+
+<h3>B. Pembagian<span class="en">B. Division</span></h3>
+<p>Bagi koefisien dengan koefisien, lalu variabel dengan variabel. Variabel yang sama saling "menghilang": \(\dfrac{a}{a}=1\), dan \(\dfrac{x^2}{x}=x\).<span class="en">Divide coefficient by coefficient, then variable by variable. Equal variables cancel: \(\frac{a}{a}=1\), \(\frac{x^2}{x}=x\).</span></p>
+<div class="g2">
+<div class="box">\(12x\div3=4x\)<br>\(15ab\div5b=3a\)<br>\(6x^2\div2x=3x\)</div>
+<div class="box">Bagi <b>setiap</b> suku · divide <b>each</b> term:<br>\((8x+12)\div4=\dfrac{8x}{4}+\dfrac{12}{4}=2x+3\)</div>
+</div>
+
+<h3>C. Substitusi (Menghitung Nilai)<span class="en">C. Substitution (Evaluating)</span></h3>
+<p>Ganti variabel dengan bilangan, <b>beri tanda kurung</b> (terutama untuk bilangan negatif), lalu hitung dengan urutan operasi.<span class="en">Replace the variable with the number, <b>use brackets</b> (especially for negatives), then calculate using the order of operations.</span></p>
+
+<h3>Contoh Soal &amp; Langkah Penyelesaian<span class="en">Worked Examples &amp; Solution Steps</span></h3>
+<div class="ex"><span class="lbl">Contoh 1 · Example 1</span>
+<p>\(-2(3x-5)\)</p>
+<ol class="steps"><li>\((-2)(3x)=-6x\).<span class="en">Multiply −2 by the first term.</span></li>
+<li>\((-2)(-5)=+10\).<span class="en">Multiply −2 by the second term (negative × negative = positive).</span></li>
+<li>Hasil: \(-6x+10\).<span class="en">Result.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 2 · Example 2</span>
+<p>\(4m\times(-3n)\)</p>
+<ol class="steps"><li>Koefisien: \(4\times(-3)=-12\). Variabel: \(m\times n=mn\).<span class="en">Coefficients, then variables.</span></li>
+<li>Hasil: \(-12mn\).<span class="en">Result.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 3 · Example 3</span>
+<p>\((x+5)(x+1)\)</p>
+<ol class="steps"><li>\(x\cdot x+x\cdot1+5\cdot x+5\cdot1\).<span class="en">Multiply each term of the first bracket by each term of the second.</span></li>
+<li>\(=x^2+x+5x+5=x^2+6x+5\).<span class="en">Combine like terms.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 4 · Example 4</span>
+<p>\((20x^2-8x)\div4x\)</p>
+<ol class="steps"><li>\(\dfrac{20x^2}{4x}=5x\) dan \(\dfrac{-8x}{4x}=-2\).<span class="en">Divide each term by \(4x\).</span></li>
+<li>Hasil: \(5x-2\).<span class="en">Result.</span></li></ol></div>
+<div class="ex"><span class="lbl">Contoh 5 · Example 5</span>
+<p>Nilai \(2x^2-3x+1\) untuk \(x=-2\).<span class="en">Value of \(2x^2-3x+1\) when \(x=-2\).</span></p>
+<ol class="steps"><li>\(2(-2)^2-3(-2)+1\).<span class="en">Substitute with brackets.</span></li>
+<li>Pangkat: \((-2)^2=4\), jadi \(2(4)=8\). Lalu \(-3(-2)=+6\).<span class="en">Powers first, then multiplication.</span></li>
+<li>\(8+6+1=15\).<span class="en">Add.</span></li></ol></div>
+
+<h3>Latihan 1–5<span class="en">Exercises 1–5</span></h3>
+<div class="qs">
+<div class="q" data-t="fill">
+<div class="qt">Jabarkan \(-4(2a-3)\).<span class="en">Expand \(-4(2a-3)\).</span></div>
+<div class="fl">\(-4(2a-3)=\) <input class="bl w" data-a="-8a+12"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\((-4)(2a)=-8a\).<span class="en">First term.</span></li>
+<li>\((-4)(-3)=+12\).<span class="en">Second term: negative × negative = positive.</span></li>
+<li>Hasil: \(-8a+12\) (boleh ditulis \(12-8a\)).<span class="en">Result (may also be written \(12-8a\)).</span></li></ol></details>
+</div>
+
+<div class="q" data-t="mc">
+<div class="qt">Hasil dari \(3p\times(-5q)\) adalah ….<span class="en">The result of \(3p\times(-5q)\) is ….</span></div>
+<ul class="o"><li data-c>\(-15pq\)</li><li>\(15pq\)</li><li>\(-2pq\)</li><li>\(-15p^2\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Koefisien: \(3\times(-5)=-15\).<span class="en">Coefficients.</span></li>
+<li>Variabel: \(p\times q=pq\).<span class="en">Variables.</span></li>
+<li>Hasil: \(-15pq\).<span class="en">Result.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Jabarkan dan sederhanakan \((x+4)(x+2)\).<span class="en">Expand and simplify \((x+4)(x+2)\).</span></div>
+<div class="fl">\((x+4)(x+2)=\) <input class="bl w" data-a="x^2+6x+8"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(x\cdot x+x\cdot2+4\cdot x+4\cdot2\).<span class="en">Multiply every pair of terms.</span></li>
+<li>\(=x^2+2x+4x+8\).<span class="en">Write the products.</span></li>
+<li>\(=x^2+6x+8\). (Ketik: <code>x^2+6x+8</code>)<span class="en">Combine like terms. (Type: x^2+6x+8)</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Sederhanakan \((18y^2-12y)\div6y\).<span class="en">Simplify \((18y^2-12y)\div6y\).</span></div>
+<div class="fl">\((18y^2-12y)\div6y=\) <input class="bl w" data-a="3y-2"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(\dfrac{18y^2}{6y}=3y\) (karena \(18\div6=3\) dan \(y^2\div y=y\)).<span class="en">Divide the first term.</span></li>
+<li>\(\dfrac{-12y}{6y}=-2\) (karena \(-12\div6=-2\) dan \(y\div y=1\)).<span class="en">Divide the second term.</span></li>
+<li>Hasil: \(3y-2\).<span class="en">Result.</span></li></ol></details>
+</div>
+
+<div class="q" data-t="fill">
+<div class="qt">Hitung nilai \(3a^2-2a+4\) untuk \(a=-1\).<span class="en">Find the value of \(3a^2-2a+4\) when \(a=-1\).</span></div>
+<div class="fl">Nilai · Value \(=\) <input class="bl" data-a="9"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(3(-1)^2-2(-1)+4\).<span class="en">Substitute with brackets.</span></li>
+<li>\((-1)^2=1\) → \(3(1)=3\); \(-2(-1)=+2\).<span class="en">Powers, then multiplication.</span></li>
+<li>\(3+2+4=9\).<span class="en">Add.</span></li></ol></details>
+</div>
+</div>
+</section>
+
+<!-- ================= 7 CONSOLIDATION ================= -->
+<section class="sec" id="consolidation" hidden>
+<div class="shead"><h2>Consolidation &amp; Reflection<span class="en">Konsolidasi &amp; Refleksi</span></h2><span class="time">00:55–01:00</span></div>
+
+<h3>Poin Penting<span class="en">Key Points</span></h3>
+<style>.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.kp>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:flex;gap:12px}.kp svg{flex:none}</style>
+<div class="kp">
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">1</text></svg><div>Unsur: variabel, koefisien, konstanta, suku. Tanda di depan suku ikut sukunya.<span class="en">Parts: variable, coefficient, constant, term. The sign in front belongs to the term.</span></div></div>
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">2</text></svg><div>Suku sejenis: variabel dan pangkat sama. Hanya suku sejenis yang dijumlah/dikurang.<span class="en">Like terms: same variables and powers. Only like terms can be added/subtracted.</span></div></div>
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">3</text></svg><div>Komutatif \(a+b=b+a\), asosiatif \((a+b)+c=a+(b+c)\), distributif \(a(b+c)=ab+ac\).<span class="en">Commutative, associative, distributive properties.</span></div></div>
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">4</text></svg><div>Tanda \(-\) di depan kurung mengubah semua tanda: \(-(a-b)=-a+b\).<span class="en">A minus before brackets changes every sign.</span></div></div>
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">5</text></svg><div>Perkalian: koefisien × koefisien, variabel × variabel; \(x\cdot x=x^2\).<span class="en">Multiplication: coefficients together, variables together.</span></div></div>
+<div><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="var(--blue2)"/><text x="15" y="21" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">6</text></svg><div>Pembagian: bagi setiap suku. Substitusi: pakai tanda kurung untuk bilangan negatif.<span class="en">Division: divide every term. Substitution: use brackets for negatives.</span></div></div>
+</div>
+
+<h3>Pertanyaan Refleksi<span class="en">Reflection Questions</span></h3>
+<ol class="steps">
+<li>Mengapa \(3x+2y\) tidak bisa disederhanakan menjadi \(5xy\)?<span class="en">Why can't \(3x+2y\) be simplified to \(5xy\)?</span></li>
+<li>Apa perbedaan \(x+x\) dan \(x\cdot x\)? Beri contoh dengan \(x=3\).<span class="en">What is the difference between \(x+x\) and \(x\cdot x\)? Give an example with \(x=3\).</span></li>
+<li>Kesalahan apa yang paling sering kamu lakukan saat menghilangkan tanda kurung? Bagaimana cara menghindarinya?<span class="en">What mistake do you make most often when removing brackets? How can you avoid it?</span></li>
+<li>Sebutkan satu situasi sehari-hari yang bisa ditulis sebagai bentuk aljabar.<span class="en">Name one everyday situation that can be written as an algebraic expression.</span></li>
+</ol>
+<label for="refl" style="font-weight:700">Catatan refleksiku · My reflection notes</label>
+<textarea id="refl" rows="3" style="width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);margin-top:6px" placeholder="Tulis di sini… · Write here…"></textarea>
+
+<h3>Exit Ticket<span class="en">Tiket Keluar — jawab 3 soal singkat · answer 3 quick questions</span></h3>
+<div class="qs">
+<div class="q" data-t="fill">
+<div class="qt">Sederhanakan \(2(3x-1)+4x\).<span class="en">Simplify \(2(3x-1)+4x\).</span></div>
+<div class="fl">\(2(3x-1)+4x=\) <input class="bl w" data-a="10x-2"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>Distributif: \(2(3x-1)=6x-2\).<span class="en">Distribute first.</span></li>
+<li>\(6x-2+4x=(6x+4x)-2=10x-2\).<span class="en">Combine like terms.</span></li></ol></details>
+</div>
+<div class="q" data-t="mc">
+<div class="qt">Pasangan manakah yang merupakan suku sejenis?<span class="en">Which pair are like terms?</span></div>
+<ul class="o"><li data-c>\(3ab\) dan \(-ba\)</li><li>\(2a\) dan \(2a^2\)</li><li>\(5x\) dan \(5y\)</li><li>\(4\) dan \(4x\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(-ba=-ab\): variabel \(a,b\) dan pangkatnya sama dengan \(3ab\) → sejenis.<span class="en">\(-ba=-ab\): same variables and powers → like terms.</span></li>
+<li>Pasangan lain berbeda pangkat atau variabel.<span class="en">The other pairs differ in powers or variables.</span></li></ol></details>
+</div>
+<div class="q" data-t="tf">
+<div class="qt">Benar atau Salah?<span class="en">True or False?</span></div>
+<ul class="tf"><li data-c="0">\(-(x-5)=-x-5\)</li><li data-c="0">\(x\cdot x=2x\)</li><li data-c="1">\(4y\div2=2y\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps">
+<li>\(-(x-5)=-x+5\) → <b>Salah</b>.<span class="en">False: the sign of 5 also changes.</span></li>
+<li>\(x\cdot x=x^2\) → <b>Salah</b>.<span class="en">False.</span></li>
+<li>\(4y\div2=2y\) → <b>Benar</b>.<span class="en">True.</span></li></ol></details>
+</div>
+</div>
+
+<h3>Follow-Up Practice<span class="en">Latihan Lanjutan (dikerjakan di rumah · homework)</span></h3>
+<style>.fu{display:grid;gap:10px}.fu details{border:1px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--card)}.fu summary{cursor:pointer;padding:8px 0;min-height:44px}</style>
+<div class="fu">
+<details><summary><b>1.</b> Sederhanakan · Simplify \(5a-2b+3a+6b\)</summary><ol class="steps"><li>\((5a+3a)+(-2b+6b)\)<span class="en">Group like terms.</span></li><li>\(=8a+4b\)</li></ol></details>
+<details><summary><b>2.</b> Sederhanakan · Simplify \((2x^2-3x+4)-(x^2+x-6)\)</summary><ol class="steps"><li>\(2x^2-3x+4-x^2-x+6\)<span class="en">Change the signs of the second bracket.</span></li><li>\((2x^2-x^2)+(-3x-x)+(4+6)=x^2-4x+10\)</li></ol></details>
+<details><summary><b>3.</b> Jabarkan · Expand \(-3(2m-5n)\)</summary><ol class="steps"><li>\((-3)(2m)+(-3)(-5n)\)</li><li>\(=-6m+15n\)</li></ol></details>
+<details><summary><b>4.</b> Jabarkan · Expand \((2x-1)(x+3)\)</summary><ol class="steps"><li>\(2x\cdot x+2x\cdot3+(-1)\cdot x+(-1)\cdot3\)</li><li>\(=2x^2+6x-x-3=2x^2+5x-3\)</li></ol></details>
+<details><summary><b>5.</b> Sederhanakan · Simplify \((20p^2q-15pq)\div5pq\)</summary><ol class="steps"><li>\(\dfrac{20p^2q}{5pq}=4p\), \(\dfrac{-15pq}{5pq}=-3\)</li><li>\(=4p-3\)</li></ol></details>
+<details><summary><b>6.</b> Kebun berbentuk persegi panjang dengan panjang \((2x+3)\) m dan lebar \(x\) m. Tentukan keliling dan luasnya, lalu hitung untuk \(x=4\).<span class="en">A rectangular garden has length \((2x+3)\) m and width \(x\) m. Find its perimeter and area, then evaluate for \(x=4\).</span></summary><ol class="steps"><li>Keliling · Perimeter: \(2(2x+3)+2x=4x+6+2x=6x+6\) m.</li><li>Luas · Area: \(x(2x+3)=2x^2+3x\) m².</li><li>\(x=4\): keliling \(6(4)+6=30\) m; luas \(2(16)+3(4)=32+12=44\) m².<span class="en">Perimeter 30 m, area 44 m².</span></li></ol></details>
+</div>
+</section>
+
+<!-- ================= TASK 1 ================= -->
+<section class="sec" id="task1" hidden>
+<div class="shead"><h2>Task 1<span class="en">Unsur-unsur Bentuk Aljabar · Parts of Algebraic Expressions</span></h2><span class="time">10 soal · 10 questions</span></div>
+<details class="recap"><summary>Penjelasan Konsep <i>· Concept Explanation</i></summary>
+<ul class="steps">
+<li><b>Variabel</b>: huruf pengganti bilangan. <b>Koefisien</b>: bilangan di depan variabel, termasuk tandanya. <b>Konstanta</b>: suku tanpa variabel.<span class="en">Variable: a letter for a number. Coefficient: the number in front of a variable, including its sign. Constant: a term without a variable.</span></li>
+<li>Suku dipisahkan oleh \(+\) atau \(-\). Koefisien tak tertulis bernilai 1: \(-a^2=-1a^2\). Pecahan \(\frac{x}{3}=\frac13x\).<span class="en">Terms are separated by \(+\) or \(-\). An unwritten coefficient is 1. A fraction \(\frac{x}{3}=\frac13x\).</span></li>
+<li>Menyusun bentuk aljabar dari kalimat: "lebih dari" \(+\), "kurang dari" \(-\) (urutan dibalik: "5 kurang dari n" = \(n-5\)), "kali" \(\times\), "dibagi" \(\div\).<span class="en">Translating: "more than" +, "less than" − (order reversed), "times" ×, "divided by" ÷.</span></li>
+<li>Menyusun menurut pangkat turun: pangkat terbesar ditulis lebih dulu, konstanta paling akhir.<span class="en">Descending powers: highest power first, constant last.</span></li>
+</ul></details>
+<div class="qs">
+<div class="q" data-t="mc"><div class="qt">Variabel pada bentuk \(7p-4q+2\) adalah ….<span class="en">The variables in \(7p-4q+2\) are ….</span></div>
+<ul class="o"><li data-c>\(p\) dan \(q\)</li><li>\(7\) dan \(-4\)</li><li>\(2\)</li><li>\(p,\ q,\) dan \(2\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Variabel adalah huruf: \(p\) dan \(q\).<span class="en">Variables are the letters.</span></li><li>\(7\) dan \(-4\) adalah koefisien, \(2\) adalah konstanta.<span class="en">7 and −4 are coefficients, 2 is the constant.</span></li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Koefisien \(a^2\) pada \(3a-a^2+8\) adalah ….<span class="en">The coefficient of \(a^2\) in \(3a-a^2+8\) is ….</span></div>
+<ul class="o"><li data-c>\(-1\)</li><li>\(1\)</li><li>\(0\)</li><li>\(3\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Suku dengan \(a^2\) adalah \(-a^2=-1a^2\).<span class="en">The \(a^2\) term is \(-a^2=-1a^2\).</span></li><li>Koefisiennya \(-1\). (\(3\) adalah koefisien \(a\).)<span class="en">Coefficient \(-1\). (3 is the coefficient of \(a\).)</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Tentukan konstanta pada \(-6m^2+m-11\).<span class="en">Find the constant in \(-6m^2+m-11\).</span></div>
+<div class="fl">Konstanta · Constant \(=\) <input class="bl" data-a="-11"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Suku tanpa variabel adalah \(-11\); tanda minus ikut.<span class="en">The term without a variable is \(-11\); the minus sign is included.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Berapa banyak suku pada \(2x^2-5xy+y^2-3x+9\)?<span class="en">How many terms are in \(2x^2-5xy+y^2-3x+9\)?</span></div>
+<div class="fl">Banyak suku · Number of terms \(=\) <input class="bl" data-a="5"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Suku-sukunya: \(2x^2\), \(-5xy\), \(y^2\), \(-3x\), \(9\).<span class="en">List the terms.</span></li><li>Jumlahnya 5 suku.<span class="en">There are 5 terms.</span></li></ol></details></div>
+
+<div class="q" data-t="cb"><div class="qt">Pilih <b>semua</b> bentuk aljabar suku dua.<span class="en">Choose <b>all</b> binomials (two-term expressions).</span></div>
+<ul class="o"><li data-c>\(4x-1\)</li><li data-c>\(a^2+b^2\)</li><li>\(3xy\)</li><li>\(x^2+x+1\)</li><li data-c>\(-2p+7q\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Suku dua = 2 bagian yang dipisahkan \(+\)/\(-\): \(4x-1\), \(a^2+b^2\), \(-2p+7q\).<span class="en">Binomials have 2 parts.</span></li><li>\(3xy\) adalah suku satu; \(x^2+x+1\) suku tiga.<span class="en">\(3xy\) is a monomial; \(x^2+x+1\) is a trinomial.</span></li></ol></details></div>
+
+<div class="q" data-t="tf"><div class="qt">Benar atau Salah?<span class="en">True or False?</span></div>
+<ul class="tf"><li data-c="0">Pada \(5-2k\), koefisien \(k\) adalah \(2\).<span class="en">In \(5-2k\), the coefficient of \(k\) is \(2\).</span></li><li data-c="1">\(\dfrac{x}{3}\) memiliki koefisien \(\dfrac13\).<span class="en">\(\frac{x}{3}\) has coefficient \(\frac13\).</span></li><li data-c="1">Pada \(4y+9\), \(9\) adalah konstanta.<span class="en">In \(4y+9\), \(9\) is the constant.</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(5-2k\): sukunya \(-2k\), koefisien \(-2\) → <b>Salah</b>.<span class="en">False: coefficient is \(-2\).</span></li><li>\(\frac{x}{3}=\frac13\cdot x\) → <b>Benar</b>.<span class="en">True.</span></li><li>\(9\) tidak memuat variabel → <b>Benar</b>.<span class="en">True.</span></li></ol></details></div>
+
+<div class="q" data-t="pair"><div class="qt">Pasangkan kalimat dengan bentuk aljabarnya.<span class="en">Match each phrase with its expression.</span></div>
+<ul class="p"><li><span>Lima lebih dari \(n\)<span class="en">Five more than n</span></span><span>\(n+5\)</span></li><li><span>Lima kurang dari \(n\)<span class="en">Five less than n</span></span><span>\(n-5\)</span></li><li><span>Lima kali \(n\)<span class="en">Five times n</span></span><span>\(5n\)</span></li><li><span>\(n\) dibagi lima<span class="en">n divided by five</span></span><span>\(\dfrac{n}{5}\)</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>"lebih dari" → \(n+5\); "kurang dari" → \(n-5\) (dari \(n\) dikurangi 5).<span class="en">"more than" → \(n+5\); "less than" → \(n-5\) (5 is taken away from \(n\)).</span></li><li>"kali" → \(5n\); "dibagi" → \(\frac{n}{5}\).<span class="en">"times" → \(5n\); "divided by" → \(\frac{n}{5}\).</span></li></ol></details></div>
+
+<div class="q" data-t="drag"><div class="qt">Pada bentuk \(8x-3y+6\), kelompokkan setiap bagian.<span class="en">In \(8x-3y+6\), sort each part into the correct group.</span></div>
+<div class="cats"><div>Variabel<span class="en">Variable</span></div><div>Koefisien<span class="en">Coefficient</span></div><div>Konstanta<span class="en">Constant</span></div></div>
+<ul class="d"><li data-k="0">\(x\)</li><li data-k="0">\(y\)</li><li data-k="1">\(8\)</li><li data-k="1">\(-3\)</li><li data-k="2">\(6\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Variabel: \(x,y\). Koefisien: \(8\) (dari \(8x\)) dan \(-3\) (dari \(-3y\)).<span class="en">Variables \(x,y\); coefficients \(8\) and \(-3\).</span></li><li>Konstanta: \(6\).<span class="en">Constant 6.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Harga 1 pensil \(x\) rupiah dan 1 penghapus \(y\) rupiah. Tulis harga 5 pensil dan 2 penghapus.<span class="en">One pencil costs \(x\) rupiah and one eraser costs \(y\) rupiah. Write the cost of 5 pencils and 2 erasers.</span></div>
+<div class="fl">Harga · Cost \(=\) <input class="bl w" data-a="5x+2y"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>5 pensil: \(5x\). 2 penghapus: \(2y\).<span class="en">5 pencils: \(5x\); 2 erasers: \(2y\).</span></li><li>Total: \(5x+2y\).<span class="en">Total.</span></li></ol></details></div>
+
+<div class="q" data-t="sort"><div class="qt">Susun suku-suku \(7-2x^3+5x-x^2\) menurut pangkat \(x\) dari yang <b>terbesar</b> ke <b>terkecil</b>.<span class="en">Arrange the terms of \(7-2x^3+5x-x^2\) from the <b>highest</b> to the <b>lowest</b> power of \(x\).</span></div>
+<ol class="s"><li>\(-2x^3\)</li><li>\(-x^2\)</li><li>\(5x\)</li><li>\(7\)</li></ol>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Pangkat: \(-2x^3\) (3), \(-x^2\) (2), \(5x\) (1), \(7\) (0).<span class="en">Powers 3, 2, 1, 0.</span></li><li>Hasil: \(-2x^3-x^2+5x+7\).<span class="en">Result.</span></li></ol></details></div>
+</div>
+</section>
+
+<!-- ================= TASK 2 ================= -->
+<section class="sec" id="task2" hidden>
+<div class="shead"><h2>Task 2<span class="en">Sifat-sifat Operasi &amp; Suku Sejenis · Properties &amp; Like Terms</span></h2><span class="time">10 soal · 10 questions</span></div>
+<details class="recap"><summary>Penjelasan Konsep <i>· Concept Explanation</i></summary>
+<ul class="steps">
+<li>Komutatif: urutan ditukar \(a+b=b+a\), \(ab=ba\). Asosiatif: kurung dipindah \((a+b)+c=a+(b+c)\).<span class="en">Commutative: swap order. Associative: move brackets.</span></li>
+<li>Distributif: \(a(b+c)=ab+ac\) dan \(a(b-c)=ab-ac\). Kalikan pengali dengan <b>setiap</b> suku, perhatikan tanda.<span class="en">Distributive: multiply the factor by <b>every</b> term; watch the signs.</span></li>
+<li>Identitas: \(a+0=a\), \(1\cdot a=a\). Invers: \(a+(-a)=0\). Pengurangan tidak komutatif.<span class="en">Identity, inverse; subtraction is not commutative.</span></li>
+<li>Menyederhanakan: susun ulang (komutatif), kelompokkan (asosiatif), jumlahkan koefisien (distributif).<span class="en">Simplifying: rearrange, group, add coefficients.</span></li>
+</ul></details>
+<div class="qs">
+<div class="q" data-t="mc"><div class="qt">Persamaan \(ab=ba\) menunjukkan sifat ….<span class="en">The equation \(ab=ba\) shows the … property.</span></div>
+<ul class="o"><li data-c>Komutatif perkalian<span class="en">Commutative (multiplication)</span></li><li>Asosiatif perkalian<span class="en">Associative (multiplication)</span></li><li>Distributif<span class="en">Distributive</span></li><li>Identitas perkalian<span class="en">Multiplicative identity</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Urutan faktor \(a\) dan \(b\) ditukar, hasil sama → komutatif perkalian.<span class="en">The factors are swapped and the result is the same.</span></li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Persamaan \((x+3)+5=x+(3+5)\) menunjukkan sifat ….<span class="en">\((x+3)+5=x+(3+5)\) shows the … property.</span></div>
+<ul class="o"><li data-c>Asosiatif penjumlahan<span class="en">Associative (addition)</span></li><li>Komutatif penjumlahan<span class="en">Commutative (addition)</span></li><li>Distributif<span class="en">Distributive</span></li><li>Invers penjumlahan<span class="en">Additive inverse</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Urutan \(x,3,5\) tetap, hanya letak kurung (pengelompokan) yang berubah → asosiatif.<span class="en">The order stays; only the grouping changes → associative.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Lengkapi dengan sifat distributif.<span class="en">Complete using the distributive property.</span></div>
+<div class="fl">\(6(a+4)=6a+\) <input class="bl" data-a="24"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(6(a+4)=6\cdot a+6\cdot4=6a+24\).<span class="en">Multiply 6 by each term.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Lengkapi: jabarkan \(-3(2y-7)\).<span class="en">Complete: expand \(-3(2y-7)\).</span></div>
+<div class="fl">\(-3(2y-7)=\) <input class="bl" data-a="-6">\(y+\) <input class="bl" data-a="21"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((-3)(2y)=-6y\) → kotak pertama \(-6\).<span class="en">First box: \(-6\).</span></li><li>\((-3)(-7)=+21\) → kotak kedua \(21\).<span class="en">Second box: \(21\).</span></li></ol></details></div>
+
+<div class="q" data-t="cb"><div class="qt">Pilih <b>semua</b> suku yang sejenis dengan \(-4m^2n\).<span class="en">Choose <b>all</b> like terms of \(-4m^2n\).</span></div>
+<ul class="o"><li data-c>\(7m^2n\)</li><li data-c>\(nm^2\)</li><li>\(-4mn^2\)</li><li>\(m^2\)</li><li data-c>\(\tfrac23m^2n\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Syarat: \(m\) berpangkat 2 dan \(n\) berpangkat 1.<span class="en">Need \(m\) squared and \(n\) to the power 1.</span></li><li>\(7m^2n\) ✓, \(nm^2=m^2n\) ✓, \(\tfrac23m^2n\) ✓.<span class="en">These match.</span></li><li>\(-4mn^2\) ✗ (pangkat tertukar), \(m^2\) ✗ (tidak ada \(n\)).<span class="en">Powers swapped / no \(n\).</span></li></ol></details></div>
+
+<div class="q" data-t="tf"><div class="qt">Benar atau Salah?<span class="en">True or False?</span></div>
+<ul class="tf"><li data-c="0">\(x-5=5-x\)</li><li data-c="0">\(2(x+y)=2x+y\)</li><li data-c="1">\(a+0=a\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Pengurangan tidak komutatif. Coba \(x=8\): \(8-5=3\), \(5-8=-3\) → <b>Salah</b>.<span class="en">False: subtraction is not commutative.</span></li><li>\(2(x+y)=2x+2y\); 2 harus dikalikan ke \(y\) juga → <b>Salah</b>.<span class="en">False: 2 must multiply \(y\) too.</span></li><li>Identitas penjumlahan → <b>Benar</b>.<span class="en">True: additive identity.</span></li></ol></details></div>
+
+<div class="q" data-t="pair"><div class="qt">Pasangkan persamaan dengan sifatnya.<span class="en">Match each equation with its property.</span></div>
+<ul class="p"><li><span>\(m+n=n+m\)</span><span>Komutatif<span class="en">Commutative</span></span></li><li><span>\((2p)q=2(pq)\)</span><span>Asosiatif<span class="en">Associative</span></span></li><li><span>\(k(3+x)=3k+kx\)</span><span>Distributif<span class="en">Distributive</span></span></li><li><span>\(t+(-t)=0\)</span><span>Invers penjumlahan<span class="en">Additive inverse</span></span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Tukar urutan → komutatif; pindah kurung → asosiatif.<span class="en">Swap → commutative; regroup → associative.</span></li><li>\(k\) disebar → distributif; bilangan + lawannya = 0 → invers.<span class="en">Spread → distributive; number + opposite = 0 → inverse.</span></li></ol></details></div>
+
+<div class="q" data-t="drag"><div class="qt">Kelompokkan suku-suku berikut.<span class="en">Sort the terms into groups.</span></div>
+<div class="cats"><div>Sejenis dengan \(x\)<span class="en">Like \(x\)</span></div><div>Sejenis dengan \(x^2\)<span class="en">Like \(x^2\)</span></div><div>Konstanta<span class="en">Constant</span></div></div>
+<ul class="d"><li data-k="0">\(5x\)</li><li data-k="0">\(-x\)</li><li data-k="1">\(3x^2\)</li><li data-k="1">\(-\tfrac12x^2\)</li><li data-k="2">\(8\)</li><li data-k="2">\(-2\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(x\) pangkat 1: \(5x\), \(-x\). \(x\) pangkat 2: \(3x^2\), \(-\tfrac12x^2\).<span class="en">Power 1 and power 2 groups.</span></li><li>Tanpa variabel: \(8\), \(-2\).<span class="en">No variable: constants.</span></li></ol></details></div>
+
+<div class="q" data-t="sort"><div class="qt">Urutkan langkah menyederhanakan \(2b+7+5b-3\).<span class="en">Order the steps to simplify \(2b+7+5b-3\).</span></div>
+<ol class="s"><li>\(2b+7+5b-3\)</li><li>\(2b+5b+7-3\)</li><li>\((2b+5b)+(7-3)\)</li><li>\((2+5)b+4\)</li><li>\(7b+4\)</li></ol>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Soal awal → komutatif (tukar \(7\) dan \(5b\)) → asosiatif (kelompokkan) → distributif → \(7b+4\).<span class="en">Original → commutative → associative → distributive → result.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sederhanakan \(4x+9-x-2+3x\).<span class="en">Simplify \(4x+9-x-2+3x\).</span></div>
+<div class="fl">\(4x+9-x-2+3x=\) <input class="bl w" data-a="6x+7"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Suku \(x\): \(4x-x+3x=(4-1+3)x=6x\).<span class="en">The \(x\) terms.</span></li><li>Konstanta: \(9-2=7\).<span class="en">The constants.</span></li><li>Hasil: \(6x+7\).<span class="en">Result.</span></li></ol></details></div>
+</div>
+</section>
+
+<!-- ================= TASK 3 ================= -->
+<section class="sec" id="task3" hidden>
+<div class="shead"><h2>Task 3<span class="en">Penjumlahan &amp; Pengurangan · Addition &amp; Subtraction</span></h2><span class="time">10 soal · 10 questions</span></div>
+<details class="recap"><summary>Penjelasan Konsep <i>· Concept Explanation</i></summary>
+<ul class="steps">
+<li>Langkah: (1) hilangkan kurung, (2) kelompokkan suku sejenis, (3) jumlahkan/kurangkan koefisien.<span class="en">Steps: (1) remove brackets, (2) group like terms, (3) combine coefficients.</span></li>
+<li>\(+(\ldots)\): tanda tetap. \(-(\ldots)\): semua tanda di dalam kurung berubah.<span class="en">After \(+\): signs stay. After \(-\): all signs change.</span></li>
+<li>"Kurangkan A dari B" = \(B-A\). Suku tidak sejenis tetap terpisah: \(3x+4y\) tidak bisa digabung.<span class="en">"Subtract A from B" = \(B-A\). Unlike terms stay separate.</span></li>
+<li>Keliling bangun = jumlah semua sisi.<span class="en">Perimeter = sum of all sides.</span></li>
+</ul></details>
+<div class="qs">
+<div class="q" data-t="mc"><div class="qt">Hasil dari \(8p+3p-5p=\) ….<span class="en">The result of \(8p+3p-5p=\) ….</span></div>
+<ul class="o"><li data-c>\(6p\)</li><li>\(16p\)</li><li>\(10p\)</li><li>\(0\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((8+3-5)p=6p\).<span class="en">Combine coefficients.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sederhanakan \((5x-2)+(3x+9)\).<span class="en">Simplify.</span></div>
+<div class="fl">\((5x-2)+(3x+9)=\) <input class="bl w" data-a="8x+7"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(5x-2+3x+9\).<span class="en">Remove brackets.</span></li><li>\((5x+3x)+(-2+9)=8x+7\).<span class="en">Combine.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sederhanakan \((6a+5b)-(2a-3b)\).<span class="en">Simplify.</span></div>
+<div class="fl">\((6a+5b)-(2a-3b)=\) <input class="bl w" data-a="4a+8b"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(6a+5b-2a+3b\) (tanda kurung kedua berubah).<span class="en">Signs in the second bracket change.</span></li><li>\((6a-2a)+(5b+3b)=4a+8b\).<span class="en">Combine.</span></li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Bentuk lain dari \(-(4m-7)\) adalah ….<span class="en">Another form of \(-(4m-7)\) is ….</span></div>
+<ul class="o"><li data-c>\(-4m+7\)</li><li>\(-4m-7\)</li><li>\(4m-7\)</li><li>\(4m+7\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(-(4m-7)=(-1)(4m)+(-1)(-7)=-4m+7\).<span class="en">Multiply each term by \(-1\).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sederhanakan \((3x^2+2x-5)+(x^2-6x+8)\).<span class="en">Simplify.</span></div>
+<div class="fl">Hasil · Result \(=\) <input class="bl w" data-a="4x^2-4x+3"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(x^2\): \(3x^2+x^2=4x^2\).</li><li>\(x\): \(2x-6x=-4x\).</li><li>Konstanta · constants: \(-5+8=3\).</li><li>Hasil: \(4x^2-4x+3\) (ketik <code>4x^2-4x+3</code>).<span class="en">Result (type 4x^2-4x+3).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Kurangkan \(4y-6\) dari \(9y+1\).<span class="en">Subtract \(4y-6\) from \(9y+1\).</span></div>
+<div class="fl">Hasil · Result \(=\) <input class="bl w" data-a="5y+7"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((9y+1)-(4y-6)\).<span class="en">B − A.</span></li><li>\(=9y+1-4y+6=5y+7\).<span class="en">Change signs and combine.</span></li></ol></details></div>
+
+<div class="q" data-t="cb"><div class="qt">Pilih <b>semua</b> bentuk yang hasilnya \(2a+3b\).<span class="en">Choose <b>all</b> expressions that simplify to \(2a+3b\).</span></div>
+<ul class="o"><li data-c>\((5a+b)-(3a-2b)\)</li><li data-c>\((a+2b)+(a+b)\)</li><li data-c>\((4a+3b)-2a\)</li><li>\((2a+3b)-(a-b)\)</li><li>\(5ab\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((5a+b)-(3a-2b)=5a+b-3a+2b=2a+3b\) ✓</li><li>\((a+2b)+(a+b)=2a+3b\) ✓</li><li>\((4a+3b)-2a=2a+3b\) ✓</li><li>\((2a+3b)-(a-b)=2a+3b-a+b=a+4b\) ✗</li><li>\(5ab\) ✗ (\(2a\) dan \(3b\) tidak sejenis, tidak bisa digabung).<span class="en">Unlike terms cannot be combined.</span></li></ol></details></div>
+
+<div class="q" data-t="tf"><div class="qt">Benar atau Salah?<span class="en">True or False?</span></div>
+<ul class="tf"><li data-c="0">\(3x+4y=7xy\)</li><li data-c="1">\(5k-(2k-1)=3k+1\)</li><li data-c="1">\(x^2+x^2=2x^2\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(3x\) dan \(4y\) tidak sejenis → <b>Salah</b>.<span class="en">False: unlike terms.</span></li><li>\(5k-2k+1=3k+1\) → <b>Benar</b>.<span class="en">True.</span></li><li>\(1x^2+1x^2=2x^2\) → <b>Benar</b>.<span class="en">True.</span></li></ol></details></div>
+
+<div class="q" data-t="sort"><div class="qt">Urutkan langkah menyederhanakan \((7m-2n)-(3m-5n)\).<span class="en">Order the steps to simplify \((7m-2n)-(3m-5n)\).</span></div>
+<ol class="s"><li>\((7m-2n)-(3m-5n)\)</li><li>\(7m-2n-3m+5n\)</li><li>\(7m-3m-2n+5n\)</li><li>\(4m+3n\)</li></ol>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Soal → hilangkan kurung (tanda berubah) → susun suku sejenis berdekatan → gabungkan: \(4m+3n\).<span class="en">Original → remove brackets (signs change) → rearrange like terms → combine.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sisi-sisi segitiga di bawah ini adalah \((2x+1)\), \((3x-2)\), dan \((x+4)\) cm. Tentukan kelilingnya.<span class="en">The sides of the triangle below are \((2x+1)\), \((3x-2)\), and \((x+4)\) cm. Find its perimeter.</span>
+<svg viewBox="0 0 300 150" width="300" style="max-width:100%;display:block;margin:10px 0" role="img" aria-label="Segitiga dengan sisi A, B, C"><polygon points="20,135 280,135 110,20" fill="var(--blue2)" stroke="var(--blue)" stroke-width="3"/><text x="45" y="72" font-size="16" fill="currentColor" font-weight="700">A</text><text x="200" y="72" font-size="16" fill="currentColor" font-weight="700">B</text><text x="145" y="128" font-size="16" fill="currentColor" font-weight="700">C</text></svg>
+\(A=2x+1,\ B=3x-2,\ C=x+4\)</div>
+<div class="fl">Keliling · Perimeter \(=\) <input class="bl w" data-a="6x+3"> cm</div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(K=(2x+1)+(3x-2)+(x+4)\).<span class="en">Add all sides.</span></li><li>\(x\): \(2x+3x+x=6x\). Konstanta: \(1-2+4=3\).<span class="en">Combine.</span></li><li>\(K=6x+3\) cm.</li></ol></details></div>
+</div>
+</section>
+
+<!-- ================= TASK 4 ================= -->
+<section class="sec" id="task4" hidden>
+<div class="shead"><h2>Task 4<span class="en">Perkalian &amp; Pembagian · Multiplication &amp; Division</span></h2><span class="time">10 soal · 10 questions</span></div>
+<details class="recap"><summary>Penjelasan Konsep <i>· Concept Explanation</i></summary>
+<ul class="steps">
+<li>Suku × suku: kalikan koefisien, lalu variabel. \(x\cdot x=x^2\), \((2x)^2=2x\cdot2x=4x^2\).<span class="en">Term × term: coefficients then variables.</span></li>
+<li>Distributif: \(k(a+b)=ka+kb\). Suku dua × suku dua: \((a+b)(c+d)=ac+ad+bc+bd\), lalu gabungkan suku sejenis.<span class="en">Distributive; binomial × binomial then combine like terms.</span></li>
+<li>Pembagian: bagi koefisien dan variabel; untuk suku banyak, bagi <b>setiap</b> suku. \(\frac{x^2}{x}=x\), \(\frac{y}{y}=1\).<span class="en">Division: divide coefficients and variables; divide <b>each</b> term.</span></li>
+<li>Aturan tanda tetap berlaku: \((-)(-)=+\), \((-)(+)=-\).<span class="en">Sign rules still apply.</span></li>
+</ul></details>
+<div class="qs">
+<div class="q" data-t="mc"><div class="qt">Hasil dari \(4\times3y=\) ….<span class="en">The result of \(4\times3y=\) ….</span></div>
+<ul class="o"><li data-c>\(12y\)</li><li>\(7y\)</li><li>\(43y\)</li><li>\(12+y\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(4\times3=12\), variabel \(y\) tetap → \(12y\).<span class="en">Multiply the coefficient; keep \(y\).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Hitung \(-2a\times6b\).<span class="en">Compute \(-2a\times6b\).</span></div>
+<div class="fl">\(-2a\times6b=\) <input class="bl w" data-a="-12ab"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((-2)(6)=-12\); \(a\cdot b=ab\) → \(-12ab\).<span class="en">Coefficients, then variables.</span></li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Hasil dari \(5x\cdot2x=\) ….<span class="en">The result of \(5x\cdot2x=\) ….</span></div>
+<ul class="o"><li data-c>\(10x^2\)</li><li>\(10x\)</li><li>\(7x\)</li><li>\(25x\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(5\cdot2=10\) dan \(x\cdot x=x^2\) → \(10x^2\).<span class="en">\(x\cdot x=x^2\).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Jabarkan \(3(4p-5)\).<span class="en">Expand.</span></div>
+<div class="fl">\(3(4p-5)=\) <input class="bl w" data-a="12p-15"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(3\cdot4p=12p\); \(3\cdot(-5)=-15\) → \(12p-15\).</li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Jabarkan \(-x(2x-7)\).<span class="en">Expand.</span></div>
+<div class="fl">\(-x(2x-7)=\) <input class="bl w" data-a="-2x^2+7x"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((-x)(2x)=-2x^2\).</li><li>\((-x)(-7)=+7x\).</li><li>Hasil: \(-2x^2+7x\) (ketik <code>-2x^2+7x</code>).<span class="en">Result (type -2x^2+7x).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Jabarkan dan sederhanakan \((x+5)(x-3)\).<span class="en">Expand and simplify.</span></div>
+<div class="fl">\((x+5)(x-3)=\) <input class="bl w" data-a="x^2+2x-15"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(x\cdot x+x\cdot(-3)+5\cdot x+5\cdot(-3)\).</li><li>\(=x^2-3x+5x-15\).</li><li>\(=x^2+2x-15\).</li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Hasil dari \(24m^2\div6m=\) ….<span class="en">The result of \(24m^2\div6m=\) ….</span></div>
+<ul class="o"><li data-c>\(4m\)</li><li>\(4m^2\)</li><li>\(18m\)</li><li>\(4\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(24\div6=4\); \(m^2\div m=m\) → \(4m\).</li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sederhanakan \((10a^2+15a)\div5a\).<span class="en">Simplify.</span></div>
+<div class="fl">Hasil · Result \(=\) <input class="bl w" data-a="2a+3"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(\dfrac{10a^2}{5a}=2a\).</li><li>\(\dfrac{15a}{5a}=3\).</li><li>Hasil: \(2a+3\).</li></ol></details></div>
+
+<div class="q" data-t="pair"><div class="qt">Pasangkan setiap perkalian dengan hasilnya.<span class="en">Match each product with its result.</span></div>
+<ul class="p"><li><span>\(2(x+3)\)</span><span>\(2x+6\)</span></li><li><span>\(x(x+3)\)</span><span>\(x^2+3x\)</span></li><li><span>\((x+1)(x+3)\)</span><span>\(x^2+4x+3\)</span></li><li><span>\((x+3)(x-1)\)</span><span>\(x^2+2x-3\)</span></li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(2(x+3)=2x+6\); \(x(x+3)=x^2+3x\).</li><li>\((x+1)(x+3)=x^2+3x+x+3=x^2+4x+3\).</li><li>\((x+3)(x-1)=x^2-x+3x-3=x^2+2x-3\).</li></ol></details></div>
+
+<div class="q" data-t="tf"><div class="qt">Benar atau Salah?<span class="en">True or False?</span></div>
+<ul class="tf"><li data-c="0">\((2x)^2=2x^2\)</li><li data-c="1">\(-3(-y)=3y\)</li><li data-c="1">\(\dfrac{12xy}{4y}=3x\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((2x)^2=2x\cdot2x=4x^2\) → <b>Salah</b>.<span class="en">False.</span></li><li>\((-3)(-y)=3y\) → <b>Benar</b>.<span class="en">True.</span></li><li>\(12\div4=3\), \(y\div y=1\) → \(3x\) → <b>Benar</b>.<span class="en">True.</span></li></ol></details></div>
+</div>
+</section>
+
+<!-- ================= TASK 5 ================= -->
+<section class="sec" id="task5" hidden>
+<div class="shead"><h2>Task 5<span class="en">Substitusi &amp; Soal Cerita · Substitution &amp; Word Problems</span></h2><span class="time">10 soal · 10 questions</span></div>
+<details class="recap"><summary>Penjelasan Konsep <i>· Concept Explanation</i></summary>
+<ul class="steps">
+<li>Substitusi: ganti variabel dengan bilangan dalam kurung, hitung pangkat → kali/bagi → tambah/kurang.<span class="en">Substitution: replace the variable with the number in brackets; powers → ×/÷ → +/−.</span></li>
+<li>\((-3)^2=9\), bukan \(-9\). \(-n\) untuk \(n=-2\) adalah \(-(-2)=2\).<span class="en">\((-3)^2=9\), not \(-9\).</span></li>
+<li>Soal cerita: tentukan variabel, terjemahkan kalimat, sederhanakan, lalu substitusi bila ada nilai.<span class="en">Word problems: define the variable, translate, simplify, then substitute.</span></li>
+<li>Persegi sisi \(s\): keliling \(4s\), luas \(s^2\). Persegi panjang: keliling \(2(p+l)\), luas \(p\times l\).<span class="en">Square: perimeter \(4s\), area \(s^2\). Rectangle: perimeter \(2(p+l)\), area \(p\times l\).</span></li>
+</ul></details>
+<div class="qs">
+<div class="q" data-t="fill"><div class="qt">Nilai \(4x-7\) untuk \(x=3\) adalah ….<span class="en">The value of \(4x-7\) when \(x=3\) is ….</span></div>
+<div class="fl">Nilai · Value \(=\) <input class="bl" data-a="5"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(4(3)-7=12-7=5\).</li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Nilai \(2a^2+a\) untuk \(a=-3\) adalah ….<span class="en">The value of \(2a^2+a\) when \(a=-3\) is ….</span></div>
+<div class="fl">Nilai · Value \(=\) <input class="bl" data-a="15"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(2(-3)^2+(-3)\).</li><li>\((-3)^2=9\) → \(2(9)=18\).</li><li>\(18+(-3)=15\).</li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Jika \(p=2\) dan \(q=-1\), nilai \(3p-4q\) adalah ….<span class="en">If \(p=2\) and \(q=-1\), the value of \(3p-4q\) is ….</span></div>
+<ul class="o"><li data-c>\(10\)</li><li>\(2\)</li><li>\(-2\)</li><li>\(14\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(3(2)-4(-1)=6+4=10\).<span class="en">Note \(-4(-1)=+4\).</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Sebuah persegi panjang memiliki panjang \((x+5)\) cm dan lebar \(3\) cm. Tulis luasnya dalam bentuk yang sudah dijabarkan.<span class="en">A rectangle has length \((x+5)\) cm and width \(3\) cm. Write its area in expanded form.</span>
+<style>.rect{display:grid;grid-template-columns:auto 220px;grid-template-rows:auto 90px;gap:4px;margin:10px 0;width:max-content;max-width:100%}.rect .r{background:var(--org2);border:3px solid var(--org);border-radius:6px}</style>
+<div class="rect" role="img" aria-label="Persegi panjang panjang x+5, lebar 3"><span></span><span style="text-align:center">\(x+5\)</span><span style="align-self:center">\(3\)</span><div class="r"></div></div></div>
+<div class="fl">Luas · Area \(=\) <input class="bl w" data-a="3x+15"> cm²</div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(L=p\times l=3(x+5)\).<span class="en">Area = length × width.</span></li><li>\(=3x+15\) cm².</li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Umur Sinta \(s\) tahun. Kakaknya 4 tahun lebih tua. Tulis jumlah umur mereka dalam bentuk paling sederhana.<span class="en">Sinta is \(s\) years old. Her sister is 4 years older. Write the sum of their ages in simplest form.</span></div>
+<div class="fl">Jumlah umur · Sum of ages \(=\) <input class="bl w" data-a="2s+4"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Umur kakak: \(s+4\).<span class="en">Sister: \(s+4\).</span></li><li>Jumlah: \(s+(s+4)=2s+4\).<span class="en">Sum.</span></li></ol></details></div>
+
+<div class="q" data-t="mc"><div class="qt">Ani memiliki \((5k+3)\) kelereng dan Budi memiliki \((2k-1)\) kelereng. Selisih kelereng Ani dan Budi adalah ….<span class="en">Ani has \((5k+3)\) marbles and Budi has \((2k-1)\). The difference between Ani's and Budi's marbles is ….</span></div>
+<ul class="o"><li data-c>\(3k+4\)</li><li>\(3k+2\)</li><li>\(7k+2\)</li><li>\(3k-4\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((5k+3)-(2k-1)=5k+3-2k+1\).<span class="en">Signs change in the second bracket.</span></li><li>\(=3k+4\). (Jawaban \(3k+2\) muncul jika lupa mengubah tanda \(-1\).)<span class="en">\(3k+2\) comes from forgetting to change the sign of \(-1\).</span></li></ol></details></div>
+
+<div class="q" data-t="sort"><div class="qt">Untuk \(x=2\), urutkan bentuk berikut dari nilai <b>terkecil</b> ke <b>terbesar</b>.<span class="en">For \(x=2\), order the expressions from the <b>smallest</b> to the <b>largest</b> value.</span></div>
+<ol class="s"><li>\(x-6\)</li><li>\(3-x\)</li><li>\(x^2\)</li><li>\(2x+3\)</li></ol>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\(x-6=2-6=-4\); \(3-x=3-2=1\); \(x^2=2^2=4\); \(2x+3=4+3=7\).<span class="en">Evaluate each.</span></li><li>Urutan: \(-4\lt1\lt4\lt7\) → \(x-6,\ 3-x,\ x^2,\ 2x+3\).<span class="en">Order.</span></li></ol></details></div>
+
+<div class="q" data-t="cb"><div class="qt">Sebuah kebun berbentuk persegi dengan sisi \((2y+1)\) m. Pilih <b>semua</b> bentuk yang menyatakan kelilingnya.<span class="en">A square garden has side \((2y+1)\) m. Choose <b>all</b> expressions for its perimeter.</span></div>
+<ul class="o"><li data-c>\(4(2y+1)\)</li><li data-c>\(8y+4\)</li><li>\((2y+1)^2\)</li><li data-c>\((2y+1)+(2y+1)+(2y+1)+(2y+1)\)</li><li>\(8y+1\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Keliling persegi \(=4\times\) sisi \(=4(2y+1)=8y+4\), sama dengan menjumlah 4 sisi.<span class="en">Perimeter = 4 × side = \(8y+4\), the same as adding the 4 sides.</span></li><li>\((2y+1)^2\) adalah luas; \(8y+1\) salah karena 4 tidak dikalikan ke 1.<span class="en">\((2y+1)^2\) is the area; \(8y+1\) forgets to multiply 1 by 4.</span></li></ol></details></div>
+
+<div class="q" data-t="fill"><div class="qt">Harga 1 kg jeruk \(j\) rupiah, dan harga 1 kg apel Rp4.000 lebih mahal daripada jeruk. Ibu membeli 2 kg jeruk dan 3 kg apel.<span class="en">1 kg of oranges costs \(j\) rupiah, and 1 kg of apples is Rp4,000 more expensive. Mother buys 2 kg of oranges and 3 kg of apples.</span></div>
+<div class="fl">a) Total harga (sederhanakan) · Total cost (simplified) \(=\) <input class="bl w" data-a="5j+12000|5j+12.000"><br>b) Jika · If \(j=10.000\), total \(=\) Rp <input class="bl w" data-a="62000|62.000|62,000"></div>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>Harga 1 kg apel: \(j+4.000\).<span class="en">Apples: \(j+4{,}000\).</span></li><li>Total: \(2j+3(j+4.000)=2j+3j+12.000=5j+12.000\). (Ketik <code>5j+12000</code>.)<span class="en">Total (type 5j+12000).</span></li><li>\(j=10.000\): \(5(10.000)+12.000=50.000+12.000=62.000\).<span class="en">Rp62,000.</span></li></ol></details></div>
+
+<div class="q" data-t="tf"><div class="qt">Jika \(n=-2\), tentukan Benar atau Salah.<span class="en">If \(n=-2\), decide True or False.</span></div>
+<ul class="tf"><li data-c="0">\(n^2=-4\)</li><li data-c="1">\(-n=2\)</li><li data-c="1">\(3n+6=0\)</li></ul>
+<details class="x"><summary>Pembahasan <i>· Solution</i></summary><ol class="steps"><li>\((-2)^2=(-2)(-2)=4\) → <b>Salah</b>.<span class="en">False.</span></li><li>\(-(-2)=2\) → <b>Benar</b>.<span class="en">True.</span></li><li>\(3(-2)+6=-6+6=0\) → <b>Benar</b>.<span class="en">True.</span></li></ol></details></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<style>
+.qs{counter-reset:q;display:grid;gap:16px}
+.q{counter-increment:q;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card);position:relative}
+.q>.qt{padding-left:44px;position:relative;margin-bottom:12px}
+.q>.qt::before{content:counter(q);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--org);color:#fff;display:grid;place-items:center;font-family:Lexend;font-weight:700;font-size:15px}
+.tag{display:inline-block;font-size:12.5px;font-family:Lexend;color:var(--blue);background:var(--blue2);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+ul.o{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ul.o li label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;background:var(--card)}
+ul.o li label:hover{border-color:var(--blue)}
+ul.o input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+ul.o li.good label,.st.good{border-color:var(--ok);background:var(--ok2)}
+ul.o li.bad label,.st.bad{border-color:var(--bad);background:var(--bad2)}
+ul.tf{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.tf li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+ul.tf li.good{border-color:var(--ok);background:var(--ok2)}ul.tf li.bad{border-color:var(--bad);background:var(--bad2)}
+.tfb{display:flex;gap:6px}
+.tfb label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer;background:var(--card);font-size:15px}
+.tfb input{accent-color:var(--blue);width:18px;height:18px}
+.fl{line-height:2.6}
+input.bl{font:inherit;font-size:16px;width:7ch;padding:6px 8px;border:2px solid var(--blue);border-radius:10px;background:var(--card);color:var(--ink);text-align:center;margin:0 4px}
+input.bl.w{width:12ch}
+input.bl.good{border-color:var(--ok);background:var(--ok2)}input.bl.bad{border-color:var(--bad);background:var(--bad2)}
+.hint{font-size:13.5px;color:var(--mut);margin-top:4px}
+ol.s{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:520px}
+ol.s li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;background:var(--card);cursor:grab;touch-action:manipulation}
+ol.s li.drag{opacity:.4}
+ol.s li .c{flex:1}
+ol.s li .h{color:var(--mut);font-weight:700;letter-spacing:-2px}
+ol.s li button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--blue2);color:var(--blue)}
+ol.s.good li{border-color:var(--ok);background:var(--ok2)}ol.s.bad li{border-color:var(--bad)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pc{display:grid;gap:8px;align-content:start}
+.pi{position:relative;text-align:left;border:2px solid var(--line);border-radius:12px;padding:10px 40px 10px 12px;min-height:52px;background:var(--card);color:var(--ink)}
+.pi.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.pi[data-n]::after{content:attr(data-n);position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:var(--pc)}
+.pi[data-n="1"]{--pc:#2747d6;border-color:#2747d6}.pi[data-n="2"]{--pc:#e8562a;border-color:#e8562a}.pi[data-n="3"]{--pc:#16916a;border-color:#16916a}.pi[data-n="4"]{--pc:#9b3fc9;border-color:#9b3fc9}
+.pi.good{background:var(--ok2)}.pi.bad{background:var(--bad2)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;margin-bottom:10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.zone{border:2px solid var(--blue);border-radius:12px;background:var(--blue2);min-height:110px;display:flex;flex-direction:column}
+.zone.over{box-shadow:0 0 0 4px var(--yel)}
+.zt{font-family:Lexend;font-weight:700;padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.zt .en{font-family:inherit}
+.zb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;flex:1;align-content:flex-start}
+.chip{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);cursor:grab;font-size:15px;line-height:1.3;user-select:none;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.chip .en{font-size:12.5px}
+.chip.sel{border-color:var(--org);box-shadow:0 0 0 3px var(--org2)}
+.chip.good{border-color:var(--ok);background:var(--ok2)}.chip.bad{border-color:var(--bad);background:var(--bad2)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ctl button{border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-family:Lexend;font-size:15px}
+.ctl .ck{background:var(--blue);color:#fff}.ctl .rs{background:var(--blue2);color:var(--blue)}
+.fb{flex-basis:100%;border-radius:10px;padding:8px 12px;font-size:15px}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--bad2);color:var(--bad)}.fb.wait{background:var(--yel);color:var(--ink)}
+.fb .en{color:inherit;opacity:.85}
+details.x{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+details.x>summary{cursor:pointer;font-family:Lexend;font-weight:700;color:var(--org);min-height:40px;display:flex;align-items:center}
+details.x>summary i{font-weight:500;margin-left:4px}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pi{padding:8px 34px 8px 8px;font-size:15px}ul.tf li{flex-direction:column;align-items:flex-start}}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let uid=0;
+const MSG={
+ ok:'<b>Benar! Kerja bagus.</b><span class="en">Correct! Great job.</span>',
+ no:'<b>Belum tepat.</b> Periksa lagi bagian yang merah, atau buka pembahasan.<span class="en">Not quite. Check the parts in red again, or open the solution.</span>',
+ wait:'Lengkapi semua jawaban terlebih dahulu.<span class="en">Please complete all answers first.</span>'
+};
+const TYPE={mc:'Pilihan ganda · Multiple choice',cb:'Pilih semua yang benar · Select all that apply',fill:'Isian · Fill in the blank',tf:'Benar/Salah · True/False',sort:'Mengurutkan · Sorting',pair:'Menjodohkan · Matching',drag:'Seret & lepas · Drag and drop'};
+
+/* ---- answer checking for fill-in ---- */
+const norm=s=>(s||'').toLowerCase().replace(/^\s*rp\.?/,'').replace(/[\s*·]/g,'').replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');
+const terms=s=>{
+  if(!s||/[^0-9a-z^.+\-]/.test(s))return null;
+  const out={};
+  for(const t of s.replace(/-/g,'+-').split('+')){
+    if(!t)continue;
+    const m=t.match(/^(-?)(\d+(?:\.\d+)?)?((?:[a-z](?:\^\d+)?)*)$/);
+    if(!m||(!m[2]&&!m[3]))return null;
+    const c=(m[2]?parseFloat(m[2]):1)*(m[1]?-1:1);
+    const p={};
+    for(const v of m[3].matchAll(/([a-z])(?:\^(\d+))?/g))p[v[1]]=(p[v[1]]||0)+(v[2]?+v[2]:1);
+    const k=Object.keys(p).sort().map(x=>x+p[x]).join('');
+    if(k in out)return null;
+    out[k]=c;
+  }
+  return out;
+};
+const same=(a,b)=>{const ta=terms(a),tb=terms(b);if(!ta||!tb)return false;const ka=Object.keys(ta),kb=Object.keys(tb);return ka.length===kb.length&&ka.every(k=>k in tb&&Math.abs(ta[k]-tb[k])<1e-9)};
+const fillOk=(val,key)=>{const v=norm(val);if(!v)return null;const alts=key.split('|').map(norm);return alts.includes(v)||same(v,alts[0])};
+
+/* ---- builders ---- */
+const B={
+mc(q,multi){
+  const ul=$('.o',q),nm='n'+(++uid);
+  $$('li',ul).forEach(li=>{li.innerHTML=`<label><input type="${multi?'checkbox':'radio'}" name="${nm}"><span>${li.innerHTML}</span></label>`});
+  sh($$('li',ul)).forEach(li=>ul.append(li));
+  return()=>{
+    const lis=$$('li',ul);lis.forEach(li=>li.classList.remove('good','bad'));
+    const sel=lis.filter(li=>$('input',li).checked);
+    if(!sel.length)return null;
+    sel.forEach(li=>li.classList.add(li.hasAttribute('data-c')?'good':'bad'));
+    return lis.every(li=>$('input',li).checked===li.hasAttribute('data-c'));
+  };
+},
+cb(q){return B.mc(q,true)},
+tf(q){
+  const ul=$('.tf',q);
+  $$('li',ul).forEach(li=>{const nm='t'+(++uid);li.innerHTML=`<div class="stt">${li.innerHTML}</div><div class="tfb"><label><input type="radio" name="${nm}" value="1">Benar <i>· True</i></label><label><input type="radio" name="${nm}" value="0">Salah <i>· False</i></label></div>`});
+  sh($$('li',ul)).forEach(li=>ul.append(li));
+  return()=>{
+    const lis=$$('li',ul);lis.forEach(li=>li.classList.remove('good','bad'));
+    if(lis.some(li=>!$('input:checked',li)))return null;
+    let all=true;
+    lis.forEach(li=>{const ok=$('input:checked',li).value===li.dataset.c;li.classList.add(ok?'good':'bad');if(!ok)all=false});
+    return all;
+  };
+},
+fill(q){
+  const ins=$$('input.bl',q);
+  const fl=$('.fl',q);const h=document.createElement('div');h.className='hint';
+  h.innerHTML='Tulis tanpa spasi; pakai ^ untuk pangkat, contoh <code>x^2+3x-1</code>.<span class="en">Type without spaces; use ^ for powers, e.g. x^2+3x-1.</span>';
+  fl.after(h);
+  ins.forEach(i=>{i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','Jawaban · Answer');i.addEventListener('keydown',e=>{if(e.key==='Enter')$('.ck',q).click()})});
+  return()=>{
+    ins.forEach(i=>i.classList.remove('good','bad'));
+    if(ins.some(i=>!i.value.trim()))return null;
+    let all=true;
+    ins.forEach(i=>{const ok=fillOk(i.value,i.dataset.a);i.classList.add(ok?'good':'bad');if(!ok)all=false});
+    return all;
+  };
+},
+sort(q){
+  const ol=$('.s',q);
+  $$('li',ol).forEach((li,i)=>{li.dataset.i=i;li.draggable=true;li.innerHTML=`<span class="h" aria-hidden="true">⋮⋮</span><div class="c">${li.innerHTML}</div><button type="button" class="up" aria-label="Naik · Up">▲</button><button type="button" class="dn" aria-label="Turun · Down">▼</button>`});
+  let order;do{order=sh($$('li',ol))}while(order.every((li,i)=>+li.dataset.i===i));
+  order.forEach(li=>ol.append(li));
+  ol.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');ol.classList.remove('good','bad');
+    if(b.classList.contains('up')&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);
+    if(b.classList.contains('dn')&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);
+    b.focus()});
+  let dragEl=null;
+  ol.addEventListener('dragstart',e=>{dragEl=e.target.closest('li');dragEl.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(_){}});
+  ol.addEventListener('dragend',()=>{if(dragEl)dragEl.classList.remove('drag');dragEl=null});
+  ol.addEventListener('dragover',e=>{e.preventDefault();const li=e.target.closest('li');if(!dragEl||!li||li===dragEl)return;const r=li.getBoundingClientRect();ol.insertBefore(dragEl,e.clientY>r.top+r.height/2?li.nextSibling:li);ol.classList.remove('good','bad')});
+  return()=>{const ok=$$('li',ol).every((li,i)=>+li.dataset.i===i);ol.classList.remove('good','bad');ol.classList.add(ok?'good':'bad');return ok};
+},
+pair(q){
+  const ul=$('.p',q);
+  const it=$$('li',ul).map((li,i)=>({l:li.children[0].innerHTML,r:li.children[1].innerHTML,i}));
+  const w=document.createElement('div');w.className='pr';
+  w.innerHTML=`<div class="pc L">${sh(it).map(o=>`<button type="button" class="pi" data-i="${o.i}">${o.l}</button>`).join('')}</div><div class="pc R">${sh(it).map(o=>`<button type="button" class="pi" data-i="${o.i}">${o.r}</button>`).join('')}</div>`;
+  ul.replaceWith(w);
+  const Ls=$$('.L .pi',w),Rs=$$('.R .pi',w);let sel=null;
+  const draw=()=>{[...Ls,...Rs].forEach(b=>{b.removeAttribute('data-n');b.classList.remove('good','bad')});
+    Ls.forEach((l,k)=>{if(l.dataset.m!==undefined&&l.dataset.m!==''){l.dataset.n=k+1;const r=Rs.find(r=>r.dataset.i===l.dataset.m);if(r)r.dataset.n=k+1}})};
+  Ls.forEach(l=>l.addEventListener('click',()=>{if(l.dataset.m){l.dataset.m='';draw()}Ls.forEach(x=>x.classList.remove('sel'));sel=l;l.classList.add('sel')}));
+  Rs.forEach(r=>r.addEventListener('click',()=>{if(!sel)return;Ls.forEach(l=>{if(l.dataset.m===r.dataset.i)l.dataset.m=''});sel.dataset.m=r.dataset.i;sel.classList.remove('sel');sel=null;draw()}));
+  return()=>{draw();if(Ls.some(l=>!l.dataset.m))return null;let all=true;
+    Ls.forEach(l=>{const ok=l.dataset.m===l.dataset.i;l.classList.add(ok?'good':'bad');const r=Rs.find(r=>r.dataset.i===l.dataset.m);r.classList.add(ok?'good':'bad');if(!ok)all=false});return all};
+},
+drag(q){
+  const cats=$('.cats',q),ul=$('.d',q);
+  $$(':scope>div',cats).forEach((d,k)=>{d.className='zone';d.dataset.k=k;d.innerHTML=`<div class="zt">${d.innerHTML}</div><div class="zb"></div>`});
+  const pool=document.createElement('div');pool.className='pool';
+  sh($$('li',ul)).forEach(li=>{const c=document.createElement('div');c.className='chip';c.draggable=true;c.tabIndex=0;c.dataset.k=li.dataset.k;c.innerHTML=li.innerHTML;pool.append(c)});
+  ul.replaceWith(pool);cats.before(pool);
+  let sel=null,dragEl=null;
+  const clear=()=>$$('.chip',q).forEach(c=>c.classList.remove('good','bad'));
+  const put=(c,tgt)=>{tgt.append(c);c.classList.remove('sel');sel=null;clear()};
+  q.addEventListener('click',e=>{
+    const c=e.target.closest('.chip');
+    if(c){if(sel===c){c.classList.remove('sel');sel=null}else{if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')}return}
+    const z=e.target.closest('.zone');if(z&&sel){put(sel,$('.zb',z));return}
+    if(e.target.closest('.pool')&&sel)put(sel,pool);
+  });
+  q.addEventListener('keydown',e=>{const c=e.target.closest('.chip');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+  q.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c)return;dragEl=c;try{e.dataTransfer.setData('text/plain','')}catch(_){}});
+  [...$$('.zone',q),pool].forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(dragEl)put(dragEl,z.classList.contains('zone')?$('.zb',z):pool);dragEl=null});
+  });
+  return()=>{clear();if($$('.chip',pool).length)return null;let all=true;
+    $$('.zone .chip',q).forEach(c=>{const ok=c.closest('.zone').dataset.k===c.dataset.k;c.classList.add(ok?'good':'bad');if(!ok)all=false});return all};
+}
+};
+
+const orig=new WeakMap();
+const score=sec=>{const qs=$$('.q',sec),n=qs.filter(q=>q.dataset.ok==='1').length,el=$('.sc',sec);if(el)el.textContent=`Skor · Score: ${n}/${qs.length}`};
+const render=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const build=q=>{
+  const t=q.dataset.t;
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=TYPE[t]||'';q.prepend(tag);
+  const check=B[t](q);
+  const ctl=document.createElement('div');ctl.className='ctl';
+  ctl.innerHTML='<button type="button" class="ck">Periksa · Check</button><button type="button" class="rs">Ulangi · Reset</button><div class="fb" role="status"></div>';
+  const x=$('details.x',q);x?q.insertBefore(ctl,x):q.append(ctl);
+  const fb=$('.fb',ctl);
+  $('.ck',ctl).addEventListener('click',()=>{const r=check();fb.className='fb '+(r===null?'wait':r?'ok':'no');fb.innerHTML=r===null?MSG.wait:r?MSG.ok:MSG.no;if(r!==null){q.dataset.ok=r?'1':'0';score(q.closest('.sec'))}});
+  $('.rs',ctl).addEventListener('click',()=>{const n=q.cloneNode(false);delete n.dataset.ok;n.innerHTML=orig.get(q);orig.set(n,orig.get(q));const sec=q.closest('.sec');q.replaceWith(n);build(n);render(n);score(sec)});
+};
+$$('.q').forEach(q=>{orig.set(q,q.innerHTML);build(q)});
+$$('.sec').forEach(s=>{if($('.q',s)){const sc=document.createElement('span');sc.className='sc';$('.shead',s).append(sc);score(s)}});
+
+/* number line ticks */
+const tk=$('#tk');if(tk){let h='';for(let n=-10;n<=10;n++){const x=20+30*(n+10);h+=`<line x1="${x}" y1="74" x2="${x}" y2="86" stroke="currentColor" stroke-width="${n===0?2.5:1.2}"/>`;if(n%2===0||n===-9||n===6)h+=`<text x="${x}" y="104" ${n===-9||n===6?'font-weight="700"':''}>${n<0?'−'+(-n):n}</text>`}tk.innerHTML=h}
+
+/* navigation */
+const secs=$$('.sec'),links=$$('nav.side a');
+secs.forEach((s,i)=>{const pn=document.createElement('div');pn.className='pn';
+  const p=secs[i-1],n=secs[i+1];
+  pn.innerHTML=(p?`<a class="ghost" href="#${p.id}">← Sebelumnya · Previous</a>`:'<span></span>')+(n?`<a href="#${n.id}">Berikutnya · Next →</a>`:'');
+  s.append(pn)});
+const show=id=>{if(!secs.some(s=>s.id===id))id=secs[0].id;secs.forEach(s=>s.hidden=s.id!==id);links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{show(location.hash.slice(1));$('#main').scrollIntoView({block:'start'})});
+show(location.hash.slice(1));
+
+/* class rules modal */
+const md=$('#rules');
+$('#openRules').addEventListener('click',()=>{md.hidden=false;$('#closeRules').focus()});
+$('#closeRules').addEventListener('click',()=>{md.hidden=true;$('#openRules').focus()});
+md.addEventListener('click',e=>{if(e.target===md)md.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!md.hidden)md.hidden=true});
+
+render(document.body);
+}
+</script>
+</body>
+</html>
