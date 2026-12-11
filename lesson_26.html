@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemodelan dengan Bentuk Aljabar</title>
+<meta name="claude:search" content="Halaman latihan matematika interaktif tentang pemodelan dengan bentuk aljabar, berbahasa Indonesia dengan terjemahan bahasa Inggris yang bisa dinyalakan atau dimatikan. Siswa membaca materi langkah demi langkah, membuka contoh soal bertahap, lalu mengerjakan 100 soal pilihan ganda, isian, dan benar-salah dengan pembahasan dan ilustrasi. Mirip lembar kerja digital atau kuis interaktif untuk kelas online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1630);--ink:light-dark(#121a36,#eef1fb);--mut:light-dark(#56607e,#a9b1cc);--blue:light-dark(#2f5bea,#3f66f0);--deep:light-dark(#1b3aa8,#0b1650);--acc:light-dark(#e8542a,#ff7a4f);--sun:#ffd84a;--soft:light-dark(#eef2ff,#1a2348);--line:light-dark(#d5dcf2,#2c3766);--ok:light-dark(#0f8a48,#3fd18a);--okb:light-dark(#e4f7ec,#123828);--no:light-dark(#c62f2f,#ff7b7b);--nob:light-dark(#fde8e8,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.en{display:block;font-size:.8em;font-style:italic;color:var(--mut);font-weight:400;margin-top:2px}
+body.noen .en{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font-weight:700;font-size:15px;margin-right:auto}
+.brand small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.tbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600}
+.tbtn[aria-pressed=true]{background:var(--sun);color:#121a36;border-color:var(--sun)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Math Tutoring by Deni<small>Latihan interaktif</small></div>
+    <button class="tbtn" id="enBtn" aria-pressed="true">English: ON</button>
+    <button class="tbtn" id="rulesBtn">Aturan kelas</button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:40px}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.05}
+.hero h1 .en{color:#dbe4ff;font-size:.42em;margin-top:8px}
+.hero p{font-size:17px;max-width:520px;margin:16px 0 0}
+.hero p .en{color:#dbe4ff}
+.hero svg{width:100%;height:auto}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.jump a{background:#fff;color:var(--deep);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.jump a.hl{background:var(--sun);color:#121a36}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Pemodelan dengan Bentuk Aljabar<span class="en">Modelling with Algebraic Expressions</span></h1>
+      <p>Ubah cerita sehari-hari menjadi bentuk aljabar: satu huruf mewakili bilangan yang belum kita ketahui.<span class="en">Turn everyday stories into algebraic expressions: one letter stands for a number we don't know yet.</span></p>
+      <div class="jump"><a href="#materi">Materi</a><a href="#contoh">Contoh soal</a><a href="#latihan" class="hl">100 latihan soal</a></div>
+    </div>
+    <svg viewBox="0 0 520 240" role="img" aria-label="Tiga kantong berisi x kelereng dan lima kelereng lepas sama dengan 3x + 5">
+      <g fill="#ffd84a" stroke="#121a36" stroke-width="3">
+        <g transform="translate(20 60)"><path d="M20 30 Q-4 110 30 120 L90 120 Q124 110 100 30 Z"/><rect x="38" y="14" width="44" height="18" rx="6"/></g>
+        <g transform="translate(150 60)"><path d="M20 30 Q-4 110 30 120 L90 120 Q124 110 100 30 Z"/><rect x="38" y="14" width="44" height="18" rx="6"/></g>
+        <g transform="translate(280 60)"><path d="M20 30 Q-4 110 30 120 L90 120 Q124 110 100 30 Z"/><rect x="38" y="14" width="44" height="18" rx="6"/></g>
+      </g>
+      <g font-family="Lexend" font-weight="800" font-size="40" fill="#121a36" text-anchor="middle">
+        <text x="80" y="160">x</text><text x="210" y="160">x</text><text x="340" y="160">x</text>
+      </g>
+      <g fill="#ff7a4f" stroke="#121a36" stroke-width="2.5">
+        <circle cx="430" cy="110" r="14"/><circle cx="462" cy="110" r="14"/><circle cx="494" cy="110" r="14"/><circle cx="446" cy="140" r="14"/><circle cx="478" cy="140" r="14"/>
+      </g>
+      <text x="260" y="225" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="34" fill="#fff">3x + 5</text>
+      <text x="462" y="185" text-anchor="middle" font-family="Lexend" font-size="15" fill="#fff">5 kelereng</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;margin-bottom:6px}
+.sec h2 .en{font-size:.45em}
+.lead{color:var(--mut);max-width:720px;margin:0 0 26px}
+.part{border-top:3px solid var(--ink);padding-top:18px;margin-top:34px}
+.part h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.part h3 .en{font-size:.7em}
+.anat{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:var(--soft);padding:22px;border-radius:16px}
+.anat .big{font-size:clamp(44px,9vw,72px);font-weight:800;line-height:1;display:flex;gap:6px;align-items:flex-end}
+.anat .big span{display:inline-flex;flex-direction:column;align-items:center}
+.anat .big small{font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;margin-top:8px;line-height:1.3;text-align:center}
+.c1{color:var(--acc)}.c1 small{background:var(--acc);color:#fff}
+.c2{color:var(--blue)}.c2 small{background:var(--blue);color:#fff}
+.c3{color:var(--ink)}.c3 small{background:var(--sun);color:#121a36}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.defs div{padding:14px;border-left:5px solid var(--blue);background:var(--soft);border-radius:0 12px 12px 0}
+.defs b{display:block}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps li{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--deep);color:#fff;font-weight:600}
+td code{font:700 17px Lexend;color:var(--acc)}
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.warn div{background:var(--nob);border-radius:14px;padding:16px}
+.warn b{color:var(--no)}
+.ex{font-weight:700;color:var(--acc)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 2px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="sec" id="materi">
+  <div class="wrap">
+    <h2>Materi<span class="en">Lesson</span></h2>
+    <p class="lead">Ikuti bagian 1 sampai 5 secara berurutan.<span class="en">Follow parts 1 to 5 in order.</span></p>
+
+    <div class="part">
+      <h3>1. Mengenal bentuk aljabar<span class="en">1. Getting to know algebraic expressions</span></h3>
+      <p>Bentuk aljabar adalah gabungan bilangan dan huruf. Huruf dipakai untuk mewakili bilangan yang belum diketahui.<span class="en">An algebraic expression combines numbers and letters. Letters stand for unknown numbers.</span></p>
+      <div class="anat">
+        <div class="big"><span class="c1">3<small>koefisien<br>coefficient</small></span><span class="c2">x<small>variabel<br>variable</small></span><span class="c3">+</span><span class="c3">5<small>konstanta<br>constant</small></span></div>
+      </div>
+      <div class="defs">
+        <div><b>Variabel</b>Huruf pengganti bilangan yang belum diketahui, misalnya x, y, n.<span class="en">A letter replacing an unknown number, e.g. x, y, n.</span></div>
+        <div><b>Koefisien</b>Bilangan yang menempel di depan variabel. Pada 3x, koefisiennya 3.<span class="en">The number in front of a variable. In 3x the coefficient is 3.</span></div>
+        <div><b>Konstanta</b>Bilangan tanpa variabel. Pada 3x + 5, konstantanya 5.<span class="en">A number without a variable. In 3x + 5 the constant is 5.</span></div>
+        <div><b>Suku</b>Bagian yang dipisahkan tanda + atau −. 3x + 5 punya 2 suku.<span class="en">Parts separated by + or −. 3x + 5 has 2 terms.</span></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>2. Lima langkah memodelkan<span class="en">2. Five steps to model a problem</span></h3>
+      <ol class="steps">
+        <li><div><b>Baca dan pahami cerita</b>Apa yang ditanyakan? Bilangan mana yang belum diketahui?<span class="en">Read and understand. What is asked? Which number is unknown?</span></div></li>
+        <li><div><b>Misalkan dengan huruf</b>Tulis: "Misalkan harga satu pensil = x rupiah."<span class="en">Choose a letter. Write: "Let the price of one pencil = x rupiah."</span></div></li>
+        <li><div><b>Cari kata kunci</b>"lebih dari" berarti tambah, "kali" berarti kali, dan seterusnya (lihat tabel di bawah).<span class="en">Find key words. "more than" means add, "times" means multiply, and so on (see the table below).</span></div></li>
+        <li><div><b>Tulis bentuk aljabarnya</b>Susun variabel, bilangan, dan operasi sesuai urutan cerita.<span class="en">Write the expression. Arrange variables, numbers and operations in the story's order.</span></div></li>
+        <li><div><b>Periksa dengan angka</b>Coba ganti huruf dengan bilangan kecil. Apakah hasilnya masuk akal?<span class="en">Check with numbers. Replace the letter with a small number. Does the result make sense?</span></div></li>
+      </ol>
+    </div>
+
+    <div class="part">
+      <h3>3. Kamus kata kunci<span class="en">3. Key word dictionary</span></h3>
+      <table class="stack">
+        <thead><tr><th>Kalimat</th><th>Operasi</th><th>Bentuk aljabar</th></tr></thead>
+        <tbody>
+          <tr><td>Suatu bilangan ditambah 4 / 4 lebih dari n<span class="en">a number plus 4 / 4 more than n</span></td><td>tambah (+)</td><td><code>n + 4</code></td></tr>
+          <tr><td>Suatu bilangan dikurangi 4 / 4 kurang dari n<span class="en">a number minus 4 / 4 less than n</span></td><td>kurang (−)</td><td><code>n − 4</code></td></tr>
+          <tr><td>Tiga kali suatu bilangan / tiga kali lipat<span class="en">three times a number / triple</span></td><td>kali (×)</td><td><code>3n</code></td></tr>
+          <tr><td>Suatu bilangan dibagi 2 / setengah dari n<span class="en">a number divided by 2 / half of n</span></td><td>bagi (÷)</td><td><code><span class="fr"><span>n</span><span>2</span></span></code></td></tr>
+          <tr><td>Kuadrat suatu bilangan<span class="en">the square of a number</span></td><td>pangkat 2</td><td><code>n²</code></td></tr>
+          <tr><td>Dua kali jumlah n dan 3<span class="en">twice the sum of n and 3</span></td><td>kurung dulu<span class="en">brackets first</span></td><td><code>2(n + 3)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="part">
+      <h3>4. Hati-hati, sering keliru!<span class="en">4. Careful, common mistakes!</span></h3>
+      <div class="warn">
+        <div><b>"5 kurang dari x"</b> ditulis <span class="ex">x − 5</span>, bukan 5 − x.<span class="en">"5 less than x" is written x − 5, not 5 − x.</span></div>
+        <div><b>2n + 3 ≠ 2(n + 3)</b>. Yang kedua: jumlahkan dulu, baru dikali 2.<span class="en">The second one: add first, then multiply by 2.</span></div>
+        <div><b>3a + 2b</b> tidak bisa digabung menjadi 5ab, karena variabelnya berbeda.<span class="en">3a + 2b cannot be combined into 5ab, because the variables are different.</span></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>5. Menyederhanakan dan menghitung nilai<span class="en">5. Simplifying and evaluating</span></h3>
+      <div class="defs">
+        <div><b>Gabungkan suku sejenis</b>Suku sejenis punya variabel yang sama. <span class="ex">4x + 2x = 6x</span>, <span class="ex">5y + 3 − 2y = 3y + 3</span><span class="en">Combine like terms: terms with the same variable.</span></div>
+        <div><b>Buka kurung</b>Kalikan bilangan di luar kurung ke setiap suku di dalamnya. <span class="ex">3(x + 4) = 3x + 12</span><span class="en">Expand brackets: multiply the outside number by every term inside.</span></div>
+        <div><b>Substitusi</b>Ganti huruf dengan bilangan. Jika x = 4, maka <span class="ex">3x + 5 = 3 × 4 + 5 = 17</span><span class="en">Substitution: replace the letter with a number.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--soft)}
+.exs{display:grid;gap:18px}
+.exc{background:var(--bg);border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:start}
+.exc.nofig{grid-template-columns:minmax(0,1fr)}
+.exc h3{font-size:20px;margin-bottom:8px}
+.exc h3 span.n{color:var(--acc)}
+.exc .q{font-weight:600}
+.sol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sol li{background:var(--soft);border-radius:10px;padding:10px 14px;border-left:5px solid var(--blue)}
+.sol li[hidden]{display:none}
+.sol li.ans{border-left-color:var(--acc);font-weight:700}
+.nx{margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.nx.sec2{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.fig{width:100%;max-width:300px;height:auto;display:block;margin:auto}
+.fig .sh{fill:var(--soft);stroke:var(--ink);stroke-width:2.5}
+.fig .y{fill:var(--sun);stroke:#121a36;stroke-width:2}
+.fig .o{fill:var(--acc);stroke:#121a36;stroke-width:1.5}
+.fig .bl{fill:var(--blue);stroke:#121a36;stroke-width:1.5}
+.fig .lb{font:700 17px Lexend,sans-serif;fill:var(--acc);text-anchor:middle}
+.fig .tx{font:500 13px Lexend,sans-serif;fill:var(--ink);text-anchor:middle}
+.fig .stk{stroke:#d9932b;stroke-width:5;stroke-linecap:round}
+@media(max-width:700px){.exc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec alt" id="contoh">
+  <div class="wrap">
+    <h2>Contoh soal<span class="en">Worked examples</span></h2>
+    <p class="lead">Tekan "Langkah berikutnya" untuk membuka penyelesaian satu per satu. Coba tebak dulu sebelum membuka!<span class="en">Press "Next step" to reveal the solution one step at a time. Try to guess first!</span></p>
+    <div class="exs" id="exs"></div>
+  </div>
+</section>
+
+<style>
+.lat .wrap{display:grid;gap:20px}
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.score div{background:var(--soft);border-radius:14px;padding:12px 18px;flex:1 1 120px}
+.score b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.score .k b{color:var(--ok)}.score .s b{color:var(--no)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.grid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.grid button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid button.no{background:var(--no);border-color:var(--no);color:#fff}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.card{border:3px solid var(--ink);border-radius:20px;padding:22px;display:grid;gap:16px}
+.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qh .nm{font-size:26px;font-weight:800;margin-right:6px}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.pill.t{background:var(--sun);color:#121a36}
+.qt{font-size:19px;font-weight:600;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:56px;font-size:18px;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px;font-weight:800}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.opt:disabled{cursor:default}
+.isi{display:flex;gap:10px;flex-wrap:wrap}
+.isi input{font:600 18px Lexend,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;min-height:48px;width:min(100%,240px);background:var(--bg);color:var(--ink)}
+.fb{border-radius:14px;padding:14px 16px}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.fb b.v{font-size:18px}
+.fb.ok b.v{color:var(--ok)}.fb.no b.v{color:var(--no)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.nav button{min-height:44px;border-radius:999px;padding:10px 20px;font-weight:700;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.nav .go{background:var(--blue);border-color:var(--blue);color:#fff}
+.small{font-size:13px;color:var(--mut)}
+.reset{background:transparent;border:2px solid var(--no);color:var(--no);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;justify-self:start}
+</style>
+<section class="sec lat" id="latihan">
+  <div class="wrap">
+    <div>
+      <h2>100 latihan soal<span class="en">100 practice questions</span></h2>
+      <p class="lead" style="margin-bottom:0">Pilih nomor soal atau kategori. Setiap jawaban langsung dinilai dan ada pembahasannya.<span class="en">Choose a question number or a category. Every answer is checked straight away, with an explanation.</span></p>
+    </div>
+    <div class="score">
+      <div class="k"><b id="sOk">0</b>Benar<span class="en">Correct</span></div>
+      <div class="s"><b id="sNo">0</b>Salah<span class="en">Wrong</span></div>
+      <div><b id="sDone">0/100</b>Dikerjakan<span class="en">Answered</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <button class="reset" id="reset">Ulangi semua soal</button>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#dbe4ff;padding:26px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(10,16,40,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);color:var(--ink);border-radius:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.mhead{background:var(--acc);color:#fff;padding:22px 24px;border-radius:22px 22px 0 0}
+.mhead h2{font-size:28px;font-weight:800}
+.mhead .en{color:#ffe3d8}
+.rules{list-style:none;margin:0;padding:10px 24px}
+.rules li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.rules li:last-child{border:0}
+.rules svg{width:52px;height:52px}
+.mbtn{margin:6px 24px 24px;width:calc(100% - 48px);background:var(--blue);color:#fff;border:0;border-radius:999px;min-height:50px;font-weight:800;font-size:17px}
+</style>
+<footer class="foot"><div class="wrap">Math Tutoring by Deni · Pemodelan dengan Bentuk Aljabar</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <div class="mhead"><h2 id="mt">Aturan kelas</h2><span class="en">Class rules</span></div>
+    <ul class="rules">
+      <li><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#2f5bea"/><path d="M12 18h18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-8l-6 5v-5h-4a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z" fill="#fff"/><path d="M36 22h4a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v4l-5-4" fill="#ffd84a"/></svg><div>Berbicara secara bergantian.<span class="en">Take turns when speaking.</span></div></li>
+      <li><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#e8542a"/><rect x="15" y="12" width="18" height="28" rx="2" fill="#fff"/><circle cx="29" cy="27" r="2" fill="#e8542a"/><path d="M34 26h9m-4-4 4 4-4 4" stroke="#ffd84a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div>Meminta izin jika ingin meninggalkan kelas.<span class="en">Ask for permission if you need to leave the class.</span></div></li>
+      <li><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#121a36"/><rect x="9" y="18" width="22" height="16" rx="3" fill="#fff"/><path d="M31 23l8-4v14l-8-4z" fill="#fff"/><rect x="38" y="25" width="0" height="0"/><path d="M41 12a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4z" fill="#ffd84a"/></svg><div>Menyalakan kamera dan mikrofon jika diperlukan.<span class="en">Turn on your camera and microphone when needed.</span></div></li>
+    </ul>
+    <button class="mbtn" id="mClose">Saya mengerti</button>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- English toggle ---------- */
+const enBtn=$('#enBtn');
+function setEn(on){document.body.classList.toggle('noen',!on);enBtn.setAttribute('aria-pressed',on);enBtn.textContent='English: '+(on?'ON':'OFF');store.set('alj-en',on)}
+setEn(store.get('alj-en')!==false);
+enBtn.addEventListener('click',()=>setEn(document.body.classList.contains('noen')));
+
+/* ---------- Modal ---------- */
+const modal=$('#modal');
+const openM=()=>{modal.hidden=false;$('#mClose').focus()};
+const closeM=()=>{modal.hidden=true};
+$('#rulesBtn').addEventListener('click',openM);
+$('#mClose').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
+
+/* ---------- helpers ---------- */
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const S=(w,h,inner)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="ilustrasi">${inner}</svg>`;
+const rectF=(top,side)=>S(270,150,`<rect x="40" y="28" width="170" height="92" class="sh"/><text x="125" y="20" class="lb">${top}</text><text x="218" y="80" class="lb" style="text-anchor:start">${side}</text>`);
+const squareF=s=>S(240,170,`<rect x="60" y="30" width="110" height="110" class="sh"/><text x="115" y="22" class="lb">${s}</text><text x="178" y="90" class="lb" style="text-anchor:start">${s}</text>`);
+const triF=(a,b,c)=>S(260,170,`<polygon points="30,135 220,135 125,25" class="sh"/><text x="58" y="75" class="lb">${a}</text><text x="200" y="75" class="lb">${b}</text><text x="125" y="160" class="lb">${c}</text>`);
+const rtriF=(a,t)=>S(240,170,`<polygon points="50,135 200,135 50,25" class="sh"/><rect x="50" y="121" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="125" y="160" class="lb">${a}</text><text x="32" y="85" class="lb">${t}</text>`);
+const hexF=s=>S(240,170,`<polygon points="80,25 160,25 200,85 160,145 80,145 40,85" class="sh"/><text x="120" y="18" class="lb">${s}</text><text x="120" y="95" class="tx">segi enam beraturan</text>`);
+const cubeF=s=>S(220,170,`<polygon points="40,60 130,60 130,150 40,150" class="sh"/><polygon points="40,60 80,25 170,25 130,60" class="sh"/><polygon points="130,60 170,25 170,115 130,150" class="sh"/><text x="85" y="166" class="lb">${s}</text><text x="182" y="80" class="lb">${s}</text>`);
+const splitF=(h,a,b)=>S(280,150,`<rect x="40" y="28" width="110" height="92" class="sh"/><rect x="150" y="28" width="80" height="92" class="sh" style="fill:var(--sun)"/><text x="95" y="20" class="lb">${a}</text><text x="190" y="20" class="lb">${b}</text><text x="25" y="80" class="lb">${h}</text>`);
+const pencil=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="14" height="70" class="y"/><polygon points="0,70 14,70 7,88" class="o"/><rect x="0" y="-8" width="14" height="8" class="bl"/><text x="7" y="108" class="lb" style="font-size:15px">${t}</text></g>`;
+const book=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="0" y="10" width="50" height="66" rx="3" class="bl"/><rect x="6" y="16" width="38" height="12" fill="#fff"/><text x="25" y="106" class="lb" style="font-size:15px">${t}</text></g>`;
+const pen=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="2" y="4" width="10" height="74" rx="4" class="o"/><rect x="0" y="0" width="14" height="24" rx="3" class="bl"/><text x="7" y="106" class="lb" style="font-size:15px">${t}</text></g>`;
+const shopF=list=>{let x=12,g='';for(const [k,n,t] of list){for(let i=0;i<n;i++){g+=k==='book'?book(x,8,t):k==='pen'?pen(x,8,t):pencil(x,14,t);x+=k==='book'?60:30}x+=14}return S(Math.max(x,160),125,g)};
+const bag=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M14 22 Q-3 80 22 88 L62 88 Q86 80 70 22 Z" class="y"/><rect x="26" y="10" width="32" height="14" rx="5" class="y"/><text x="42" y="68" class="lb" style="fill:#121a36;font-size:22px">n</text></g>`;
+const bagsF=(b,m)=>{let g='';for(let i=0;i<b;i++)g+=bag(10+i*90,10);for(let i=0;i<m;i++)g+=`<circle cx="${b*90+30+(i%3)*28}" cy="${50+Math.floor(i/3)*28}" r="12" class="o"/>`;return S(b*90+110,110,g)};
+const eggBox=(x,y)=>{let g=`<rect x="${x}" y="${y}" width="120" height="54" rx="8" class="bl"/>`;for(let r=0;r<2;r++)for(let c=0;c<5;c++)g+=`<ellipse cx="${x+16+c*22}" cy="${y+15+r*24}" rx="8" ry="10" fill="#fff" stroke="#121a36"/>`;return g};
+const eggsF=()=>S(330,100,eggBox(10,15)+eggBox(145,15)+`<text x="300" y="50" class="lb">…</text><text x="165" y="92" class="tx">1 kotak = 10 telur, ada k kotak</text>`);
+const ropeF=()=>S(300,90,`<line x1="20" y1="40" x2="280" y2="40" stroke="#d9932b" stroke-width="8" stroke-linecap="round"/>${[85,150,215].map(x=>`<line x1="${x}" y1="25" x2="${x}" y2="55" stroke="var(--acc)" stroke-width="3" stroke-dasharray="4 3"/>`).join('')}<text x="150" y="80" class="lb">t meter</text>`);
+const matchF=()=>{let g='',ox=10;const s=34;for(let n=1;n<=3;n++){for(let i=0;i<n;i++){const x=ox+i*s;g+=`<line x1="${x+3}" y1="20" x2="${x+s-3}" y2="20" class="stk"/><line x1="${x+3}" y1="${20+s}" x2="${x+s-3}" y2="${20+s}" class="stk"/>`}for(let i=0;i<=n;i++){const x=ox+i*s;g+=`<line x1="${x}" y1="23" x2="${x}" y2="${17+s}" class="stk"/>`}g+=`<text x="${ox+n*s/2}" y="80" class="tx">${n} persegi</text><text x="${ox+n*s/2}" y="98" class="lb" style="font-size:15px">${3*n+1} batang</text>`;ox+=n*s+30}return S(ox,108,g)};
+const tablesF=()=>{let g='',ox=10;for(let n=1;n<=3;n++){const w=34;g+=`<circle cx="${ox+6}" cy="50" r="7" class="o"/>`;for(let i=0;i<n;i++){const x=ox+16+i*w;g+=`<rect x="${x}" y="34" width="${w}" height="32" class="bl" style="stroke:#fff"/><circle cx="${x+w/2}" cy="24" r="7" class="o"/><circle cx="${x+w/2}" cy="76" r="7" class="o"/>`}const e=ox+16+n*w;g+=`<circle cx="${e+10}" cy="50" r="7" class="o"/><text x="${(ox+e+16)/2}" y="102" class="tx">${n} meja: ${2*n+2} kursi</text>`;ox=e+38}return S(ox,112,g)};
+const dotsF=()=>{let g='',ox=14;for(let n=1;n<=4;n++){for(let i=0;i<n;i++)for(let r=0;r<2;r++)g+=`<circle cx="${ox+i*18}" cy="${24+r*18}" r="6" class="bl"/>`;g+=`<text x="${ox+(n-1)*9}" y="80" class="tx">pola ${n}</text>`;ox+=n*18+30}return S(ox,92,g)};
+const numFmt=n=>Number(n).toLocaleString('id-ID');
+
+/* ---------- Worked examples ---------- */
+const EX=[
+ {t:'Kalimat menjadi bentuk aljabar',te:'Words into an expression',q:'Tulislah bentuk aljabar dari: "Tujuh lebih dari dua kali suatu bilangan."',qe:'Write an expression for: "Seven more than twice a number."',s:[
+  ['Misalkan bilangan itu = n.','Let the number = n.'],
+  ['"Dua kali suatu bilangan" → 2n.','"Twice a number" → 2n.'],
+  ['"Tujuh lebih dari" berarti ditambah 7 → 2n + 7.','"Seven more than" means add 7 → 2n + 7.'],
+  ['Periksa: jika n = 3, maka 2 × 3 + 7 = 13. Masuk akal!','Check: if n = 3, then 2 × 3 + 7 = 13. Makes sense!'],
+  ['Jawaban: 2n + 7','Answer: 2n + 7']]},
+ {t:'Belanja alat tulis',te:'Buying stationery',q:'Dina membeli 3 buku dan 2 pensil. Harga sebuah buku b rupiah dan sebuah pensil p rupiah. Tulis bentuk aljabar total harganya. Lalu hitung jika b = 6.000 dan p = 2.500.',qe:'Dina buys 3 books and 2 pencils. A book costs b rupiah and a pencil p rupiah. Write the total cost, then work it out if b = 6,000 and p = 2,500.',f:()=>shopF([['book',3,'b'],['pencil',2,'p']]),s:[
+  ['3 buku → 3 × b = 3b.','3 books → 3 × b = 3b.'],
+  ['2 pensil → 2 × p = 2p.','2 pencils → 2 × p = 2p.'],
+  ['Total harga = 3b + 2p (tidak bisa digabung, variabelnya beda).','Total cost = 3b + 2p (cannot combine, different variables).'],
+  ['Substitusi: 3(6.000) + 2(2.500) = 18.000 + 5.000.','Substitute: 3(6,000) + 2(2,500) = 18,000 + 5,000.'],
+  ['Jawaban: 3b + 2p = Rp23.000','Answer: 3b + 2p = Rp23,000']]},
+ {t:'Soal umur',te:'Age problem',q:'Umur Rani sekarang r tahun. Umur ibu sama dengan 3 kali umur Rani ditambah 2 tahun. Tulis bentuk aljabar umur ibu 5 tahun lagi.',qe:'Rani is r years old. Her mother\'s age is 3 times Rani\'s age plus 2. Write an expression for the mother\'s age in 5 years.',s:[
+  ['Umur ibu sekarang: 3r + 2.','Mother\'s age now: 3r + 2.'],
+  ['"5 tahun lagi" berarti ditambah 5: (3r + 2) + 5.','"In 5 years" means add 5: (3r + 2) + 5.'],
+  ['Gabungkan konstanta: 2 + 5 = 7.','Combine the constants: 2 + 5 = 7.'],
+  ['Jawaban: 3r + 7','Answer: 3r + 7']]},
+ {t:'Keliling dan luas',te:'Perimeter and area',q:'Sebuah persegi panjang memiliki panjang (x + 4) cm dan lebar x cm. Tulis bentuk aljabar keliling dan luasnya. Hitung keduanya jika x = 3.',qe:'A rectangle has length (x + 4) cm and width x cm. Write expressions for its perimeter and area. Work both out for x = 3.',f:()=>rectF('x + 4','x'),s:[
+  ['Keliling = 2 × (panjang + lebar) = 2(x + 4 + x).','Perimeter = 2 × (length + width) = 2(x + 4 + x).'],
+  ['= 2(2x + 4) = 4x + 8.','= 2(2x + 4) = 4x + 8.'],
+  ['Luas = panjang × lebar = x(x + 4) = x² + 4x.','Area = length × width = x(x + 4) = x² + 4x.'],
+  ['Jika x = 3: keliling = 4(3) + 8 = 20 cm, luas = 9 + 12 = 21 cm².','If x = 3: perimeter = 4(3) + 8 = 20 cm, area = 9 + 12 = 21 cm².'],
+  ['Jawaban: K = 4x + 8, L = x² + 4x','Answer: P = 4x + 8, A = x² + 4x']]},
+ {t:'Pola batang korek api',te:'Matchstick pattern',q:'Perhatikan pola persegi dari batang korek api. Tulis bentuk aljabar banyak batang untuk n persegi, lalu hitung untuk 20 persegi.',qe:'Look at the matchstick square pattern. Write an expression for the number of sticks for n squares, then find it for 20 squares.',f:matchF,s:[
+  ['Banyak batang: 4, 7, 10, … Selisihnya selalu 3.','Sticks: 4, 7, 10, … The difference is always 3.'],
+  ['Selisih 3 berarti bentuknya dimulai dari 3n.','A difference of 3 means the expression starts with 3n.'],
+  ['Cek n = 1: 3 × 1 = 3, padahal seharusnya 4. Jadi ditambah 1 → 3n + 1.','Check n = 1: 3 × 1 = 3 but it should be 4. So add 1 → 3n + 1.'],
+  ['Untuk n = 20: 3(20) + 1 = 61.','For n = 20: 3(20) + 1 = 61.'],
+  ['Jawaban: 3n + 1, dan 20 persegi butuh 61 batang','Answer: 3n + 1, and 20 squares need 61 sticks']]}
+];
+const exBox=$('#exs');
+exBox.innerHTML=EX.map((e,i)=>`<article class="exc ${e.f?'':'nofig'}" data-i="${i}">
+ <div><h3><span class="n">Contoh ${i+1}.</span> ${e.t}<span class="en">Example ${i+1}. ${e.te}</span></h3>
+ <p class="q">${e.q}<span class="en">${e.qe}</span></p>
+ <ol class="sol">${e.s.map((s,j)=>`<li ${j===e.s.length-1?'class="ans"':''} hidden>${s[0]}<span class="en">${s[1]}</span></li>`).join('')}</ol>
+ <button class="nx" data-a="next">Langkah berikutnya</button> <button class="nx sec2" data-a="all">Tampilkan semua</button></div>
+ ${e.f?`<div>${e.f()}</div>`:''}</article>`).join('');
+exBox.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const art=b.closest('.exc');const lis=[...art.querySelectorAll('.sol li')];
+ if(b.dataset.a==='all'){lis.forEach(l=>l.hidden=false)}else{const h=lis.find(l=>l.hidden);if(h)h.hidden=false}
+ const left=lis.some(l=>l.hidden);const nx=art.querySelector('[data-a=next]');
+ if(!left){nx.textContent='Tutup lagi';nx.dataset.a='hide';art.querySelector('[data-a=all]').hidden=true}
+ if(b.dataset.a==='hide'){lis.forEach(l=>l.hidden=true);b.textContent='Langkah berikutnya';b.dataset.a='next';art.querySelector('[data-a=all]').hidden=false}});
+
+/* ---------- 100 questions ---------- */
+const CAT={A:['Unsur & penyederhanaan','Parts & simplifying'],B:['Kalimat → aljabar','Words → algebra'],C:['Kehidupan sehari-hari','Everyday life'],D:['Bangun datar & ruang','Shapes'],E:['Nilai & pola','Values & patterns']};
+/* o: first option is the correct one (shuffled on display). a: answer for isian (number) / bs (true|false) */
+const Q=[
+/* A */
+{c:'A',t:'pg',q:'Pada bentuk aljabar 5x + 3, variabelnya adalah …',e:'In 5x + 3, the variable is …',o:['x','5','3','5x'],x:'Variabel adalah huruf yang mewakili bilangan yang belum diketahui, yaitu x.',xe:'The variable is the letter standing for the unknown number: x.'},
+{c:'A',t:'pg',q:'Koefisien x pada bentuk 7x − 4 adalah …',e:'The coefficient of x in 7x − 4 is …',o:['7','−4','x','4'],x:'Koefisien adalah bilangan di depan variabel. Di depan x ada 7.',xe:'The coefficient is the number in front of the variable: 7.'},
+{c:'A',t:'pg',q:'Konstanta pada bentuk 2a + 9 adalah …',e:'The constant in 2a + 9 is …',o:['9','2','a','2a'],x:'Konstanta adalah bilangan tanpa variabel, yaitu 9.',xe:'The constant is the number without a variable: 9.'},
+{c:'A',t:'is',q:'Berapa banyak suku pada bentuk 4x + 3y − 6?',e:'How many terms are in 4x + 3y − 6?',a:3,x:'Sukunya: 4x, 3y, dan −6. Jadi ada 3 suku.',xe:'The terms are 4x, 3y and −6, so there are 3 terms.'},
+{c:'A',t:'pg',q:'Konstanta pada bentuk 3p − 8 adalah …',e:'The constant in 3p − 8 is …',o:['−8','8','3','p'],x:'Tanda di depan bilangan ikut. Konstantanya −8.',xe:'The sign in front belongs to the number. The constant is −8.'},
+{c:'A',t:'bs',q:'Pada bentuk 6m, angka 6 disebut koefisien.',e:'In 6m, the number 6 is called the coefficient.',a:true,x:'Benar. 6 menempel di depan variabel m, jadi 6 adalah koefisien.',xe:'True. 6 sits in front of the variable m, so it is the coefficient.'},
+{c:'A',t:'pg',q:'Koefisien y pada bentuk y + 10 adalah …',e:'The coefficient of y in y + 10 is …',o:['1','0','10','y'],x:'y sama dengan 1y, jadi koefisiennya 1.',xe:'y is the same as 1y, so the coefficient is 1.'},
+{c:'A',t:'pg',q:'Suku yang sejenis dengan 4x adalah …',e:'Which term is a like term of 4x?',o:['−9x','4y','4x²','4'],x:'Suku sejenis memiliki variabel dan pangkat yang sama. −9x sama-sama memiliki x berpangkat 1.',xe:'Like terms have the same variable and power. −9x also has x to the power 1.'},
+{c:'A',t:'bs',q:'3a dan 3b adalah suku sejenis.',e:'3a and 3b are like terms.',a:false,x:'Salah. Variabelnya berbeda (a dan b), jadi bukan suku sejenis.',xe:'False. The variables are different (a and b), so they are not like terms.'},
+{c:'A',t:'is',q:'Koefisien n pada bentuk −5n + 2 adalah …',e:'The coefficient of n in −5n + 2 is …',a:-5,x:'Bilangan di depan n adalah −5 (tanda minus ikut).',xe:'The number in front of n is −5 (the minus sign is included).'},
+{c:'A',t:'pg',q:'Bentuk aljabar yang memiliki tepat 2 suku adalah …',e:'Which expression has exactly 2 terms?',o:['3x + 2','3x','3x + 2y − 1','7'],x:'3x + 2 terdiri dari suku 3x dan 2.',xe:'3x + 2 has the terms 3x and 2.'},
+{c:'A',t:'pg',q:'Koefisien x² pada bentuk 2x² + 5x − 1 adalah …',e:'The coefficient of x² in 2x² + 5x − 1 is …',o:['2','5','−1','1'],x:'Bilangan di depan x² adalah 2.',xe:'The number in front of x² is 2.'},
+{c:'A',t:'pg',q:'Bentuk sederhana dari 3x + 5x adalah …',e:'Simplify 3x + 5x.',o:['8x','15x','8x²','8'],x:'Suku sejenis: jumlahkan koefisiennya. 3 + 5 = 8, jadi 8x.',xe:'Like terms: add the coefficients. 3 + 5 = 8, so 8x.'},
+{c:'A',t:'pg',q:'Bentuk sederhana dari 7a − 2a + 4 adalah …',e:'Simplify 7a − 2a + 4.',o:['5a + 4','9a + 4','9a','5a − 4'],x:'7a − 2a = 5a, konstanta 4 tetap. Hasil: 5a + 4.',xe:'7a − 2a = 5a, and the constant 4 stays. Result: 5a + 4.'},
+{c:'A',t:'pg',q:'Bentuk sederhana dari 2x + 3y + 4x − y adalah …',e:'Simplify 2x + 3y + 4x − y.',o:['6x + 2y','6x + 4y','8xy','2x + 2y'],x:'Kelompokkan: (2x + 4x) + (3y − y) = 6x + 2y.',xe:'Group them: (2x + 4x) + (3y − y) = 6x + 2y.'},
+{c:'A',t:'bs',q:'2x + 3 dapat disederhanakan menjadi 5x.',e:'2x + 3 can be simplified to 5x.',a:false,x:'Salah. 2x dan 3 bukan suku sejenis, jadi tidak bisa dijumlahkan.',xe:'False. 2x and 3 are not like terms, so they cannot be added.'},
+{c:'A',t:'is',q:'9k − 4k = …k. Isi bilangan yang tepat.',e:'9k − 4k = …k. Fill in the number.',a:5,x:'9 − 4 = 5, jadi 9k − 4k = 5k.',xe:'9 − 4 = 5, so 9k − 4k = 5k.'},
+{c:'A',t:'pg',q:'Hasil dari 3(x + 2) adalah …',e:'Expand 3(x + 2).',o:['3x + 6','3x + 2','x + 6','3x + 5'],x:'Kalikan 3 ke setiap suku: 3 × x + 3 × 2 = 3x + 6.',xe:'Multiply 3 by each term: 3 × x + 3 × 2 = 3x + 6.'},
+{c:'A',t:'pg',q:'Bentuk sederhana dari 2(a − 4) + a adalah …',e:'Simplify 2(a − 4) + a.',o:['3a − 8','3a − 4','2a − 8','3a + 8'],x:'2(a − 4) = 2a − 8. Lalu 2a − 8 + a = 3a − 8.',xe:'2(a − 4) = 2a − 8. Then 2a − 8 + a = 3a − 8.'},
+{c:'A',t:'bs',q:'Pada bentuk 10 − 3t, koefisien t adalah −3.',e:'In 10 − 3t, the coefficient of t is −3.',a:true,x:'Benar. Tanda minus di depan 3t ikut menjadi bagian koefisien.',xe:'True. The minus sign in front of 3t is part of the coefficient.'},
+/* B */
+{c:'B',t:'pg',q:'"Suatu bilangan ditambah 7" ditulis …',e:'"A number plus 7" is written …',o:['n + 7','7n','n − 7','7 − n'],x:'Misalkan bilangan = n. Ditambah 7 → n + 7.',xe:'Let the number be n. Plus 7 → n + 7.'},
+{c:'B',t:'pg',q:'"5 kurang dari suatu bilangan x" ditulis …',e:'"5 less than a number x" is written …',o:['x − 5','5 − x','5x','x + 5'],x:'"5 kurang dari x" berarti x dikurangi 5: x − 5. Hati-hati urutannya!',xe:'"5 less than x" means x minus 5: x − 5. Watch the order!'},
+{c:'B',t:'pg',q:'"Tiga kali suatu bilangan y" ditulis …',e:'"Three times a number y" is written …',o:['3y','y + 3','y³','3 − y'],x:'Tiga kali y = 3 × y = 3y.',xe:'Three times y = 3 × y = 3y.'},
+{c:'B',t:'pg',q:'"Setengah dari suatu bilangan p" ditulis …',e:'"Half of a number p" is written …',o:[fr('p',2),'2p','p − 2','p + 2'],x:'Setengah dari p berarti p dibagi 2.',xe:'Half of p means p divided by 2.'},
+{c:'B',t:'pg',q:'"Dua kali suatu bilangan, kemudian ditambah 4" ditulis …',e:'"Twice a number, then add 4" is written …',o:['2n + 4','2(n + 4)','n + 6','4n + 2'],x:'Kalikan dulu: 2n. Lalu tambah 4: 2n + 4.',xe:'Multiply first: 2n. Then add 4: 2n + 4.'},
+{c:'B',t:'pg',q:'"Suatu bilangan ditambah 4, kemudian hasilnya dikali 2" ditulis …',e:'"A number plus 4, then the result times 2" is written …',o:['2(n + 4)','2n + 4','n + 8','4n + 2'],x:'Tambah dulu (n + 4), lalu seluruh hasilnya dikali 2 → pakai kurung: 2(n + 4).',xe:'Add first (n + 4), then multiply the whole result by 2 → use brackets: 2(n + 4).'},
+{c:'B',t:'pg',q:'"Kuadrat suatu bilangan a" ditulis …',e:'"The square of a number a" is written …',o:['a²','2a','a + 2','a × 2'],x:'Kuadrat berarti dikali dirinya sendiri: a × a = a².',xe:'Square means multiplied by itself: a × a = a².'},
+{c:'B',t:'pg',q:'"8 lebih dari tiga kali bilangan m" ditulis …',e:'"8 more than three times m" is written …',o:['3m + 8','8m + 3','3m − 8','3(m + 8)'],x:'Tiga kali m = 3m. "8 lebih dari" berarti tambah 8: 3m + 8.',xe:'Three times m = 3m. "8 more than" means add 8: 3m + 8.'},
+{c:'B',t:'pg',q:'"Selisih x dan 10" (x lebih besar dari 10) ditulis …',e:'"The difference of x and 10" (x is bigger than 10) is written …',o:['x − 10','10 − x','10x','x + 10'],x:'Bilangan yang lebih besar dikurangi yang lebih kecil: x − 10.',xe:'The bigger number minus the smaller: x − 10.'},
+{c:'B',t:'pg',q:'"Hasil bagi bilangan b oleh 5" ditulis …',e:'"b divided by 5" is written …',o:[fr('b',5),fr(5,'b'),'5b','b − 5'],x:'b dibagi 5 ditulis b per 5.',xe:'b divided by 5 is written b over 5.'},
+{c:'B',t:'bs',q:'"4 kurang dari y" ditulis 4 − y.',e:'"4 less than y" is written 4 − y.',a:false,x:'Salah. Yang benar y − 4 (y dikurangi 4).',xe:'False. The correct form is y − 4 (y minus 4).'},
+{c:'B',t:'pg',q:'"Jumlah x dan y, kemudian dikali 3" ditulis …',e:'"The sum of x and y, then times 3" is written …',o:['3(x + y)','3x + y','x + 3y','3xy'],x:'Jumlah dulu (x + y), lalu dikali 3: 3(x + y).',xe:'Sum first (x + y), then times 3: 3(x + y).'},
+{c:'B',t:'pg',q:'Bentuk 2x − 1 dapat dibaca …',e:'The expression 2x − 1 can be read as …',o:[['satu kurang dari dua kali x','one less than twice x'],['dua kurang dari x','two less than x'],['dua kali selisih x dan 1','twice the difference of x and 1'],['x kurang dari 2','x less than 2']],x:'2x adalah "dua kali x", lalu dikurangi 1: "satu kurang dari dua kali x".',xe:'2x is "twice x", then minus 1: "one less than twice x".'},
+{c:'B',t:'pg',q:'"Sepertiga dari bilangan k, lalu dikurangi 2" ditulis …',e:'"A third of k, then minus 2" is written …',o:[fr('k',3)+' − 2',fr('k − 2',3),'3k − 2','k − 6'],x:'Sepertiga dari k = k dibagi 3. Lalu dikurangi 2.',xe:'A third of k = k divided by 3. Then subtract 2.'},
+{c:'B',t:'pg',q:'"Dua kali kuadrat suatu bilangan n" ditulis …',e:'"Twice the square of n" is written …',o:['2n²','(2n)²','n² + 2','4n'],x:'Kuadrat n = n². Dua kalinya = 2n².',xe:'The square of n = n². Twice that = 2n².'},
+{c:'B',t:'bs',q:'"Lima kali jumlah a dan 2" ditulis 5(a + 2).',e:'"Five times the sum of a and 2" is written 5(a + 2).',a:true,x:'Benar. Jumlah a dan 2 ditulis dalam kurung, lalu dikali 5.',xe:'True. The sum a + 2 goes in brackets, then is multiplied by 5.'},
+{c:'B',t:'pg',q:'Jika n adalah bilangan genap, bilangan genap berikutnya adalah …',e:'If n is an even number, the next even number is …',o:['n + 2','n + 1','2n','n²'],x:'Bilangan genap berurutan selisihnya 2 (misal 4, 6, 8). Jadi n + 2.',xe:'Consecutive even numbers differ by 2 (e.g. 4, 6, 8). So n + 2.'},
+{c:'B',t:'pg',q:'Tiga bilangan asli berurutan, yang terkecil n. Jumlah ketiganya adalah …',e:'Three consecutive whole numbers, the smallest is n. Their sum is …',o:['3n + 3','3n','n + 3','3n + 6'],x:'Bilangannya n, n + 1, n + 2. Jumlah = 3n + 3.',xe:'The numbers are n, n + 1, n + 2. Sum = 3n + 3.'},
+{c:'B',t:'pg',q:'"Bilangan x dikurangkan dari 20" ditulis …',e:'"x subtracted from 20" is written …',o:['20 − x','x − 20','20x',fr('x',20)],x:'"Dikurangkan dari 20" berarti 20 yang dikurangi x: 20 − x.',xe:'"Subtracted from 20" means 20 take away x: 20 − x.'},
+{c:'B',t:'bs',q:'"Dua kali (n − 3)" sama dengan 2n − 6.',e:'"Twice (n − 3)" equals 2n − 6.',a:true,x:'Benar. 2(n − 3) = 2n − 6.',xe:'True. 2(n − 3) = 2n − 6.'},
+/* C */
+{c:'C',t:'pg',q:'Harga sebuah pensil x rupiah. Bentuk aljabar harga 4 pensil adalah …',e:'A pencil costs x rupiah. The cost of 4 pencils is …',f:()=>shopF([['pencil',4,'x']]),o:['4x','x + 4',fr('x',4),'x − 4'],x:'4 pensil masing-masing x rupiah: 4 × x = 4x.',xe:'4 pencils at x rupiah each: 4 × x = 4x.'},
+{c:'C',t:'pg',q:'Harga buku b rupiah dan pulpen p rupiah. Rina membeli 2 buku dan 3 pulpen. Total harganya …',e:'A book costs b and a pen costs p. Rina buys 2 books and 3 pens. The total is …',f:()=>shopF([['book',2,'b'],['pen',3,'p']]),o:['2b + 3p','5bp','3b + 2p','6bp'],x:'2 buku → 2b, 3 pulpen → 3p. Total: 2b + 3p.',xe:'2 books → 2b, 3 pens → 3p. Total: 2b + 3p.'},
+{c:'C',t:'pg',q:'Umur Andi sekarang a tahun. Umur Andi 5 tahun lagi adalah …',e:'Andi is a years old now. His age in 5 years is …',o:['a + 5','a − 5','5a','5 − a'],x:'"5 tahun lagi" berarti bertambah 5: a + 5.',xe:'"In 5 years" means add 5: a + 5.'},
+{c:'C',t:'pg',q:'Umur ayah 3 kali umur Budi. Jika umur Budi b tahun, umur ayah adalah …',e:'Dad is 3 times as old as Budi. If Budi is b years old, Dad is …',o:['3b','b + 3',fr('b',3),'b³'],x:'3 kali b = 3b.',xe:'3 times b = 3b.'},
+{c:'C',t:'pg',q:'Kakak 4 tahun lebih tua dari Dina yang berumur d tahun. Umur kakak 3 tahun yang lalu adalah …',e:'The older sibling is 4 years older than Dina (d years). The sibling\'s age 3 years ago was …',o:['d + 1','d − 3','d + 7','d + 4'],x:'Umur kakak sekarang d + 4. Tiga tahun lalu: d + 4 − 3 = d + 1.',xe:'Sibling now: d + 4. Three years ago: d + 4 − 3 = d + 1.'},
+{c:'C',t:'pg',q:'Sita punya uang Rp50.000. Ia membeli k kue seharga Rp4.000 per kue. Sisa uangnya …',e:'Sita has Rp50,000. She buys k cakes at Rp4,000 each. Her money left is …',o:['50.000 − 4.000k','4.000k − 50.000','46.000k','50.000 + 4.000k'],x:'Uang yang dipakai 4.000k. Sisa = 50.000 − 4.000k.',xe:'Money spent is 4,000k. Left = 50,000 − 4,000k.'},
+{c:'C',t:'pg',q:'Satu kantong berisi n kelereng. Doni punya 3 kantong dan 5 kelereng lepas. Banyak kelereng Doni …',e:'One bag holds n marbles. Doni has 3 bags and 5 loose marbles. How many marbles?',f:()=>bagsF(3,5),o:['3n + 5','5n + 3','8n','3(n + 5)'],x:'3 kantong → 3n, ditambah 5 kelereng lepas: 3n + 5.',xe:'3 bags → 3n, plus 5 loose marbles: 3n + 5.'},
+{c:'C',t:'pg',q:'Tarif ojek: Rp5.000 untuk naik, ditambah Rp2.000 per km. Tarif untuk perjalanan d km adalah …',e:'Ride fare: Rp5,000 to start plus Rp2,000 per km. The fare for d km is …',o:['5.000 + 2.000d','7.000d','2.000 + 5.000d','5.000d + 2.000d'],x:'Biaya tetap 5.000, biaya per km 2.000 × d. Total 5.000 + 2.000d.',xe:'Fixed cost 5,000, per-km cost 2,000 × d. Total 5,000 + 2,000d.'},
+{c:'C',t:'pg',q:'Sebuah kelas memiliki l siswa laki-laki dan p siswa perempuan. Hari ini 3 siswa tidak hadir. Banyak siswa yang hadir …',e:'A class has l boys and p girls. Today 3 students are absent. How many are present?',o:['l + p − 3','l + p + 3','3lp','lp − 3'],x:'Total siswa l + p, dikurangi 3 yang tidak hadir.',xe:'Total l + p, minus the 3 absent.'},
+{c:'C',t:'pg',q:'Seutas tali sepanjang t meter dipotong menjadi 4 bagian sama panjang. Panjang setiap bagian …',e:'A rope t metres long is cut into 4 equal parts. Each part is …',f:ropeF,o:[fr('t',4),'4t','t − 4','t + 4'],x:'Dibagi 4 bagian sama panjang: t dibagi 4.',xe:'Shared into 4 equal parts: t divided by 4.'},
+{c:'C',t:'pg',q:'Tabungan Ani Rp20.000. Setiap minggu ia menabung Rp5.000. Tabungannya setelah m minggu …',e:'Ani has Rp20,000 saved and adds Rp5,000 each week. Her savings after m weeks are …',o:['20.000 + 5.000m','25.000m','20.000m + 5.000','5.000 − 20.000m'],x:'Tabungan awal 20.000, bertambah 5.000 setiap minggu: 20.000 + 5.000m.',xe:'Start 20,000, plus 5,000 each week: 20,000 + 5,000m.'},
+{c:'C',t:'pg',q:'Harga 1 kg apel a rupiah. Setiap kg mendapat diskon Rp3.000. Harga 2 kg apel setelah diskon …',e:'Apples cost a rupiah per kg, with a Rp3,000 discount per kg. The price of 2 kg after the discount is …',o:['2(a − 3.000)','2a − 3.000','a − 6.000','2a + 6.000'],x:'Harga per kg setelah diskon (a − 3.000), dikali 2 kg.',xe:'Price per kg after discount is (a − 3,000), times 2 kg.'},
+{c:'C',t:'is',q:'Lanjutan soal sebelumnya: harga 2 kg apel = 2(a − 3.000). Jika a = 25.000, berapa rupiah harganya?',e:'Continuing: the price is 2(a − 3,000). If a = 25,000, what is the price in rupiah?',a:44000,x:'2(25.000 − 3.000) = 2 × 22.000 = 44.000.',xe:'2(25,000 − 3,000) = 2 × 22,000 = 44,000.'},
+{c:'C',t:'pg',q:'Sebuah bus mengangkut p penumpang. Di halte, 6 orang turun dan 9 orang naik. Banyak penumpang sekarang …',e:'A bus carries p passengers. At a stop, 6 get off and 9 get on. How many passengers now?',o:['p + 3','p − 15','p + 15','p − 3'],x:'p − 6 + 9 = p + 3.',xe:'p − 6 + 9 = p + 3.'},
+{c:'C',t:'pg',q:'Satu kotak berisi 10 telur. Ibu membeli k kotak, lalu 4 telur pecah. Banyak telur yang utuh …',e:'One box holds 10 eggs. Mum buys k boxes and 4 eggs break. How many eggs are whole?',f:eggsF,o:['10k − 4','10k + 4','10(k − 4)','14k'],x:'k kotak berisi 10k telur. Dikurangi 4 yang pecah: 10k − 4.',xe:'k boxes hold 10k eggs. Minus 4 broken: 10k − 4.'},
+{c:'C',t:'bs',q:'Sebuah mobil melaju v km per jam selama 3 jam. Jarak yang ditempuh adalah 3v km.',e:'A car travels at v km per hour for 3 hours. The distance is 3v km.',a:true,x:'Benar. Jarak = kecepatan × waktu = v × 3 = 3v.',xe:'True. Distance = speed × time = v × 3 = 3v.'},
+{c:'C',t:'pg',q:'Nilai Rudi r. Nilai Sari 8 lebih rendah dari dua kali nilai Rudi. Nilai Sari …',e:'Rudi\'s score is r. Sari\'s score is 8 less than twice Rudi\'s. Sari\'s score is …',o:['2r − 8','8 − 2r','2(r − 8)','2r + 8'],x:'Dua kali nilai Rudi = 2r. 8 lebih rendah → dikurangi 8: 2r − 8.',xe:'Twice Rudi\'s score = 2r. 8 less → subtract 8: 2r − 8.'},
+{c:'C',t:'pg',q:'Di kebun ada m pohon mangga. Banyak pohon jeruk dua kali pohon mangga. Banyak pohon seluruhnya …',e:'A garden has m mango trees and twice as many orange trees. How many trees in total?',o:['3m','2m','m + 2','2m²'],x:'Mangga m, jeruk 2m. Total m + 2m = 3m.',xe:'Mango m, orange 2m. Total m + 2m = 3m.'},
+{c:'C',t:'pg',q:'Di sebuah pesta, setiap meja diberi 6 kursi. Ada t meja dan 4 kursi tambahan. Banyak kursi seluruhnya …',e:'At a party each table has 6 chairs. There are t tables and 4 extra chairs. How many chairs altogether?',o:['6t + 4','10t','6(t + 4)','4t + 6'],x:'t meja × 6 kursi = 6t, ditambah 4 kursi: 6t + 4.',xe:'t tables × 6 chairs = 6t, plus 4 chairs: 6t + 4.'},
+{c:'C',t:'is',q:'Biaya internet: Rp30.000 per bulan + Rp1.000 per GB tambahan, ditulis 30.000 + 1.000g. Berapa rupiah biayanya jika g = 7?',e:'Internet cost: 30,000 + 1,000g rupiah. What is the cost if g = 7?',a:37000,x:'30.000 + 1.000 × 7 = 30.000 + 7.000 = 37.000.',xe:'30,000 + 1,000 × 7 = 30,000 + 7,000 = 37,000.'},
+/* D */
+{c:'D',t:'pg',q:'Bentuk aljabar keliling persegi panjang di bawah adalah …',e:'The perimeter of the rectangle below is …',f:()=>rectF('x + 3','x'),o:['4x + 6','2x + 3','x² + 3x','4x + 3'],x:'K = 2(x + 3 + x) = 2(2x + 3) = 4x + 6.',xe:'P = 2(x + 3 + x) = 2(2x + 3) = 4x + 6.'},
+{c:'D',t:'pg',q:'Bentuk aljabar luas persegi panjang di bawah adalah …',e:'The area of the rectangle below is …',f:()=>rectF('x + 3','x'),o:['x² + 3x','2x + 3','4x + 6','x² + 3'],x:'L = x(x + 3) = x² + 3x.',xe:'A = x(x + 3) = x² + 3x.'},
+{c:'D',t:'pg',q:'Keliling persegi dengan sisi s adalah …',e:'The perimeter of a square with side s is …',f:()=>squareF('s'),o:['4s','s²','2s','s + 4'],x:'Persegi punya 4 sisi sama: s + s + s + s = 4s.',xe:'A square has 4 equal sides: s + s + s + s = 4s.'},
+{c:'D',t:'pg',q:'Luas persegi dengan sisi 2a adalah …',e:'The area of a square with side 2a is …',f:()=>squareF('2a'),o:['4a²','2a²','8a','4a'],x:'L = 2a × 2a = 4a².',xe:'A = 2a × 2a = 4a².'},
+{c:'D',t:'pg',q:'Keliling segitiga sama kaki di bawah adalah …',e:'The perimeter of the isosceles triangle below is …',f:()=>triF('a','a','b'),o:['2a + b','a + 2b','a²b','3ab'],x:'K = a + a + b = 2a + b.',xe:'P = a + a + b = 2a + b.'},
+{c:'D',t:'pg',q:'Keliling segitiga di bawah adalah …',e:'The perimeter of the triangle below is …',f:()=>triF('x','x + 1','x + 2'),o:['3x + 3','3x + 2','x + 3','3x'],x:'x + (x + 1) + (x + 2) = 3x + 3.',xe:'x + (x + 1) + (x + 2) = 3x + 3.'},
+{c:'D',t:'is',q:'Masih segitiga yang sama (keliling 3x + 3). Jika x = 5, berapa kelilingnya?',e:'Same triangle (perimeter 3x + 3). If x = 5, what is the perimeter?',f:()=>triF('x','x + 1','x + 2'),a:18,x:'3(5) + 3 = 15 + 3 = 18.',xe:'3(5) + 3 = 15 + 3 = 18.'},
+{c:'D',t:'pg',q:'Luas persegi panjang dengan panjang 2y dan lebar 5 adalah …',e:'The area of a rectangle with length 2y and width 5 is …',f:()=>rectF('2y','5'),o:['10y','2y + 5','4y + 10','7y'],x:'L = 2y × 5 = 10y.',xe:'A = 2y × 5 = 10y.'},
+{c:'D',t:'pg',q:'Persegi panjang di bawah terdiri dari dua bagian. Luas seluruhnya adalah …',e:'The rectangle below has two parts. Its total area is …',f:()=>splitF('4','x','3'),o:['4x + 12','4x + 3','x + 7','7x'],x:'Panjang total x + 3, lebar 4. L = 4(x + 3) = 4x + 12.',xe:'Total length x + 3, width 4. A = 4(x + 3) = 4x + 12.'},
+{c:'D',t:'bs',q:'Keliling persegi panjang dengan panjang 3x dan lebar x adalah 8x.',e:'The perimeter of a rectangle with length 3x and width x is 8x.',f:()=>rectF('3x','x'),a:true,x:'Benar. K = 2(3x + x) = 2(4x) = 8x.',xe:'True. P = 2(3x + x) = 2(4x) = 8x.'},
+{c:'D',t:'pg',q:'Keliling segitiga sama sisi dengan sisi k adalah …',e:'The perimeter of an equilateral triangle with side k is …',f:()=>triF('k','k','k'),o:['3k','k³','k + 3','2k'],x:'Tiga sisi sama: k + k + k = 3k.',xe:'Three equal sides: k + k + k = 3k.'},
+{c:'D',t:'pg',q:'Keliling segi enam beraturan dengan sisi h adalah …',e:'The perimeter of a regular hexagon with side h is …',f:()=>hexF('h'),o:['6h','h + 6','h⁶','12h'],x:'Segi enam beraturan punya 6 sisi sama: 6h.',xe:'A regular hexagon has 6 equal sides: 6h.'},
+{c:'D',t:'pg',q:'Panjang sebuah persegi panjang 5 cm lebih dari lebarnya. Jika lebarnya l cm, kelilingnya …',e:'A rectangle\'s length is 5 cm more than its width. If the width is l cm, the perimeter is …',f:()=>rectF('l + 5','l'),o:['4l + 10','2l + 5','4l + 5','l² + 5l'],x:'Panjang l + 5. K = 2(l + 5 + l) = 2(2l + 5) = 4l + 10.',xe:'Length l + 5. P = 2(l + 5 + l) = 2(2l + 5) = 4l + 10.'},
+{c:'D',t:'is',q:'Dari soal sebelumnya (keliling 4l + 10). Jika l = 6 cm, berapa cm kelilingnya?',e:'From the previous question (perimeter 4l + 10). If l = 6 cm, what is the perimeter in cm?',f:()=>rectF('l + 5','l'),a:34,x:'4(6) + 10 = 24 + 10 = 34.',xe:'4(6) + 10 = 24 + 10 = 34.'},
+{c:'D',t:'pg',q:'Sebuah kerangka kubus memiliki rusuk r cm. Panjang kawat yang dibutuhkan untuk semua rusuknya …',e:'A cube frame has edges of r cm. The total wire needed for all edges is …',f:()=>cubeF('r'),o:['12r','6r','8r','r³'],x:'Kubus memiliki 12 rusuk sama panjang: 12r.',xe:'A cube has 12 equal edges: 12r.'},
+{c:'D',t:'pg',q:'Keliling persegi dengan sisi (x + 2) adalah …',e:'The perimeter of a square with side (x + 2) is …',f:()=>squareF('x + 2'),o:['4x + 8','4x + 2','x + 8','2x + 4'],x:'K = 4(x + 2) = 4x + 8.',xe:'P = 4(x + 2) = 4x + 8.'},
+{c:'D',t:'pg',q:'Luas segitiga siku-siku dengan alas a dan tinggi 6 adalah …',e:'The area of a right triangle with base a and height 6 is …',f:()=>rtriF('a','6'),o:['3a','6a','a + 6','12a'],x:'L = ½ × a × 6 = 3a.',xe:'A = ½ × a × 6 = 3a.'},
+{c:'D',t:'pg',q:'Sebuah kebun berbentuk persegi panjang dengan panjang (x + 4) m dan lebar (x − 1) m akan dipagari. Panjang pagar yang dibutuhkan …',e:'A rectangular garden is (x + 4) m by (x − 1) m. How much fencing goes around it?',f:()=>rectF('x + 4','x − 1'),o:['4x + 6','2x + 3','4x + 3','4x + 10'],x:'K = 2(x + 4 + x − 1) = 2(2x + 3) = 4x + 6.',xe:'P = 2(x + 4 + x − 1) = 2(2x + 3) = 4x + 6.'},
+{c:'D',t:'is',q:'Dari soal sebelumnya (pagar 4x + 6). Jika x = 10, berapa meter pagar yang dibutuhkan?',e:'From the previous question (fence 4x + 6). If x = 10, how many metres of fence?',f:()=>rectF('x + 4','x − 1'),a:46,x:'4(10) + 6 = 40 + 6 = 46.',xe:'4(10) + 6 = 40 + 6 = 46.'},
+{c:'D',t:'bs',q:'Luas persegi dengan sisi 3n adalah 9n².',e:'The area of a square with side 3n is 9n².',f:()=>squareF('3n'),a:true,x:'Benar. 3n × 3n = 9n².',xe:'True. 3n × 3n = 9n².'},
+/* E */
+{c:'E',t:'is',q:'Nilai 3x + 2 untuk x = 4 adalah …',e:'Evaluate 3x + 2 when x = 4.',a:14,x:'3 × 4 + 2 = 12 + 2 = 14.',xe:'3 × 4 + 2 = 12 + 2 = 14.'},
+{c:'E',t:'is',q:'Nilai 5a − 7 untuk a = 3 adalah …',e:'Evaluate 5a − 7 when a = 3.',a:8,x:'5 × 3 − 7 = 15 − 7 = 8.',xe:'5 × 3 − 7 = 15 − 7 = 8.'},
+{c:'E',t:'is',q:'Nilai 2p + 3q untuk p = 5 dan q = 2 adalah …',e:'Evaluate 2p + 3q when p = 5 and q = 2.',a:16,x:'2 × 5 + 3 × 2 = 10 + 6 = 16.',xe:'2 × 5 + 3 × 2 = 10 + 6 = 16.'},
+{c:'E',t:'is',q:'Nilai x² + 1 untuk x = 6 adalah …',e:'Evaluate x² + 1 when x = 6.',a:37,x:'6² + 1 = 36 + 1 = 37.',xe:'6² + 1 = 36 + 1 = 37.'},
+{c:'E',t:'is',q:'Nilai 4(m − 2) untuk m = 7 adalah …',e:'Evaluate 4(m − 2) when m = 7.',a:20,x:'Kerjakan kurung dulu: 7 − 2 = 5. Lalu 4 × 5 = 20.',xe:'Brackets first: 7 − 2 = 5. Then 4 × 5 = 20.'},
+{c:'E',t:'pg',q:'Perhatikan pola batang korek api. Bentuk aljabar banyak batang untuk n persegi adalah …',e:'Look at the matchstick pattern. The number of sticks for n squares is …',f:matchF,o:['3n + 1','4n','n + 3','3n'],x:'4, 7, 10 … bertambah 3. Bentuknya 3n + 1 (cek n = 1: 4 ✓).',xe:'4, 7, 10 … goes up by 3. The rule is 3n + 1 (check n = 1: 4 ✓).'},
+{c:'E',t:'is',q:'Dengan pola yang sama (3n + 1), berapa batang korek untuk 10 persegi?',e:'Using the same pattern (3n + 1), how many sticks for 10 squares?',f:matchF,a:31,x:'3(10) + 1 = 31.',xe:'3(10) + 1 = 31.'},
+{c:'E',t:'pg',q:'Perhatikan pola titik: 2, 4, 6, 8, … Banyak titik pada pola ke-n adalah …',e:'Dot pattern: 2, 4, 6, 8, … The number of dots in pattern n is …',f:dotsF,o:['2n','n + 2','n²','2n + 2'],x:'Setiap pola bertambah 2, dan pola ke-1 = 2. Jadi 2n.',xe:'Each pattern adds 2, and pattern 1 = 2. So 2n.'},
+{c:'E',t:'pg',q:'Bentuk aljabar suku ke-n dari barisan 5, 8, 11, 14, … adalah …',e:'The nth term of 5, 8, 11, 14, … is …',o:['3n + 2','5n','n + 3','3n + 5'],x:'Selisih 3 → 3n. Cek n = 1: 3 + 2 = 5 ✓. Jadi 3n + 2.',xe:'Difference 3 → 3n. Check n = 1: 3 + 2 = 5 ✓. So 3n + 2.'},
+{c:'E',t:'pg',q:'Meja-meja dijajarkan seperti gambar. Banyak kursi untuk n meja adalah …',e:'Tables are placed in a row as shown. The number of chairs for n tables is …',f:tablesF,o:['2n + 2','4n','n + 4','2n'],x:'4, 6, 8 … bertambah 2 → 2n. Cek n = 1: 2 + 2 = 4 ✓.',xe:'4, 6, 8 … goes up by 2 → 2n. Check n = 1: 2 + 2 = 4 ✓.'},
+{c:'E',t:'is',q:'Dengan pola meja yang sama (2n + 2), berapa kursi untuk 15 meja?',e:'Same table pattern (2n + 2): how many chairs for 15 tables?',f:tablesF,a:32,x:'2(15) + 2 = 30 + 2 = 32.',xe:'2(15) + 2 = 30 + 2 = 32.'},
+{c:'E',t:'pg',q:'Bentuk aljabar suku ke-n dari barisan 1, 4, 9, 16, … adalah …',e:'The nth term of 1, 4, 9, 16, … is …',o:['n²','3n − 2','4n','n + 3'],x:'1 = 1², 4 = 2², 9 = 3², 16 = 4². Jadi n².',xe:'1 = 1², 4 = 2², 9 = 3², 16 = 4². So n².'},
+{c:'E',t:'bs',q:'Barisan 7, 12, 17, 22, … dapat dimodelkan dengan 5n + 2.',e:'The sequence 7, 12, 17, 22, … can be modelled by 5n + 2.',a:true,x:'Benar. Selisih 5 → 5n. n = 1: 5 + 2 = 7 ✓, n = 2: 12 ✓.',xe:'True. Difference 5 → 5n. n = 1: 7 ✓, n = 2: 12 ✓.'},
+{c:'E',t:'is',q:`Nilai ${fr('n',2)} + 3 untuk n = 10 adalah …`,e:'Evaluate n/2 + 3 when n = 10.',a:8,x:'10 : 2 = 5, lalu 5 + 3 = 8.',xe:'10 ÷ 2 = 5, then 5 + 3 = 8.'},
+{c:'E',t:'is',q:'Tiket masuk taman: dewasa Rp15.000, anak Rp10.000. Model biayanya 15.000d + 10.000a. Berapa rupiah biaya untuk 2 dewasa dan 3 anak?',e:'Park tickets: adult Rp15,000, child Rp10,000, modelled by 15,000d + 10,000a. What is the cost for 2 adults and 3 children?',a:60000,x:'15.000 × 2 + 10.000 × 3 = 30.000 + 30.000 = 60.000.',xe:'15,000 × 2 + 10,000 × 3 = 30,000 + 30,000 = 60,000.'},
+{c:'E',t:'pg',q:'Untuk x = −2, nilai 3x + 10 adalah …',e:'When x = −2, the value of 3x + 10 is …',o:['4','16','−4','1'],x:'3 × (−2) + 10 = −6 + 10 = 4.',xe:'3 × (−2) + 10 = −6 + 10 = 4.'},
+{c:'E',t:'is',q:'Nilai −2y + 9 untuk y = 3 adalah …',e:'Evaluate −2y + 9 when y = 3.',a:3,x:'−2 × 3 + 9 = −6 + 9 = 3.',xe:'−2 × 3 + 9 = −6 + 9 = 3.'},
+{c:'E',t:'pg',q:'Suhu awal sebuah minuman 25°C dan turun 3°C setiap jam di dalam kulkas. Suhunya setelah j jam …',e:'A drink starts at 25°C and cools 3°C every hour in the fridge. Its temperature after j hours is …',o:['25 − 3j','25 + 3j','22j','3j − 25'],x:'Turun 3 setiap jam → dikurangi 3j dari 25.',xe:'Drops 3 each hour → subtract 3j from 25.'},
+{c:'E',t:'is',q:'Dari soal sebelumnya (25 − 3j). Berapa °C suhunya setelah 5 jam?',e:'From the previous question (25 − 3j). What is the temperature in °C after 5 hours?',a:10,x:'25 − 3 × 5 = 25 − 15 = 10.',xe:'25 − 3 × 5 = 25 − 15 = 10.'},
+{c:'E',t:'pg',q:'Untuk x = 3, bentuk manakah yang nilainya paling besar?',e:'When x = 3, which expression has the greatest value?',o:['x²','2x + 1','4x − 4','10 − x'],x:'x² = 9, 2x + 1 = 7, 4x − 4 = 8, 10 − x = 7. Terbesar x².',xe:'x² = 9, 2x + 1 = 7, 4x − 4 = 8, 10 − x = 7. Greatest: x².'}
+];
+
+/* deterministic shuffle so numbering & letters stay the same for the whole class */
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+Q.forEach((q,i)=>{if(q.t!=='pg')return;const r=rnd(i*977+13);const idx=q.o.map((_,k)=>k);for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}q.ord=idx});
+
+let st=store.get('alj-model-v1')||{};
+let cur=0,filter='all';
+const save=()=>store.set('alj-model-v1',st);
+const TN={pg:['Pilihan ganda','Multiple choice'],is:['Isian','Short answer'],bs:['Benar / Salah','True / False']};
+const list=()=>Q.map((q,i)=>i).filter(i=>filter==='all'||Q[i].c===filter);
+
+$('#chips').innerHTML=[['all','Semua','All']].concat(Object.entries(CAT).map(([k,v])=>[k,v[0],v[1]])).map(([k,a,b])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${a}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const l=list();if(!l.includes(cur))cur=l[0];renderGrid();renderCard()});
+
+function renderGrid(){$('#grid').innerHTML=list().map(i=>{const s=st[i];return `<button data-i="${i}" class="${s?(s.ok?'ok':'no'):''} ${i===cur?'cur':''}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('');
+ const v=Object.values(st);const ok=v.filter(s=>s.ok).length;$('#sOk').textContent=ok;$('#sNo').textContent=v.length-ok;$('#sDone').textContent=v.length+'/100';$('#bar').style.width=v.length+'%'}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderGrid();renderCard();$('#card').scrollIntoView({block:'nearest'})});
+
+const optHTML=o=>Array.isArray(o)?`${o[0]}<span class="en">${o[1]}</span>`:o;
+function renderCard(){
+ const q=Q[cur],s=st[cur],L='ABCD';let body='';
+ if(q.t==='pg'){body=`<div class="opts">${q.ord.map((k,n)=>{let cls='';if(s){if(k===0)cls='ok';else if(s.v===k)cls='no'}return `<button class="opt ${cls}" data-k="${k}" ${s?'disabled':''}><span class="l">${L[n]}</span><span>${optHTML(q.o[k])}</span></button>`}).join('')}</div>`}
+ else if(q.t==='bs'){body=`<div class="opts">${[[true,'Benar','True'],[false,'Salah','False']].map(([v,a,b])=>{let cls='';if(s){if(v===q.a)cls='ok';else if(s.v===v)cls='no'}return `<button class="opt ${cls}" data-b="${v}" ${s?'disabled':''}><span>${a}<span class="en">${b}</span></span></button>`}).join('')}</div>`}
+ else{body=`<form class="isi" id="isiF"><input id="isiI" inputmode="decimal" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban" ${s?'disabled':''}><button class="nx" ${s?'disabled':''}>Periksa</button></form>`}
+ let fb='';
+ if(s){const right=q.t==='pg'?optHTML(q.o[0]):q.t==='bs'?(q.a?'Benar':'Salah'):numFmt(q.a);
+  fb=`<div class="fb ${s.ok?'ok':'no'}"><b class="v">${s.ok?'Tepat sekali!':'Belum tepat.'}</b><span class="en">${s.ok?'Well done!':'Not quite.'}</span>
+  ${s.ok?'':`<p style="margin:6px 0 0">Jawaban yang benar: <b>${right}</b>${q.t==='is'?` (jawabanmu: ${s.raw})`:''}</p>`}
+  <p style="margin:6px 0 0"><b>Pembahasan:</b> ${q.x}<span class="en">${q.xe}</span></p>
+  <button class="nx sec2" id="retry">Coba lagi soal ini</button></div>`}
+ const l=list(),p=l.indexOf(cur);
+ $('#card').innerHTML=`<div class="qh"><span class="nm">Soal ${cur+1}</span><span class="pill t">${TN[q.t][0]}</span><span class="pill">${CAT[q.c][0]}</span></div>
+ <p class="qt">${q.q}<span class="en">${q.e}</span></p>${q.f?q.f():''}${body}${fb}
+ <div class="nav"><button id="prev" ${p<=0?'disabled':''}>← Sebelumnya</button><span class="small" style="align-self:center">${p+1} dari ${l.length} · tombol panah ← → untuk pindah</span><button class="go" id="next" ${p>=l.length-1?'disabled':''}>Berikutnya →</button></div>`;
+ if(q.t==='is'&&s)$('#isiI').value=s.raw;
+}
+function answer(v,raw){const q=Q[cur];let ok;if(q.t==='pg')ok=v===0;else if(q.t==='bs')ok=v===q.a;else ok=Math.abs(v-q.a)<1e-9;st[cur]={v,ok,raw};save();renderGrid();renderCard()}
+const parseNum=s=>{s=String(s).toLowerCase().replace(/rp|cm|m\b|°c|\s/g,'').replace(/[−–]/g,'-').replace(/\./g,'').replace(',','.');return s===''?NaN:Number(s)};
+const go=d=>{const l=list(),p=l.indexOf(cur)+d;if(p>=0&&p<l.length){cur=l[p];renderGrid();renderCard()}};
+$('#card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='prev')go(-1);else if(b.id==='next')go(1);
+ else if(b.id==='retry'){delete st[cur];save();renderGrid();renderCard()}
+ else if(b.dataset.k!==undefined)answer(+b.dataset.k);
+ else if(b.dataset.b!==undefined)answer(b.dataset.b==='true')});
+$('#card').addEventListener('submit',e=>{e.preventDefault();const raw=$('#isiI').value.trim();const n=parseNum(raw);if(isNaN(n)){$('#isiI').focus();$('#isiI').placeholder='Tulis angka dulu';return}answer(n,raw)});
+document.addEventListener('keydown',e=>{if(!modal.hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const r=$('#card').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let armed=false;
+$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Yakin? Klik sekali lagi';setTimeout(()=>{armed=false;e.target.textContent='Ulangi semua soal'},3000);return}st={};save();armed=false;e.target.textContent='Ulangi semua soal';renderGrid();renderCard()});
+
+renderGrid();renderCard();
+openM();
+}
+</script>
+</body>
+</html>
