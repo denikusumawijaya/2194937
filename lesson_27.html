@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bentuk Aljabar — Persiapan Ulangan</title>
+<meta name="claude:search" content="Materi matematika interaktif tentang bentuk aljabar dalam bahasa Indonesia dengan terjemahan bahasa Inggris yang bisa disembunyikan. Siswa membaca teori bergambar dengan kode warna, membuka contoh soal langkah demi langkah, lalu mengerjakan 100 latihan pilihan ganda dengan pembahasan. Tampilannya tenang dan sederhana, seperti lembar kerja digital atau kuis latihan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1d);--soft:light-dark(#eef6f7,#16272b);--ink:light-dark(#14262b,#e7f1f2);--mute:light-dark(#5b6f74,#9fb6bb);--main:light-dark(#0e4f5c,#0b3d47);--acc:#f08a24;--var:light-dark(#1f63d6,#6aa3ff);--coef:light-dark(#d26a00,#ffab52);--kon:light-dark(#8a3fcf,#c39bff);--ok:light-dark(#137a4b,#5fd49a);--no:light-dark(#b4441c,#ff9a76);--line:light-dark(#d5e3e6,#2a3f44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0 0 .8em}.en{display:block;font-size:.8em;font-style:italic;color:var(--mute);font-weight:400;line-height:1.4;margin-top:2px}
+body.noen .en{display:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.v{color:var(--var);font-weight:700}.c{color:var(--coef);font-weight:700}.k{color:var(--kon);font-weight:700}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#1b1000;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.ghost{background:transparent;color:inherit;border:2px solid var(--line)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ MODAL ATURAN KELAS ============ -->
+<style>
+#rules{position:fixed;inset:0;background:rgba(5,25,30,.72);display:grid;place-items:center;padding:16px;z-index:50}
+#rules[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:20px;max-width:560px;width:100%;padding:26px;max-height:92vh;overflow:auto;border:3px solid var(--main)}
+.rule{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:12px;border-radius:14px;background:var(--soft);margin-bottom:10px}
+.rule svg{width:56px;height:56px}
+.rule b{display:block}
+</style>
+<div id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+ <div class="mbox">
+  <h2 id="rt" style="font-size:28px">Aturan kelas kita<span class="en">Our class rules</span></h2>
+  <p>Sebelum belajar, kita ingat 3 aturan ini bersama.<span class="en">Before we learn, let us remember these 3 rules together.</span></p>
+  <div class="rule">
+   <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#0e4f5c"/><rect x="10" y="16" width="20" height="14" rx="5" fill="#fff"/><path d="M14 30l-2 6 7-6z" fill="#fff"/><rect x="26" y="26" width="20" height="14" rx="5" fill="#f08a24"/><path d="M42 40l2 6-7-6z" fill="#f08a24"/></svg>
+   <div><b>1. Berbicara secara bergantian</b>Tunggu teman atau guru selesai bicara, baru kamu bicara.<span class="en">1. Take turns speaking. Wait until your friend or teacher finishes, then you speak.</span></div>
+  </div>
+  <div class="rule">
+   <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#0e4f5c"/><rect x="16" y="12" width="18" height="32" rx="2" fill="#fff"/><circle cx="30" cy="29" r="2" fill="#0e4f5c"/><path d="M38 28h10m-4-4l4 4-4 4" stroke="#f08a24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+   <div><b>2. Meminta izin jika ingin meninggalkan kelas</b>Katakan: “Kak, saya izin sebentar ya.”<span class="en">2. Ask permission if you want to leave the class. Say: “Excuse me, may I leave for a moment?”</span></div>
+  </div>
+  <div class="rule">
+   <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#0e4f5c"/><rect x="8" y="20" width="24" height="17" rx="3" fill="#fff"/><path d="M32 25l8-5v17l-8-5z" fill="#fff"/><rect x="40" y="12" width="7" height="13" rx="3.5" fill="#f08a24"/><path d="M38 22a5.5 5.5 0 0 0 11 0M43.5 27.5v4" stroke="#f08a24" stroke-width="2" fill="none"/></svg>
+   <div><b>3. Menyalakan kamera dan mikrofon jika diperlukan</b>Saat guru meminta, nyalakan kamera dan mikrofon.<span class="en">3. Turn on your camera and microphone when needed, when the teacher asks.</span></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" id="agree">Saya mengerti dan setuju</button>
+  </div>
+  <p class="en" style="margin-top:6px">Button: I understand and I agree</p>
+ </div>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--main);color:#fff}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.bar nav button{color:#fff;background:transparent;border:2px solid transparent;padding:6px 12px;min-height:44px;border-radius:10px;white-space:nowrap;font-weight:500;flex:none}
+.bar nav button:hover{background:rgba(255,255,255,.12)}
+.bar nav button[aria-current=step]{background:#fff;color:#0e4f5c}
+.bar nav button.fin::after{content:" ✓";color:#f08a24}
+.part[hidden]{display:none}
+.part,.qbox{scroll-margin-top:96px}
+.phead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;color:var(--mute);font-weight:500}
+.plan{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.plan span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:500}
+.qbox{margin-top:34px;padding-top:24px;border-top:3px dashed var(--line)}
+.pnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}
+.tg{display:flex;gap:6px}
+.tg button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 12px;font-weight:500}
+.tg button[aria-pressed=true]{background:var(--acc);color:#1b1000}
+@media(min-width:900px){html{scroll-padding-top:72px}}
+</style>
+<header class="bar">
+ <div class="wrap">
+  <nav aria-label="Bagian" id="stepnav"></nav>
+  <div class="tg">
+   <button id="tEn" aria-pressed="true">English: on</button>
+   <button id="tBig" aria-pressed="false">Huruf besar</button>
+   <button id="tRule">Aturan</button>
+  </div>
+ </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{background:var(--main);color:#fff;padding:36px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.05}
+.hero .en{color:#b9d7dc}
+.stage{background:#fff;border-radius:20px;padding:16px;color:#14262b}
+.stage svg{width:100%;height:auto;display:block}
+.stage .en{color:#5b6f74}
+.slide{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.slide input{flex:1;accent-color:#f08a24;min-height:44px}
+.out{font-size:24px;font-weight:700}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Bentuk Aljabar</h1>
+   <p style="font-size:19px">Huruf dalam matematika adalah <b>kotak misteri</b>. Isinya angka yang belum kita tahu.<span class="en">A letter in maths is a mystery box. Inside it is a number we do not know yet.</span></p>
+   <p>Contoh: <b>3x + 2</b> artinya 3 kotak <b>x</b> dan 2 bola satuan.<span class="en">Example: 3x + 2 means 3 boxes of x and 2 unit balls.</span></p>
+   <p>Geser penggeser untuk mengisi kotak dengan angka.<span class="en">Move the slider to fill the boxes with a number.</span></p>
+  </div>
+  <div class="stage">
+   <svg viewBox="0 0 420 170" aria-label="Tiga kotak x dan dua bola">
+    <g id="boxes"></g>
+    <text x="380" y="140" font-size="30" font-weight="700" fill="#f08a24" text-anchor="middle"></text>
+   </svg>
+   <div class="slide">
+    <label for="xs">x =</label><input id="xs" type="range" min="1" max="9" value="4"><span class="out" id="xv">4</span>
+   </div>
+   <p class="out" id="calc" style="margin:6px 0 0"></p>
+   <span class="en">Each box holds the same number. Total value = 3 × x + 2.</span>
+  </div>
+ </div>
+</div>
+
+<!-- ============ TEORI ============ -->
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:40px}
+.fig{background:var(--soft);border-radius:18px;padding:16px}
+.fig svg{width:100%;height:auto;display:block}
+.tag{display:inline-block;background:var(--soft);border-radius:8px;padding:2px 10px;font-weight:500}
+.big-ex{font-size:clamp(30px,6vw,46px);font-weight:700;text-align:center;letter-spacing:.02em;margin:6px 0 12px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+.t td,.t th{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.t th{background:var(--soft)}
+.rulebox{border-left:6px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="teori">
+ <div class="wrap">
+  <h2>Belajar satu bagian, lalu latihan<span class="en">Learn one part, then practise</span></h2>
+  <p>Ada 7 bagian. Setiap bagian punya urutan yang sama:<span class="en">There are 7 parts. Every part has the same order:</span></p>
+  <div class="plan"><span>1. Baca teori</span><span>2. Lihat contoh</span><span>3. Kerjakan latihan</span><span>4. Lanjut ke bagian berikutnya</span></div>
+  <p class="en" style="margin-top:-18px">1. Read the theory · 2. Look at the example · 3. Do the practice · 4. Go to the next part</p>
+
+  <!-- Bagian 1 -->
+  <div class="part" data-c="u" data-n="Unsur">
+  <div class="grid2">
+   <div>
+    <h3>Bagian 1. Kenali warnanya<span class="en">Part 1. Know the colours</span></h3>
+    <p>Kita selalu memakai 3 warna yang sama.<span class="en">We always use the same 3 colours.</span></p>
+    <p><span class="v">Biru = variabel</span>, yaitu huruf (x, y, a, p).<span class="en">Blue = variable, which is a letter (x, y, a, p).</span></p>
+    <p><span class="c">Oranye = koefisien</span>, yaitu angka yang menempel di depan huruf.<span class="en">Orange = coefficient, which is the number stuck in front of a letter.</span></p>
+    <p><span class="k">Ungu = konstanta</span>, yaitu angka yang berdiri sendiri, tanpa huruf.<span class="en">Purple = constant, which is a number standing alone, without a letter.</span></p>
+    <p><b>Suku</b> adalah setiap bagian yang dipisahkan oleh tanda + atau −.<span class="en">A term is each part separated by a + or − sign.</span></p>
+   </div>
+   <div class="fig">
+    <div class="big-ex"><span class="c">4</span><span class="v">x</span> − <span class="c">2</span><span class="v">y</span> + <span class="k">7</span></div>
+    <svg viewBox="0 0 400 120" aria-label="Pembagian suku">
+     <g font-family="Lexend,sans-serif" font-size="15" text-anchor="middle">
+      <rect x="20" y="10" width="110" height="44" rx="10" fill="none" stroke="#f08a24" stroke-width="3"/><text x="75" y="38" fill="currentColor">suku 1: 4x</text>
+      <rect x="145" y="10" width="110" height="44" rx="10" fill="none" stroke="#f08a24" stroke-width="3"/><text x="200" y="38" fill="currentColor">suku 2: −2y</text>
+      <rect x="270" y="10" width="110" height="44" rx="10" fill="none" stroke="#f08a24" stroke-width="3"/><text x="325" y="38" fill="currentColor">suku 3: +7</text>
+      <text x="200" y="88" fill="currentColor" font-size="16">Ada 3 suku → disebut suku tiga</text>
+      <text x="200" y="110" fill="currentColor" font-size="13" font-style="italic" opacity=".7">3 terms → a trinomial</text>
+     </g>
+    </svg>
+    <table class="t">
+     <tr><th>Bagian</th><th>Jawaban</th></tr>
+     <tr><td>Variabel</td><td class="v">x dan y</td></tr>
+     <tr><td>Koefisien x / y</td><td class="c">4 / −2</td></tr>
+     <tr><td>Konstanta</td><td class="k">7</td></tr>
+    </table>
+   </div>
+  </div>
+
+  <div class="exslot" data-ex="0"></div><div class="quiz"></div></div>
+
+  <!-- Bagian 2 -->
+  <div class="part" data-c="s" data-n="Suku sejenis">
+  <div class="grid2">
+   <div class="fig">
+    <svg viewBox="0 0 400 200" aria-label="Keranjang suku sejenis">
+     <g font-family="Lexend,sans-serif" text-anchor="middle">
+      <path d="M20 70h160l-18 110H38z" fill="#dbe8ff" stroke="#1f63d6" stroke-width="3"/>
+      <text x="100" y="58" fill="#1f63d6" font-size="18" font-weight="700">Keranjang x</text>
+      <g fill="#1f63d6"><rect x="45" y="95" width="40" height="30" rx="6"/><rect x="95" y="95" width="40" height="30" rx="6"/><rect x="70" y="135" width="40" height="30" rx="6"/></g>
+      <g fill="#fff" font-size="16" font-weight="700"><text x="65" y="116">2x</text><text x="115" y="116">5x</text><text x="90" y="156">−x</text></g>
+      <path d="M220 70h160l-18 110H238z" fill="#ffe8d1" stroke="#d26a00" stroke-width="3"/>
+      <text x="300" y="58" fill="#d26a00" font-size="18" font-weight="700">Keranjang y</text>
+      <g fill="#d26a00"><rect x="250" y="100" width="44" height="30" rx="15"/><rect x="306" y="100" width="44" height="30" rx="15"/></g>
+      <g fill="#fff" font-size="16" font-weight="700"><text x="272" y="121">3y</text><text x="328" y="121">−y</text></g>
+      <text x="200" y="24" fill="currentColor" font-size="15">x² masuk keranjang lain, karena pangkatnya beda</text>
+     </g>
+    </svg>
+   </div>
+   <div>
+    <h3>Bagian 2. Suku sejenis<span class="en">Part 2. Like terms</span></h3>
+    <p>Suku sejenis punya <b>huruf yang sama</b> dan <b>pangkat yang sama</b>.<span class="en">Like terms have the same letter and the same power.</span></p>
+    <p>Bayangkan keranjang. Suku x masuk keranjang x. Suku y masuk keranjang y.<span class="en">Imagine baskets. x-terms go into the x basket. y-terms go into the y basket.</span></p>
+    <div class="rulebox">2x dan 5x → sejenis ✔<br>3x dan 3y → tidak sejenis ✘<br>x dan x² → tidak sejenis ✘<br>ab dan ba → sejenis ✔
+     <span class="en">2x and 5x are alike. 3x and 3y are not. x and x² are not. ab and ba are alike.</span></div>
+   </div>
+  </div>
+
+  <div class="quiz"></div></div>
+
+  <!-- Bagian 3 -->
+  <div class="part" data-c="t,e" data-n="Tambah & kurang">
+  <div class="grid2">
+   <div>
+    <h3>Bagian 3. Menjumlah dan mengurangi<span class="en">Part 3. Adding and subtracting</span></h3>
+    <p>Hanya suku sejenis yang boleh digabung.<span class="en">Only like terms may be combined.</span></p>
+    <p>Hitung <span class="c">angkanya</span> saja. <span class="v">Hurufnya</span> tetap sama.<span class="en">Count only the numbers. The letter stays the same.</span></p>
+    <div class="rulebox"><b>2 apel + 5 apel = 7 apel</b><br>2x + 5x = 7x<span class="en">2 apples + 5 apples = 7 apples, so 2x + 5x = 7x.</span></div>
+    <div class="rulebox"><b>Tanda minus di depan kurung</b> mengubah semua tanda di dalam kurung.<br>−(3x − 4) = −3x + 4<span class="en">A minus sign in front of brackets changes every sign inside the brackets.</span></div>
+   </div>
+   <div class="fig">
+    <svg viewBox="0 0 400 190" aria-label="Menggabungkan kotak x">
+     <g font-family="Lexend,sans-serif" text-anchor="middle" font-weight="700">
+      <g fill="#1f63d6"><rect x="10" y="30" width="34" height="34" rx="6"/><rect x="50" y="30" width="34" height="34" rx="6"/></g>
+      <text x="100" y="55" font-size="24" fill="currentColor">+</text>
+      <g fill="#1f63d6"><rect x="118" y="30" width="34" height="34" rx="6"/><rect x="158" y="30" width="34" height="34" rx="6"/><rect x="198" y="30" width="34" height="34" rx="6"/></g>
+      <text x="252" y="55" font-size="24" fill="currentColor">=</text>
+      <g fill="#1f63d6"><rect x="270" y="14" width="34" height="34" rx="6"/><rect x="310" y="14" width="34" height="34" rx="6"/><rect x="350" y="14" width="34" height="34" rx="6"/><rect x="290" y="52" width="34" height="34" rx="6"/><rect x="330" y="52" width="34" height="34" rx="6"/></g>
+      <g fill="#fff" font-size="15"><text x="27" y="53">x</text><text x="67" y="53">x</text><text x="135" y="53">x</text><text x="175" y="53">x</text><text x="215" y="53">x</text><text x="287" y="37">x</text><text x="327" y="37">x</text><text x="367" y="37">x</text><text x="307" y="75">x</text><text x="347" y="75">x</text></g>
+      <text x="200" y="128" font-size="26" fill="currentColor"><tspan fill="#d26a00">2</tspan><tspan fill="#1f63d6">x</tspan> + <tspan fill="#d26a00">3</tspan><tspan fill="#1f63d6">x</tspan> = <tspan fill="#d26a00">5</tspan><tspan fill="#1f63d6">x</tspan></text>
+      <text x="200" y="168" font-size="15" font-weight="400" fill="currentColor">Bukan 5x², karena kotaknya tidak berubah bentuk</text>
+     </g>
+    </svg>
+   </div>
+  </div>
+
+  <div class="exslot" data-ex="1"></div><div class="quiz"></div></div>
+
+  <!-- Bagian 4 -->
+  <div class="part" data-c="k" data-n="Perkalian">
+  <div class="grid2">
+   <div class="fig">
+    <svg viewBox="0 0 400 210" aria-label="Model luas 3 kali (x + 4)">
+     <g font-family="Lexend,sans-serif" text-anchor="middle">
+      <rect x="60" y="40" width="190" height="110" fill="#dbe8ff" stroke="#1f63d6" stroke-width="3"/>
+      <rect x="250" y="40" width="120" height="110" fill="#efe2fb" stroke="#8a3fcf" stroke-width="3"/>
+      <text x="155" y="28" font-size="20" fill="#1f63d6" font-weight="700">x</text>
+      <text x="310" y="28" font-size="20" fill="#8a3fcf" font-weight="700">4</text>
+      <text x="40" y="102" font-size="20" fill="#d26a00" font-weight="700">3</text>
+      <text x="155" y="104" font-size="24" fill="#14262b" font-weight="700">3x</text>
+      <text x="310" y="104" font-size="24" fill="#14262b" font-weight="700">12</text>
+      <text x="215" y="190" font-size="22" fill="currentColor" font-weight="700">3(x + 4) = 3x + 12</text>
+     </g>
+    </svg>
+   </div>
+   <div>
+    <h3>Bagian 4. Mengalikan<span class="en">Part 4. Multiplying</span></h3>
+    <p>Angka di luar kurung dikalikan ke <b>setiap</b> suku di dalam kurung. Ini disebut sifat distributif.<span class="en">The number outside the brackets is multiplied by every term inside. This is called the distributive property.</span></p>
+    <div class="rulebox">3(x + 4) = 3·x + 3·4 = 3x + 12<span class="en">Multiply 3 by x, then multiply 3 by 4.</span></div>
+    <p>Huruf kali huruf yang sama menjadi pangkat: <b>x · x = x²</b>.<span class="en">A letter times the same letter becomes a power: x · x = x².</span></p>
+    <p>Huruf yang berbeda ditulis berdampingan: <b>2a · 3b = 6ab</b>.<span class="en">Different letters are written side by side: 2a · 3b = 6ab.</span></p>
+    <p>Dua kurung: setiap suku kurung pertama dikali setiap suku kurung kedua (pakai tabel, lihat Contoh 4).<span class="en">Two brackets: each term in the first bracket times each term in the second (use a table, see Example 4).</span></p>
+   </div>
+  </div>
+
+  <div class="exslot" data-ex="2"></div><div class="exslot" data-ex="3"></div><div class="quiz"></div></div>
+
+  <!-- Bagian 5 -->
+  <div class="part" data-c="b" data-n="Pembagian">
+  <div class="grid2">
+   <div>
+    <h3>Bagian 5. Membagi<span class="en">Part 5. Dividing</span></h3>
+    <p>Bagi angkanya dengan angka. Bagi hurufnya dengan huruf.<span class="en">Divide the number by the number. Divide the letter by the letter.</span></p>
+    <div class="rulebox">12x : 3 = 4x<br>15a² : 5a = 3a<span class="en">12 ÷ 3 = 4, the x stays. 15 ÷ 5 = 3 and a² ÷ a = a.</span></div>
+    <p>Jika ada dua suku, bagi <b>setiap</b> suku.<span class="en">If there are two terms, divide every term.</span></p>
+    <div class="rulebox">(8x + 12) : 4 = 2x + 3<span class="en">8x ÷ 4 = 2x and 12 ÷ 4 = 3.</span></div>
+   </div>
+   <div class="fig">
+    <svg viewBox="0 0 400 200" aria-label="12 kotak x dibagi ke 3 kelompok">
+     <g font-family="Lexend,sans-serif" text-anchor="middle">
+      <text x="200" y="22" font-size="18" font-weight="700" fill="currentColor">12x : 3 = 4x</text>
+      <g fill="none" stroke="#f08a24" stroke-width="3"><rect x="10" y="38" width="118" height="118" rx="14"/><rect x="141" y="38" width="118" height="118" rx="14"/><rect x="272" y="38" width="118" height="118" rx="14"/></g>
+      <g id="divbx"></g>
+      <text x="200" y="188" font-size="15" fill="currentColor">Setiap kelompok mendapat 4 kotak x</text>
+     </g>
+    </svg>
+   </div>
+  </div>
+  <div class="quiz"></div></div>
+
+  <!-- Bagian 6 -->
+  <div class="part" data-c="n" data-n="Substitusi">
+  <div class="grid2">
+   <div class="fig">
+    <svg viewBox="0 0 400 200" aria-label="Kotak x dibuka berisi angka 4">
+     <g font-family="Lexend,sans-serif" text-anchor="middle" font-weight="700">
+      <rect x="40" y="70" width="100" height="90" rx="10" fill="#1f63d6"/>
+      <path d="M30 70l60-38 60 38z" fill="#0e4f5c"/>
+      <text x="90" y="128" font-size="30" fill="#fff">x</text>
+      <path d="M160 115h50m-12-12l12 12-12 12" stroke="#f08a24" stroke-width="4" fill="none"/>
+      <rect x="230" y="70" width="100" height="90" rx="10" fill="#1f63d6"/>
+      <path d="M232 70l40-52 12 8-36 44z" fill="#0e4f5c"/>
+      <text x="280" y="130" font-size="40" fill="#fff">4</text>
+      <text x="200" y="192" font-size="17" fill="currentColor">3x + 2 → 3 × (4) + 2 = 14</text>
+     </g>
+    </svg>
+   </div>
+   <div>
+    <h3>Bagian 6. Mengganti huruf dengan angka<span class="en">Part 6. Replacing the letter with a number</span></h3>
+    <p>Ini disebut substitusi. Buka kotak misteri, lalu masukkan angkanya.<span class="en">This is called substitution. Open the mystery box and put the number in.</span></p>
+    <div class="rulebox">Nilai 3x + 2 untuk x = 4<br>= 3 × 4 + 2 = 12 + 2 = <b>14</b><span class="en">The value of 3x + 2 when x = 4 is 3 × 4 + 2 = 14.</span></div>
+    <p>Hati-hati dengan bilangan negatif. Pakai kurung: x = −2 → x² = (−2)² = 4.<span class="en">Be careful with negative numbers. Use brackets: if x = −2, then x² = (−2)² = 4.</span></p>
+   </div>
+  </div>
+
+  <div class="quiz"></div></div>
+
+  <!-- Bagian 7 -->
+  <div class="part" data-c="c" data-n="Soal cerita">
+  <h3>Bagian 7. Soal cerita<span class="en">Part 7. Story problems</span></h3>
+  <p>Ubah kalimat menjadi bentuk aljabar. Cari kata kunci, lalu ganti dengan tanda.<span class="en">Change the sentence into an expression. Find the key word, then replace it with a sign.</span></p>
+  <div class="fig" style="margin-bottom:14px">
+   <svg viewBox="0 0 400 110" aria-label="Kalimat diubah menjadi bentuk aljabar">
+    <g font-family="Lexend,sans-serif" text-anchor="middle">
+     <rect x="6" y="20" width="160" height="60" rx="12" fill="#ffe8d1" stroke="#d26a00" stroke-width="2"/>
+     <text x="86" y="46" font-size="14" fill="#14262b">“x permen,</text><text x="86" y="66" font-size="14" fill="#14262b">diberi 5 lagi”</text>
+     <path d="M176 50h50m-12-12l12 12-12 12" stroke="#f08a24" stroke-width="4" fill="none"/>
+     <rect x="236" y="20" width="158" height="60" rx="12" fill="#dbe8ff" stroke="#1f63d6" stroke-width="2"/>
+     <text x="315" y="60" font-size="28" font-weight="700" fill="#1f63d6">x + 5</text>
+     <text x="200" y="104" font-size="13" fill="currentColor">kata “diberi lagi” = tanda +</text>
+    </g>
+   </svg>
+  </div>
+  <h3>Kamus kata soal cerita<span class="en">Story problem word list</span></h3>
+  <table class="t">
+   <tr><th>Kata dalam soal</th><th>Tanda</th><th>Contoh</th></tr>
+   <tr><td>ditambah, lebih, diberi, bertambah</td><td>+</td><td>x ditambah 5 → x + 5</td></tr>
+   <tr><td>dikurangi, kurang, diambil, sisa</td><td>−</td><td>y dikurangi 3 → y − 3</td></tr>
+   <tr><td>kali, … kali lipat, tiap … sebanyak</td><td>×</td><td>3 kali a → 3a</td></tr>
+   <tr><td>dibagi rata, setengah</td><td>:</td><td>12 dibagi rata ke n anak → 12/n</td></tr>
+  </table>
+  <p class="en">added, more, given → plus; subtracted, less, taken, left over → minus; times, … times as many → multiply; shared equally, half → divide.</p>
+  <div class="exslot" data-ex="4"></div><div class="quiz"></div></div>
+ </div>
+</section>
+
+<!-- ============ POIN PENTING (bagian ringkasan) ============ -->
+<style>
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.pt{background:var(--soft);border-radius:16px;padding:16px;border:2px solid var(--line)}
+.pt .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-weight:700;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:18px}
+.st{background:var(--main);color:#fff;border-radius:14px;padding:14px}
+.st .en{color:#b9d7dc}
+</style>
+<section id="poin" class="part" data-n="Ringkasan" style="border:0;padding-top:0">
+ <div class="wrap">
+  <div id="recap" style="margin-bottom:26px"></div>
+  <h2>Poin penting untuk diingat<span class="en">Key points to remember</span></h2>
+  <p>Kalau bingung, kembali ke kartu ini.<span class="en">If you feel confused, come back to these cards.</span></p>
+  <div class="pts">
+   <div class="pt"><span class="n">1</span><p><b>Huruf = kotak misteri.</b> Huruf menyimpan sebuah angka.<span class="en">Letter = mystery box. A letter holds a number.</span></p></div>
+   <div class="pt"><span class="n">2</span><p><b>Angka di depan huruf = koefisien.</b> Jika tidak ada angka, koefisiennya 1.<span class="en">The number in front of a letter is the coefficient. If there is no number, the coefficient is 1.</span></p></div>
+   <div class="pt"><span class="n">3</span><p><b>Angka sendirian = konstanta.</b> Tandanya ikut: di 2x − 5, konstantanya −5.<span class="en">A number alone is the constant. Its sign comes with it: in 2x − 5 the constant is −5.</span></p></div>
+   <div class="pt"><span class="n">4</span><p><b>Gabung hanya yang sejenis.</b> x dengan x, y dengan y, angka dengan angka.<span class="en">Combine only like terms: x with x, y with y, numbers with numbers.</span></p></div>
+   <div class="pt"><span class="n">5</span><p><b>Tambah dan kurang: huruf tidak berubah.</b> 3x + 2x = 5x, bukan 5x².<span class="en">When adding or subtracting, the letter does not change: 3x + 2x = 5x, not 5x².</span></p></div>
+   <div class="pt"><span class="n">6</span><p><b>Kali: semua suku di kurung ikut dikali.</b> 2(x + 3) = 2x + 6.<span class="en">When multiplying, every term in the brackets is multiplied: 2(x + 3) = 2x + 6.</span></p></div>
+   <div class="pt"><span class="n">7</span><p><b>Minus di depan kurung membalik tanda.</b> −(a − 4) = −a + 4.<span class="en">A minus in front of brackets flips the signs: −(a − 4) = −a + 4.</span></p></div>
+   <div class="pt"><span class="n">8</span><p><b>Substitusi: ganti huruf, pakai kurung.</b> Lalu kali dulu, baru tambah.<span class="en">Substitution: replace the letter, use brackets. Multiply first, then add.</span></p></div>
+  </div>
+  <h3 style="margin-top:28px">Langkah tetap untuk setiap soal<span class="en">The same steps for every question</span></h3>
+  <div class="steps">
+   <div class="st"><b>Langkah 1</b><br>Baca soal pelan-pelan.<span class="en">Step 1: Read the question slowly.</span></div>
+   <div class="st"><b>Langkah 2</b><br>Lingkari suku sejenis dengan warna yang sama.<span class="en">Step 2: Circle like terms with the same colour.</span></div>
+   <div class="st"><b>Langkah 3</b><br>Hitung angkanya.<span class="en">Step 3: Work out the numbers.</span></div>
+   <div class="st"><b>Langkah 4</b><br>Tulis hurufnya lagi, lalu cek tandanya.<span class="en">Step 4: Write the letter again, then check the signs.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONTOH ============ -->
+<style>
+.ex{border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.ex h3{margin-bottom:6px}
+.ex ol{margin:10px 0;padding-left:22px}
+.ex li{margin-bottom:10px;padding:8px 12px;background:var(--soft);border-radius:10px}
+.ex li[hidden]{display:none}
+.ex .row{display:flex;gap:10px;flex-wrap:wrap}
+.ans{font-size:20px;font-weight:700;color:var(--ok)}
+.gt{border-collapse:collapse;margin:8px 0;font-size:18px}
+.gt td{border:2px solid var(--line);padding:8px 14px;text-align:center;font-weight:700}
+.gt .h{background:var(--main);color:#fff}
+</style>
+
+<!-- ============ LATIHAN ============ -->
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0 14px;font-weight:500}
+.score b{font-size:28px;color:var(--acc)}
+.prog{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.card{border:3px solid var(--main);border-radius:20px;padding:20px}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:500;margin-bottom:8px}
+.qt{font-size:1.2em;font-weight:500;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:52px;font-size:1.05em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft)}
+.fb[hidden]{display:none}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:22px}
+.dots button{min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.dots .on{border-color:var(--acc);border-width:3px}
+.dots .g{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots .x{background:var(--no);border-color:var(--no);color:#fff}
+</style>
+
+<footer style="background:var(--main);color:#fff;padding:26px 0;text-align:center">
+ <div class="wrap">Kerja bagus hari ini. Belajar pelan-pelan tetap belajar.<span class="en" style="color:#b9d7dc">Good work today. Learning slowly is still learning.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* modal */
+const rules=$('#rules');
+$('#agree').onclick=()=>{rules.hidden=true};
+$('#tRule').onclick=()=>{rules.hidden=false;$('#agree').focus()};
+$('#agree').focus();
+/* toggles */
+$('#tEn').onclick=e=>{const on=document.body.classList.toggle('noen');e.target.setAttribute('aria-pressed',!on);e.target.textContent='English: '+(on?'off':'on')};
+$('#tBig').onclick=e=>{const on=document.body.classList.toggle('big');e.target.setAttribute('aria-pressed',on)};
+
+/* hero boxes */
+const xs=$('#xs');
+function hero(){
+ const x=+xs.value;$('#xv').textContent=x;
+ let g='';
+ for(let i=0;i<3;i++){const X=20+i*95;g+=`<rect x="${X}" y="40" width="80" height="80" rx="10" fill="#1f63d6"/><text x="${X+40}" y="92" fill="#fff" font-size="30" font-weight="700" text-anchor="middle" font-family="Lexend,sans-serif">${x}</text><text x="${X+40}" y="150" fill="#1f63d6" font-size="18" font-weight="700" text-anchor="middle" font-family="Lexend,sans-serif">x</text>`}
+ for(let i=0;i<2;i++){g+=`<circle cx="${320+i*45}" cy="80" r="18" fill="#8a3fcf"/><text x="${320+i*45}" y="86" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="Lexend,sans-serif">1</text>`}
+ g+=`<text x="210" y="24" text-anchor="middle" font-size="18" font-family="Lexend,sans-serif" fill="#14262b">3x + 2</text>`;
+ $('#boxes').innerHTML=g;
+ $('#calc').textContent=`3 × ${x} + 2 = ${3*x} + 2 = ${3*x+2}`;
+}
+xs.oninput=hero;hero();
+
+/* examples */
+const EX=[
+ {t:"Contoh 1. Bagian-bagian bentuk aljabar",te:"Example 1. Parts of an algebraic expression",q:"Tentukan variabel, koefisien, dan konstanta dari 4x − 2y + 7.",qe:"Find the variables, coefficients and constant of 4x − 2y + 7.",s:[
+  ["Pisahkan suku berdasarkan tanda + dan −: 4x, −2y, +7. Ada 3 suku.","Split the terms using + and −: 4x, −2y, +7. There are 3 terms."],
+  ["Huruf yang muncul: x dan y. Itu variabelnya.","The letters are x and y. These are the variables."],
+  ["Angka di depan x adalah 4. Angka di depan y adalah −2 (tandanya ikut).","The number in front of x is 4. The number in front of y is −2 (the sign comes with it)."],
+  ["Angka sendirian adalah 7. Itu konstanta.","The number alone is 7. That is the constant."]],a:"Variabel x, y · koefisien x = 4, koefisien y = −2 · konstanta 7"},
+ {t:"Contoh 2. Menyederhanakan",te:"Example 2. Simplifying",q:"Sederhanakan 5a + 3b − 2a + b − 4.",qe:"Simplify 5a + 3b − 2a + b − 4.",s:[
+  ["Kelompokkan suku a: 5a dan −2a.","Group the a-terms: 5a and −2a."],
+  ["Kelompokkan suku b: 3b dan b (b artinya 1b).","Group the b-terms: 3b and b (b means 1b)."],
+  ["Hitung: 5a − 2a = 3a dan 3b + 1b = 4b.","Work out: 5a − 2a = 3a and 3b + 1b = 4b."],
+  ["Konstanta −4 tidak punya teman, tulis saja.","The constant −4 has no partner, just write it."]],a:"3a + 4b − 4"},
+ {t:"Contoh 3. Sifat distributif",te:"Example 3. The distributive property",q:"Sederhanakan 3(2x − 5) + 4x.",qe:"Simplify 3(2x − 5) + 4x.",s:[
+  ["Kalikan 3 ke setiap suku di kurung: 3 × 2x = 6x dan 3 × (−5) = −15.","Multiply 3 by each term in the brackets: 3 × 2x = 6x and 3 × (−5) = −15."],
+  ["Sekarang bentuknya: 6x − 15 + 4x.","Now it is: 6x − 15 + 4x."],
+  ["Gabungkan suku x: 6x + 4x = 10x.","Combine the x-terms: 6x + 4x = 10x."]],a:"10x − 15"},
+ {t:"Contoh 4. Perkalian dua kurung (pakai tabel)",te:"Example 4. Multiplying two brackets (use a table)",q:"Jabarkan (x + 3)(x − 2).",qe:"Expand (x + 3)(x − 2).",s:[
+  ["Buat tabel. Kurung pertama di kiri, kurung kedua di atas.<table class='gt'><tr><td class='h'>×</td><td class='h'>x</td><td class='h'>−2</td></tr><tr><td class='h'>x</td><td>x²</td><td>−2x</td></tr><tr><td class='h'>+3</td><td>3x</td><td>−6</td></tr></table>","Make a table. First bracket on the left, second bracket on the top."],
+  ["Kumpulkan isi tabel: x² − 2x + 3x − 6.","Collect the table: x² − 2x + 3x − 6."],
+  ["Gabungkan suku x: −2x + 3x = x.","Combine the x-terms: −2x + 3x = x."]],a:"x² + x − 6"},
+ {t:"Contoh 5. Soal cerita",te:"Example 5. Story problem",q:"Harga 1 kg apel x rupiah dan 1 kg jeruk y rupiah. Ibu membeli 2 kg apel dan 3 kg jeruk, lalu membeli lagi 1 kg apel. Tulis bentuk aljabar total belanja, lalu hitung jika x = 25.000 dan y = 15.000.",qe:"1 kg of apples costs x rupiah and 1 kg of oranges costs y rupiah. Mother buys 2 kg of apples and 3 kg of oranges, then 1 more kg of apples. Write the expression for the total, then calculate it if x = 25,000 and y = 15,000.",s:[
+  ["Belanja pertama: 2x + 3y. Belanja kedua: x.","First shopping: 2x + 3y. Second shopping: x."],
+  ["Total: 2x + 3y + x = 3x + 3y.","Total: 2x + 3y + x = 3x + 3y."],
+  ["Substitusi: 3 × 25.000 + 3 × 15.000 = 75.000 + 45.000.","Substitute: 3 × 25,000 + 3 × 15,000 = 75,000 + 45,000."]],a:"3x + 3y = Rp120.000"}
+];
+document.querySelectorAll('.exslot').forEach(sl=>{const i=+sl.dataset.ex,e=EX[i];sl.innerHTML=`<div class="ex" data-i="${i}"><h3>${e.t}<span class="en">${e.te}</span></h3><p>${e.q}<span class="en">${e.qe}</span></p><ol>${e.s.map(s=>`<li hidden>${s[0]}<span class="en">${s[1]}</span></li>`).join('')}<li hidden class="ans">Jawaban: ${e.a}<span class="en">Answer</span></li></ol><div class="row"><button class="btn nx">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua</button><button class="btn ghost hide">Tutup lagi</button></div></div>`});
+document.addEventListener('click',ev=>{
+ const box=ev.target.closest('.ex');if(!box)return;const li=[...box.querySelectorAll('li')];
+ if(ev.target.classList.contains('nx')){const n=li.find(l=>l.hidden);if(n)n.hidden=false}
+ if(ev.target.classList.contains('all'))li.forEach(l=>l.hidden=false);
+ if(ev.target.classList.contains('hide'))li.forEach(l=>l.hidden=true);
+});
+
+/* 100 questions: [cat, question, english, options (first = correct), explanation, english explanation] */
+const CAT={u:"Unsur aljabar",s:"Suku sejenis",t:"Tambah & kurang",k:"Perkalian",b:"Pembagian",n:"Substitusi",c:"Soal cerita",e:"Cari kesalahan"};
+const Q=[
+["u","Pada bentuk 5x + 3, koefisien dari x adalah ...","In 5x + 3, the coefficient of x is ...",["5","x","3","8"],"Koefisien adalah angka di depan variabel. Di depan x ada 5.","The coefficient is the number in front of the variable: 5."],
+["u","Konstanta pada bentuk 7a − 4 adalah ...","The constant in 7a − 4 is ...",["−4","7","a","4"],"Konstanta = angka tanpa huruf, tandanya ikut. Jadi −4.","The constant is the number without a letter, with its sign: −4."],
+["u","Variabel pada bentuk 2p + 9q − 1 adalah ...","The variables in 2p + 9q − 1 are ...",["p dan q","2 dan 9","−1","p saja"],"Variabel adalah huruf. Hurufnya p dan q.","Variables are letters: p and q."],
+["u","Banyak suku pada 3x² + 2x − 7 adalah ...","The number of terms in 3x² + 2x − 7 is ...",["3","2","1","4"],"Sukunya: 3x², 2x, −7. Ada 3 suku.","The terms are 3x², 2x, −7: 3 terms."],
+["u","Koefisien y pada 4x − y + 6 adalah ...","The coefficient of y in 4x − y + 6 is ...",["−1","1","0","4"],"−y sama dengan −1·y, jadi koefisiennya −1.","−y means −1·y, so the coefficient is −1."],
+["u","Koefisien x² pada x² − 5x + 2 adalah ...","The coefficient of x² in x² − 5x + 2 is ...",["1","0","−5","2"],"x² tanpa angka artinya 1·x². Koefisiennya 1.","x² with no number means 1·x²."],
+["u","Pada bentuk 8 − 3m, koefisien m adalah ...","In 8 − 3m, the coefficient of m is ...",["−3","3","8","m"],"Di depan m ada −3 (tanda minus ikut).","In front of m is −3 (the minus comes with it)."],
+["u","Konstanta pada 6k + 2k² − 10 adalah ...","The constant in 6k + 2k² − 10 is ...",["−10","6","2","10"],"Angka tanpa huruf adalah −10.","The number without a letter is −10."],
+["u","Bentuk aljabar yang terdiri dari dua suku disebut ...","An expression with two terms is called ...",["suku dua (binom)","suku satu (monom)","suku tiga (trinom)","konstanta"],"Dua suku = suku dua atau binom, contoh 4y − 1.","Two terms = binomial, for example 4y − 1."],
+["u","Manakah yang merupakan suku tiga?","Which one is a trinomial (three terms)?",["a² + 2a − 3","5x","4y − 1","7"],"a², 2a, −3 adalah 3 suku.","a², 2a, −3 are 3 terms."],
+["u","Pada 3ab + 5a − 2b, koefisien ab adalah ...","In 3ab + 5a − 2b, the coefficient of ab is ...",["3","5","−2","ab"],"Di depan ab ada 3.","In front of ab is 3."],
+["u","Pada bentuk x/2 + 1, koefisien x adalah ...","In x/2 + 1, the coefficient of x is ...",["1/2","2","1","x"],"x/2 sama dengan ½·x, jadi koefisiennya ½.","x/2 is ½·x, so the coefficient is ½."],
+["u","Jumlah semua koefisien pada 4x + 3y − 2z adalah ...","The sum of all coefficients in 4x + 3y − 2z is ...",["5","9","7","3"],"4 + 3 + (−2) = 5.","4 + 3 + (−2) = 5."],
+["u","Pada −x + 8, koefisien x dan konstantanya adalah ...","In −x + 8, the coefficient of x and the constant are ...",["−1 dan 8","1 dan 8","0 dan 8","−1 dan −8"],"−x = −1·x dan angka sendirian +8.","−x = −1·x and the lone number is +8."],
+["u","Suku yang memuat variabel y pada 2x − 9y + 4 adalah ...","The term containing y in 2x − 9y + 4 is ...",["−9y","9y","y","−9"],"Suku ditulis bersama tandanya: −9y.","A term is written with its sign: −9y."],
+["s","Suku yang sejenis dengan 3x adalah ...","The term that is like 3x is ...",["−7x","3y","3x²","3"],"Sejenis = huruf sama dan pangkat sama. −7x punya x pangkat 1.","Like terms have the same letter and power: −7x."],
+["s","Pasangan suku sejenis adalah ...","Which pair is like terms?",["4a² dan −a²","4a dan 4a²","2ab dan 2a","5b dan 5"],"4a² dan −a² sama-sama a².","4a² and −a² both have a²."],
+["s","Manakah yang TIDAK sejenis dengan 2xy?","Which one is NOT like 2xy?",["2x²y","−xy","5yx","xy/3"],"yx sama dengan xy. Tetapi x²y punya pangkat x berbeda.","yx is the same as xy, but x²y has a different power of x."],
+["s","Pada 5p + 2q − 3p + q, suku yang sejenis dengan 5p adalah ...","In 5p + 2q − 3p + q, the term like 5p is ...",["−3p","2q","q","5"],"Suku yang memuat p saja: −3p.","The other p-term is −3p."],
+["s","Pada 2x + 3y − x + 4 + 5y, ada berapa kelompok suku sejenis yang bisa digabung?","In 2x + 3y − x + 4 + 5y, how many groups of like terms can be combined?",["2 kelompok","1 kelompok","3 kelompok","tidak ada"],"Kelompok x (2x, −x) dan kelompok y (3y, 5y). Angka 4 sendirian.","Group x (2x, −x) and group y (3y, 5y). The 4 is alone."],
+["s","Suku yang sejenis dengan −6m²n adalah ...","The term like −6m²n is ...",["2m²n","−6mn²","−6mn","6m²"],"Harus m² dan n: 2m²n.","It must have m² and n: 2m²n."],
+["s","Apakah 3x dan 3x² sejenis?","Are 3x and 3x² like terms?",["Tidak, pangkat x berbeda","Ya, koefisiennya sama","Ya, hurufnya sama","Tidak, tandanya berbeda"],"Pangkat x adalah 1 dan 2, jadi tidak sejenis.","The powers are 1 and 2, so they are not alike."],
+["s","Pada 7 + 2a − 5 + a, suku yang sejenis dengan 7 adalah ...","In 7 + 2a − 5 + a, the term like 7 is ...",["−5","2a","a","2"],"Konstanta sejenis dengan konstanta: −5.","Constants are alike with constants: −5."],
+["s","Kelompok mana yang semua sukunya sejenis?","Which group has all like terms?",["3k, −k, 10k","3k, 3k², 3","k, m, n","2k, 2m, 2"],"Semua memuat k pangkat 1.","All of them have k to the power 1."],
+["s","Suku yang sejenis dengan ab adalah ...","The term like ab is ...",["4ba","a²b","a + b","4a"],"ba sama dengan ab, urutan huruf tidak masalah.","ba is the same as ab; order of letters does not matter."],
+["t","5x + 3x = ...","5x + 3x = ...",["8x","15x","8x²","8"],"5 + 3 = 8, hurufnya tetap x.","5 + 3 = 8, the letter stays x."],
+["t","9a − 4a = ...","9a − 4a = ...",["5a","13a","5","5a²"],"9 − 4 = 5, jadi 5a.","9 − 4 = 5, so 5a."],
+["t","4y − 7y = ...","4y − 7y = ...",["−3y","3y","−11y","−3"],"4 − 7 = −3, jadi −3y.","4 − 7 = −3, so −3y."],
+["t","Bentuk sederhana 3x + 2y + 5x adalah ...","Simplify 3x + 2y + 5x.",["8x + 2y","10xy","10x","8x + 2"],"3x + 5x = 8x. 2y tidak punya teman.","3x + 5x = 8x. 2y stays."],
+["t","Bentuk sederhana 6p − 2q − 4p + 5q adalah ...","Simplify 6p − 2q − 4p + 5q.",["2p + 3q","10p + 7q","2p − 3q","5pq"],"6p − 4p = 2p. −2q + 5q = 3q.","6p − 4p = 2p; −2q + 5q = 3q."],
+["t","Bentuk sederhana 2x² + 3x − x² + 4x adalah ...","Simplify 2x² + 3x − x² + 4x.",["x² + 7x","3x² + 7x","8x²","x² + x"],"2x² − x² = x². 3x + 4x = 7x.","2x² − x² = x²; 3x + 4x = 7x."],
+["t","Bentuk sederhana 7 + 3m − 2 − m adalah ...","Simplify 7 + 3m − 2 − m.",["2m + 5","4m + 5","2m + 9","7m"],"3m − m = 2m. 7 − 2 = 5.","3m − m = 2m; 7 − 2 = 5."],
+["t","(3x + 4) + (2x − 1) = ...","(3x + 4) + (2x − 1) = ...",["5x + 3","5x + 5","x + 3","6x + 3"],"3x + 2x = 5x. 4 − 1 = 3.","3x + 2x = 5x; 4 − 1 = 3."],
+["t","(5a − 2) − (3a + 4) = ...","(5a − 2) − (3a + 4) = ...",["2a − 6","2a + 2","8a + 2","2a − 2"],"Minus membalik tanda: 5a − 2 − 3a − 4 = 2a − 6.","The minus flips signs: 5a − 2 − 3a − 4 = 2a − 6."],
+["t","(4x + 3y) − (x − 2y) = ...","(4x + 3y) − (x − 2y) = ...",["3x + 5y","3x + y","5x + y","3x − 5y"],"4x + 3y − x + 2y = 3x + 5y.","4x + 3y − x + 2y = 3x + 5y."],
+["t","Kurangkan 2x − 3 dari 6x + 1. Hasilnya ...","Subtract 2x − 3 from 6x + 1.",["4x + 4","4x − 2","−4x − 4","8x − 2"],"“Kurangkan A dari B” artinya B − A: (6x + 1) − (2x − 3) = 6x + 1 − 2x + 3 = 4x + 4.","“Subtract A from B” means B − A: 6x + 1 − 2x + 3 = 4x + 4."],
+["t","Jumlah dari 3k² − 2k + 1 dan k² + 5k − 4 adalah ...","The sum of 3k² − 2k + 1 and k² + 5k − 4 is ...",["4k² + 3k − 3","4k² + 7k − 3","3k² + 3k − 3","4k² − 3k + 5"],"3k² + k² = 4k². −2k + 5k = 3k. 1 − 4 = −3.","4k², 3k and −3."],
+["t","10x − (4x − 6) = ...","10x − (4x − 6) = ...",["6x + 6","6x − 6","14x − 6","6x"],"10x − 4x + 6 = 6x + 6.","10x − 4x + 6 = 6x + 6."],
+["t","−2a + 5b − 3a − 5b = ...","−2a + 5b − 3a − 5b = ...",["−5a","−5a + 10b","−a","5a"],"−2a − 3a = −5a. 5b − 5b = 0.","−2a − 3a = −5a; 5b − 5b = 0."],
+["t","a + a + a + b + b = ...","a + a + a + b + b = ...",["3a + 2b","5ab","a³ + b²","3a + b"],"Ada 3 buah a dan 2 buah b.","There are 3 a's and 2 b's."],
+["t","12mn − 5mn + mn = ...","12mn − 5mn + mn = ...",["8mn","6mn","7mn","18mn"],"12 − 5 + 1 = 8.","12 − 5 + 1 = 8."],
+["t","Bentuk sederhana 4x − 3 + 2x + 8 − x adalah ...","Simplify 4x − 3 + 2x + 8 − x.",["5x + 5","7x + 5","5x − 11","6x + 5"],"4x + 2x − x = 5x. −3 + 8 = 5.","4x + 2x − x = 5x; −3 + 8 = 5."],
+["t","½x + ½x = ...","½x + ½x = ...",["x","x²","½x","2x"],"½ + ½ = 1, jadi 1x = x.","½ + ½ = 1, so x."],
+["t","(2x² − x + 3) − (x² − 4x − 2) = ...","(2x² − x + 3) − (x² − 4x − 2) = ...",["x² + 3x + 5","x² − 5x + 1","3x² − 5x + 1","x² + 3x + 1"],"2x² − x² − x + 4x + 3 + 2 = x² + 3x + 5.","2x² − x² − x + 4x + 3 + 2 = x² + 3x + 5."],
+["t","Jika A = 3p + 2 dan B = p − 5, maka A + B = ...","If A = 3p + 2 and B = p − 5, then A + B = ...",["4p − 3","4p + 7","2p + 7","3p² − 3"],"3p + p = 4p. 2 − 5 = −3.","3p + p = 4p; 2 − 5 = −3."],
+["t","Jika A = 3p + 2 dan B = p − 5, maka A − B = ...","If A = 3p + 2 and B = p − 5, then A − B = ...",["2p + 7","2p − 3","4p − 3","2p + 3"],"3p + 2 − p + 5 = 2p + 7.","3p + 2 − p + 5 = 2p + 7."],
+["t","Bentuk sederhana 7y − 2x − 3y + 2x adalah ...","Simplify 7y − 2x − 3y + 2x.",["4y","4y − 4x","10y","4y + 4x"],"−2x + 2x = 0. 7y − 3y = 4y.","−2x + 2x = 0; 7y − 3y = 4y."],
+["t","6a + ... = 10a. Titik-titik diisi ...","6a + ... = 10a. Fill in the blank.",["4a","16a","4","60a"],"10 − 6 = 4, jadi 4a.","10 − 6 = 4, so 4a."],
+["t","3x − (−2x) = ...","3x − (−2x) = ...",["5x","x","−5x","6x"],"Minus kali minus jadi plus: 3x + 2x = 5x.","Minus a negative becomes plus: 3x + 2x = 5x."],
+["t","(8 − 3n) + (2n − 8) = ...","(8 − 3n) + (2n − 8) = ...",["−n","16 − n","−5n","n"],"8 − 8 = 0. −3n + 2n = −n.","8 − 8 = 0; −3n + 2n = −n."],
+["k","3(x + 4) = ...","3(x + 4) = ...",["3x + 12","3x + 4","x + 12","3x + 7"],"3·x + 3·4 = 3x + 12.","3·x + 3·4 = 3x + 12."],
+["k","−2(5a − 3) = ...","−2(5a − 3) = ...",["−10a + 6","−10a − 6","10a − 6","−7a + 6"],"−2·5a = −10a. −2·(−3) = +6.","−2·5a = −10a; −2·(−3) = +6."],
+["k","4x × 3 = ...","4x × 3 = ...",["12x","7x","12x²","43x"],"4 × 3 = 12, hurufnya tetap x.","4 × 3 = 12, the letter stays x."],
+["k","2a × 5a = ...","2a × 5a = ...",["10a²","10a","7a²","7a"],"2 × 5 = 10 dan a × a = a².","2 × 5 = 10 and a × a = a²."],
+["k","3x × 2y = ...","3x × 2y = ...",["6xy","5xy","6x + y","6x²y"],"3 × 2 = 6, huruf berbeda ditulis berdampingan: xy.","3 × 2 = 6; different letters sit side by side: xy."],
+["k","x(x + 5) = ...","x(x + 5) = ...",["x² + 5x","2x + 5","x² + 5","6x"],"x·x = x² dan x·5 = 5x.","x·x = x² and x·5 = 5x."],
+["k","2p(3p − 4) = ...","2p(3p − 4) = ...",["6p² − 8p","6p − 8p","6p² − 4","5p² − 8p"],"2p·3p = 6p². 2p·(−4) = −8p.","2p·3p = 6p²; 2p·(−4) = −8p."],
+["k","(x + 2)(x + 3) = ...","(x + 2)(x + 3) = ...",["x² + 5x + 6","x² + 6","x² + 6x + 5","2x + 5"],"Tabel: x², 3x, 2x, 6. Hasil x² + 5x + 6.","Table: x², 3x, 2x, 6 → x² + 5x + 6."],
+["k","(a − 4)(a + 1) = ...","(a − 4)(a + 1) = ...",["a² − 3a − 4","a² + 3a − 4","a² − 5a − 4","a² − 3a + 4"],"a² + a − 4a − 4 = a² − 3a − 4.","a² + a − 4a − 4 = a² − 3a − 4."],
+["k","(x + 5)² = ...","(x + 5)² = ...",["x² + 10x + 25","x² + 25","x² + 5x + 25","2x + 10"],"(x + 5)(x + 5) = x² + 5x + 5x + 25 = x² + 10x + 25.","(x + 5)(x + 5) = x² + 10x + 25."],
+["k","(2x + 1)(x − 3) = ...","(2x + 1)(x − 3) = ...",["2x² − 5x − 3","2x² − 6x − 3","2x² + 5x − 3","2x² − 7x + 3"],"2x² − 6x + x − 3 = 2x² − 5x − 3.","2x² − 6x + x − 3 = 2x² − 5x − 3."],
+["k","(y − 2)(y + 2) = ...","(y − 2)(y + 2) = ...",["y² − 4","y² + 4","y² − 4y − 4","y² − 2"],"y² + 2y − 2y − 4 = y² − 4.","y² + 2y − 2y − 4 = y² − 4."],
+["k","5(2x − y) + 3(x + y) = ...","5(2x − y) + 3(x + y) = ...",["13x − 2y","13x + 2y","10x − 2y","7x − 2y"],"10x − 5y + 3x + 3y = 13x − 2y.","10x − 5y + 3x + 3y = 13x − 2y."],
+["k","3(a + 2) − 2(a − 1) = ...","3(a + 2) − 2(a − 1) = ...",["a + 8","a + 4","5a + 8","a + 6"],"3a + 6 − 2a + 2 = a + 8. Ingat −2 × (−1) = +2.","3a + 6 − 2a + 2 = a + 8. Remember −2 × (−1) = +2."],
+["k","Luas persegi panjang dengan panjang (x + 4) dan lebar 3 adalah ...","The area of a rectangle with length (x + 4) and width 3 is ...",["3x + 12","x + 7","3x + 4","2x + 14"],"Luas = p × l = 3(x + 4) = 3x + 12.","Area = 3(x + 4) = 3x + 12."],
+["k","(−3m) × (−2n) = ...","(−3m) × (−2n) = ...",["6mn","−6mn","5mn","−5mn"],"Negatif × negatif = positif. 3 × 2 = 6.","Negative × negative = positive; 3 × 2 = 6."],
+["k","x² × x = ...","x² × x = ...",["x³","2x²","x²","3x"],"x·x·x = x³.","x·x·x = x³."],
+["k","−(4 − 3k) = ...","−(4 − 3k) = ...",["−4 + 3k","−4 − 3k","4 + 3k","4 − 3k"],"Minus membalik semua tanda di kurung.","The minus flips every sign in the brackets."],
+["k","(3a + 2b)(a − b) = ...","(3a + 2b)(a − b) = ...",["3a² − ab − 2b²","3a² − 2b²","3a² + ab − 2b²","3a² − 5ab − 2b²"],"3a² − 3ab + 2ab − 2b² = 3a² − ab − 2b².","3a² − 3ab + 2ab − 2b² = 3a² − ab − 2b²."],
+["k","4(x + ...) = 4x + 20. Titik-titik diisi ...","4(x + ...) = 4x + 20. Fill in the blank.",["5","20","16","4"],"4 × 5 = 20.","4 × 5 = 20."],
+["b","12x : 3 = ...","12x ÷ 3 = ...",["4x","9x","36x","4"],"12 : 3 = 4, hurufnya tetap.","12 ÷ 3 = 4, the letter stays."],
+["b","15a² : 5a = ...","15a² ÷ 5a = ...",["3a","3a²","10a","3"],"15 : 5 = 3 dan a² : a = a.","15 ÷ 5 = 3 and a² ÷ a = a."],
+["b","(8x + 12) : 4 = ...","(8x + 12) ÷ 4 = ...",["2x + 3","2x + 12","8x + 3","5x"],"Bagi setiap suku: 8x : 4 = 2x, 12 : 4 = 3.","Divide every term: 2x and 3."],
+["b","20pq : 4p = ...","20pq ÷ 4p = ...",["5q","5pq","16q","5p"],"20 : 4 = 5, p habis dibagi p, sisa q.","20 ÷ 4 = 5; p cancels, q is left."],
+["b","(6y² − 9y) : 3y = ...","(6y² − 9y) ÷ 3y = ...",["2y − 3","2y² − 3","3y − 6","2y − 3y"],"6y² : 3y = 2y. −9y : 3y = −3.","6y² ÷ 3y = 2y; −9y ÷ 3y = −3."],
+["b","−18m : 6 = ...","−18m ÷ 6 = ...",["−3m","3m","−12m","−3"],"−18 : 6 = −3.","−18 ÷ 6 = −3."],
+["b","(10x² + 5x) : 5x = ...","(10x² + 5x) ÷ 5x = ...",["2x + 1","2x + 5x","2x","2x² + 1"],"10x² : 5x = 2x. 5x : 5x = 1.","10x² ÷ 5x = 2x; 5x ÷ 5x = 1."],
+["b","Jika 4 × A = 28k, maka A = ...","If 4 × A = 28k, then A = ...",["7k","24k","32k","7"],"A = 28k : 4 = 7k.","A = 28k ÷ 4 = 7k."],
+["n","Nilai 3x + 2 untuk x = 4 adalah ...","The value of 3x + 2 when x = 4 is ...",["14","9","34","12"],"3 × 4 + 2 = 12 + 2 = 14.","3 × 4 + 2 = 14."],
+["n","Nilai 5 − 2a untuk a = 3 adalah ...","The value of 5 − 2a when a = 3 is ...",["−1","9","1","6"],"5 − 2 × 3 = 5 − 6 = −1.","5 − 6 = −1."],
+["n","Nilai x² + 1 untuk x = 3 adalah ...","The value of x² + 1 when x = 3 is ...",["10","7","16","37"],"3² = 9, lalu 9 + 1 = 10.","3² = 9, then 9 + 1 = 10."],
+["n","Nilai 2p + 3q untuk p = 1 dan q = −2 adalah ...","The value of 2p + 3q when p = 1 and q = −2 is ...",["−4","8","4","−1"],"2(1) + 3(−2) = 2 − 6 = −4.","2 − 6 = −4."],
+["n","Nilai x² − 2x untuk x = −1 adalah ...","The value of x² − 2x when x = −1 is ...",["3","−1","1","−3"],"(−1)² − 2(−1) = 1 + 2 = 3.","1 + 2 = 3."],
+["n","Nilai 4ab untuk a = 2 dan b = 5 adalah ...","The value of 4ab when a = 2 and b = 5 is ...",["40","11","20","425"],"4 × 2 × 5 = 40.","4 × 2 × 5 = 40."],
+["n","Nilai (a + b)/2 untuk a = 6 dan b = 10 adalah ...","The value of (a + b)/2 when a = 6 and b = 10 is ...",["8","16","11","13"],"(6 + 10) : 2 = 16 : 2 = 8.","16 ÷ 2 = 8."],
+["n","Nilai 3(x − 1) untuk x = 5 adalah ...","The value of 3(x − 1) when x = 5 is ...",["12","14","4","15"],"Kurung dulu: 5 − 1 = 4, lalu 3 × 4 = 12.","Brackets first: 4, then 3 × 4 = 12."],
+["n","Jika x = −2, nilai −x² adalah ...","If x = −2, the value of −x² is ...",["−4","4","−2","2"],"x² = (−2)² = 4, lalu tanda minus di depan: −4.","x² = 4, then the minus in front: −4."],
+["n","Untuk y = 0, nilai 7y + 9 adalah ...","When y = 0, the value of 7y + 9 is ...",["9","16","79","0"],"7 × 0 = 0, lalu 0 + 9 = 9.","7 × 0 = 0, then 0 + 9 = 9."],
+["c","Rina punya x permen, lalu diberi 5 permen lagi. Bentuk aljabarnya ...","Rina has x sweets and is given 5 more. The expression is ...",["x + 5","5x","x − 5","x : 5"],"“Diberi lagi” artinya ditambah.","“Given more” means add."],
+["c","Harga 1 buku b rupiah. Harga 4 buku adalah ...","One book costs b rupiah. Four books cost ...",["4b","b + 4","b/4","b⁴"],"4 buku × b = 4b.","4 × b = 4b."],
+["c","Umur Ayah adalah 3 kali umur Dika (d) ditambah 2 tahun. Bentuknya ...","Father's age is 3 times Dika's age (d) plus 2 years. The expression is ...",["3d + 2","3(d + 2)","3 + 2d","d + 5"],"3 kali d dulu = 3d, lalu tambah 2.","3 times d first = 3d, then add 2."],
+["c","Keliling persegi dengan sisi s adalah ...","The perimeter of a square with side s is ...",["4s","s²","2s","s + 4"],"Persegi punya 4 sisi sama: s + s + s + s = 4s.","4 equal sides: 4s."],
+["c","Keliling persegi panjang dengan panjang (2x + 1) dan lebar x adalah ...","The perimeter of a rectangle with length (2x + 1) and width x is ...",["6x + 2","3x + 1","2x² + x","6x + 1"],"K = 2(p + l) = 2(3x + 1) = 6x + 2.","P = 2(3x + 1) = 6x + 2."],
+["c","Uang Budi y rupiah. Ia membeli jajan Rp3.000. Sisa uangnya ...","Budi has y rupiah. He buys a snack for Rp3,000. Money left is ...",["y − 3.000","3.000 − y","y + 3.000","3.000y"],"Sisa = uang awal dikurangi harga jajan.","Left over = starting money minus the price."],
+["c","Ada 24 kelereng dibagi rata kepada k anak. Setiap anak mendapat ...","24 marbles are shared equally among k children. Each child gets ...",["24/k","24k","k/24","24 − k"],"Dibagi rata artinya dibagi: 24 : k.","Shared equally means divide: 24 ÷ k."],
+["c","Tiga bilangan bulat berurutan, yang terkecil n. Jumlah ketiganya ...","Three consecutive integers, the smallest is n. Their sum is ...",["3n + 3","3n","n + 3","3n + 6"],"n + (n + 1) + (n + 2) = 3n + 3.","n + (n + 1) + (n + 2) = 3n + 3."],
+["c","Pak Tani punya a ekor ayam dan b ekor kambing. Banyak kaki seluruhnya ...","A farmer has a chickens and b goats. The total number of legs is ...",["2a + 4b","4a + 2b","6ab","a + b + 6"],"Ayam berkaki 2, kambing berkaki 4.","Chickens have 2 legs, goats have 4."],
+["c","Harga 1 pensil p dan 1 penghapus h. Harga 2 pensil dan 3 penghapus ...","A pencil costs p and an eraser costs h. Two pencils and 3 erasers cost ...",["2p + 3h","5ph","6ph","3p + 2h"],"2 × p + 3 × h. Tidak bisa digabung karena tidak sejenis.","2p + 3h; they are not like terms."],
+["c","Luas persegi panjang dengan panjang (x + 3) dan lebar x adalah ...","The area of a rectangle with length (x + 3) and width x is ...",["x² + 3x","2x + 3","x² + 3","4x + 6"],"Luas = x(x + 3) = x² + 3x.","Area = x(x + 3) = x² + 3x."],
+["e","Andi menulis 3x + 2y = 5xy. Pendapat yang benar adalah ...","Andi writes 3x + 2y = 5xy. Which statement is correct?",["Salah, 3x dan 2y tidak sejenis sehingga tidak bisa digabung","Benar, karena 3 + 2 = 5","Salah, seharusnya 6xy","Benar, karena hurufnya digabung"],"3x dan 2y beda huruf, jadi jawabannya tetap 3x + 2y.","3x and 2y have different letters, so the answer stays 3x + 2y."]
+];
+
+/* deterministic shuffle so options stay in the same place */
+function shuf(a,seed){const r=a.map((v,i)=>i);let s=seed*9301+49297;for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+const ORD=Q.map((q,i)=>shuf(q[3],i+7));
+const done={};
+const parts=[...document.querySelectorAll('.part')];
+let cur=0;
+const sn=$('#stepnav');
+
+/* one quiz per part */
+const quizzes=[];
+parts.forEach((p,pi)=>{
+ const box=p.querySelector('.quiz');if(!box)return;
+ const cats=p.dataset.c.split(',');
+ const list=Q.map((q,i)=>i).filter(i=>cats.includes(Q[i][0]));
+ const qz={p:pi,box,list,pos:0};quizzes.push(qz);p.qz=qz;
+ box.className='qbox';
+ box.onclick=e=>{
+  const i=list[qz.pos];
+  const o=e.target.closest('.opt');
+  if(o&&!done[i]){const k=+o.dataset.o;done[i]={pick:k,ok:k===0};draw(qz);return}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.a=='next'&&qz.pos<list.length-1){qz.pos++;draw(qz);box.scrollIntoView({block:'start'})}
+  if(t.dataset.a=='prev'&&qz.pos>0){qz.pos--;draw(qz)}
+  if(t.dataset.a=='again'){delete done[i];draw(qz)}
+  if(t.dataset.a=='reset'){list.forEach(j=>delete done[j]);qz.pos=0;draw(qz)}
+  if(t.dataset.p!=null){qz.pos=+t.dataset.p;draw(qz)}
+ };
+ draw(qz);
+});
+function draw(qz){
+ const {list,box}=qz,i=list[qz.pos],q=Q[i],d=done[i];
+ const nDone=list.filter(j=>done[j]).length,nOk=list.filter(j=>done[j]&&done[j].ok).length;
+ const opts=ORD[i].map(o=>{let cl='opt';if(d){if(o===0)cl+=' good';else if(o===d.pick)cl+=' bad'}return `<button class="${cl}" data-o="${o}" ${d?'disabled':''}>${q[3][o]}</button>`}).join('');
+ box.innerHTML=`<h3>Latihan ${parts[qz.p].dataset.n} — ${list.length} soal<span class="en">Practice — ${list.length} questions</span></h3>
+ <div class="score"><span>Benar: <b>${nOk}</b></span><span>Sudah dijawab: <b>${nDone}</b> / ${list.length}</span><button class="btn ghost" data-a="reset">Mulai ulang latihan ini</button></div>
+ <div class="prog"><i style="width:${nDone/list.length*100}%"></i></div>
+ <div class="card">
+ <div class="qh"><span>Soal ${qz.pos+1} dari ${list.length}</span><span>No. ${i+1} dari 100</span></div>
+ <div class="qt">${q[1]}<span class="en">${q[2]}</span></div>
+ <div class="opts">${opts}</div>
+ <div class="fb" ${d?'':'hidden'}>${d?(d.ok?'<b style="color:var(--ok)">Tepat sekali!</b><span class="en">Exactly right!</span>':'<b style="color:var(--no)">Belum tepat. Tidak apa-apa, lihat caranya.</b><span class="en">Not yet. That is okay, look at how to do it.</span>')+`<p style="margin:8px 0 0"><b>Jawaban: ${q[3][0]}</b></p><p style="margin:4px 0 0">${q[4]}<span class="en">${q[5]}</span></p>`:''}</div>
+ <div class="nav"><button class="btn ghost" data-a="prev" ${qz.pos?'':'disabled'}>Sebelumnya</button>${d?'<button class="btn ghost" data-a="again">Ulangi soal ini</button>':''}<button class="btn" data-a="next" ${qz.pos<list.length-1?'':'disabled'}>Soal berikutnya</button></div>
+ </div>
+ <div class="dots" aria-label="Nomor soal">${list.map((j,k)=>`<button data-p="${k}" class="${done[j]?(done[j].ok?'g':'x'):''} ${k===qz.pos?'on':''}" aria-label="Soal ${k+1}">${k+1}</button>`).join('')}</div>`;
+ nav();
+}
+
+/* part navigation: show one part at a time */
+function nav(){
+ sn.innerHTML=parts.map((p,k)=>{const f=p.qz&&p.qz.list.every(j=>done[j]);return `<button data-s="${k}" class="${f?'fin':''}" ${k===cur?'aria-current="step"':''}>${p.qz?(k+1)+'. ':''}${p.dataset.n}</button>`}).join('');
+ const tot=Object.keys(done).length,ok=Object.values(done).filter(v=>v.ok).length;
+ $('#recap').innerHTML=`<h2>Ringkasan<span class="en">Summary</span></h2><div class="score"><span>Total benar: <b>${ok}</b></span><span>Total dijawab: <b>${tot}</b> / 100</span></div><table class="t"><tr><th>Bagian</th><th>Dijawab</th><th>Benar</th></tr>${quizzes.map(z=>`<tr><td>${z.p+1}. ${parts[z.p].dataset.n}</td><td>${z.list.filter(j=>done[j]).length} / ${z.list.length}</td><td>${z.list.filter(j=>done[j]&&done[j].ok).length}</td></tr>`).join('')}</table>`;
+}
+parts.forEach((p,k)=>{
+ const nx=document.createElement('div');nx.className='pnext';
+ nx.innerHTML=`<button class="btn ghost" data-go="${k-1}" ${k?'':'disabled'}>← Bagian sebelumnya</button>`+(k<parts.length-1?`<button class="btn" data-go="${k+1}">Lanjut: ${parts[k+1].dataset.n} →</button>`:'');
+ (p.querySelector('.wrap')||p).appendChild(nx);
+ const hd=document.createElement('div');hd.className='phead';
+ hd.innerHTML=`<span>Bagian ${k+1} dari ${parts.length}</span><span>${p.dataset.n}</span>`;
+ (p.querySelector('.wrap')||p).prepend(hd);
+});
+function go(k){if(k<0||k>=parts.length)return;cur=k;$('#teori').hidden=parts[k].id==='poin';parts.forEach((p,j)=>p.hidden=j!==k);nav();(k===0?document.body:parts[k]).scrollIntoView({block:'start'});}
+sn.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+parts.forEach((p,j)=>p.hidden=j!==0);nav();
+
+/* division picture */
+let dv='';for(let g=0;g<3;g++)for(let r=0;r<4;r++){const X=22+g*131+(r%2)*50,Y=52+Math.floor(r/2)*50;dv+=`<rect x="${X}" y="${Y}" width="44" height="44" rx="7" fill="#1f63d6"/><text x="${X+22}" y="${Y+29}" fill="#fff" font-size="17" font-weight="700">x</text>`}
+$('#divbx').innerHTML=dv;
+}
+</script>
+</body>
+</html>
