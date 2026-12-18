@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aljabar: Penjumlahan dan Pengurangan</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans (calm, rounded, high readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', 'sans-serif'],
+            display: ['"Nunito"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            softblue: '#EBF4F8',
+            calmborders: '#D5E3E8',
+            sage: '#E6F0EA',
+            sageDark: '#2F5D48',
+            ocean: '#2B5B75',
+            termX: '#1D4ED8',
+            termXBg: '#DBEAFE',
+            termY: '#C2410C',
+            termYBg: '#FFEDD5',
+            termC: '#15803D',
+            termCBg: '#DCFCE7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Calm, sensory-friendly styling */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF9F6;
+      color: #2D3748;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+    }
+
+    /* English Subtitle Toggle Logic */
+    .en-text {
+      display: block;
+      font-size: 0.8em;
+      line-height: 1.35;
+      color: #5A6B7C;
+      font-weight: 400;
+      font-style: italic;
+      margin-top: 2px;
+    }
+    body.hide-en .en-text {
+      display: none !important;
+    }
+
+    /* Inline color pills for like terms */
+    .hl-x {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .hl-y {
+      background-color: #FFEDD5;
+      color: #9A3412;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .hl-z {
+      background-color: #F3E8FF;
+      color: #6B21A8;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .hl-c {
+      background-color: #DCFCE7;
+      color: #166534;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .hl-neg {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Soft transitions only - no harsh flashing */
+    .soft-transition {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Toggle Switch styling */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #2F5D48;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #2F5D48;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. CLASS RULES MODAL ==================== -->
+  <div id="rulesModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 soft-transition" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-xl border border-calmborders overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-softblue px-6 py-5 border-b border-calmborders text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white shadow-sm mb-3 text-ocean">
+          <!-- Friendly book/star icon -->
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h2 id="rulesTitle" class="text-xl sm:text-2xl font-display font-extrabold text-ocean">
+          Aturan Kelas Kita
+          <span class="en-text text-sm font-normal">Our Class Rules</span>
+        </h2>
+        <p class="text-slate-600 text-sm mt-1">
+          Mari kita baca aturan sederhana sebelum mulai belajar agar kelas terasa nyaman.
+          <span class="en-text">Let's read these simple rules before we start learning so class feels comfortable.</span>
+        </p>
+      </div>
+
+      <!-- Modal Rules List -->
+      <div class="p-6 space-y-4">
+        <!-- Rule 1 -->
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-calmborders">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-slate-800 text-base">
+              1. Berbicara secara bergantian.
+              <span class="en-text">Take turns speaking.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-calmborders">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-sage text-sageDark flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-slate-800 text-base">
+              2. Meminta izin jika ingin meninggalkan kelas.
+              <span class="en-text">Ask permission if you need to leave the class.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-calmborders">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-slate-800 text-base">
+              3. Menyalakan kamera dan mikrofon jika diperlukan.
+              <span class="en-text">Turn on camera and microphone when needed.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 pb-6 pt-2 text-center">
+        <button id="closeRulesBtn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-ocean hover:bg-[#234B61] text-white font-bold text-base shadow-sm soft-transition cursor-pointer">
+          Saya Siap Belajar!
+          <span class="block text-xs font-normal text-blue-100 mt-0.5 en-text !text-blue-100">I'm Ready to Learn!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-calmborders shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Top Row: Title + Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Title -->
+        <div>
+          <h1 class="text-lg sm:text-xl font-display font-extrabold text-ocean leading-tight">
+            Aljabar: Penjumlahan dan Pengurangan
+            <span class="en-text text-xs font-normal">Algebra: Addition and Subtraction</span>
+          </h1>
+        </div>
+
+        <!-- Controls: Progress, Rules Button, EN Toggle -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Open Rules Button -->
+          <button id="openRulesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-softblue hover:bg-blue-100 text-ocean text-xs sm:text-sm font-semibold border border-calmborders soft-transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Aturan Kelas</span>
+          </button>
+
+          <!-- English Subtitles Toggle -->
+          <button id="toggleEnBtn" type="button" aria-pressed="true" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sage hover:bg-emerald-100 text-sageDark text-xs sm:text-sm font-bold border border-emerald-200 soft-transition cursor-pointer">
+            <span id="toggleEnDot" class="w-2.5 h-2.5 rounded-full bg-sageDark inline-block"></span>
+            <span id="toggleEnLabel">English Subtitles: ON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calm Progress Bar -->
+      <div class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progressBar" class="h-full bg-sageDark rounded-full soft-transition" style="width: 0%;"></div>
+        </div>
+        <div class="text-xs font-bold text-slate-600 whitespace-nowrap">
+          <span id="progressCount">0</span>/100 Selesai
+        </div>
+      </div>
+
+      <!-- 3 Clear Navigation Tabs -->
+      <nav class="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Tabs">
+        <button data-tab="theory" class="tab-btn active-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-ocean text-white soft-transition cursor-pointer">
+          1. Poin Penting & Teori
+          <span class="block text-[11px] font-normal opacity-90 en-text !text-blue-100">Key Points & Theory</span>
+        </button>
+        <button data-tab="examples" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-softblue text-ocean hover:bg-blue-100 soft-transition cursor-pointer">
+          2. Contoh Soal
+          <span class="block text-[11px] font-normal en-text">Worked Examples</span>
+        </button>
+        <button data-tab="practice" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-softblue text-ocean hover:bg-blue-100 soft-transition cursor-pointer">
+          3. 100 Latihan Soal
+          <span class="block text-[11px] font-normal en-text">100 Practice Problems</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: POIN PENTING & TEORI ==================== -->
+    <section id="tab-theory" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-sage rounded-3xl p-6 border border-emerald-200">
+        <h2 class="text-xl sm:text-2xl font-display font-extrabold text-sageDark">
+          Selamat Datang di Dunia Aljabar!
+          <span class="en-text">Welcome to the World of Algebra!</span>
+        </h2>
+        <p class="mt-2 text-slate-700 leading-relaxed">
+          Tenang saja, aljabar itu seperti menyusun dan mengelompokkan benda di rumah. Kita pelajari pelan-pelan dalam 4 kartu sederhana.
+          <span class="en-text">Take it easy, algebra is just like sorting and grouping objects at home. Let's learn it slowly in 4 simple cards.</span>
+        </p>
+      </div>
+
+      <!-- 4 Visual Theory Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- KARTU 1: Apa itu Variabel? -->
+        <article class="bg-white rounded-3xl p-6 border border-calmborders shadow-sm flex flex-col">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-blue-50 text-ocean text-xs font-bold mb-3">
+            Kartu 1 • Card 1
+          </div>
+          <h3 class="text-lg font-display font-extrabold text-slate-800">
+            Apa itu Variabel?
+            <span class="en-text">What is a Variable?</span>
+          </h3>
+          <p class="mt-2 text-slate-700 text-sm leading-relaxed">
+            <strong>Huruf adalah pengganti benda.</strong> Daripada menggambar buah terus-menerus, kita cukup memakai huruf supaya lebih cepat dan rapi.
+            <span class="en-text"><strong>A letter stands in for an object.</strong> Instead of drawing fruit over and over, we just use a letter to make it faster and neater.</span>
+          </p>
+
+          <!-- SVG Illustration 1 -->
+          <div class="mt-4 bg-cream rounded-2xl p-4 border border-calmborders flex items-center justify-around">
+            <div class="text-center">
+              <svg class="w-16 h-16 mx-auto" viewBox="0 0 80 80">
+                <circle cx="40" cy="44" r="22" fill="#EF4444" opacity="0.9"/>
+                <path d="M40 22 C42 12, 52 10, 50 18 C48 22, 42 22, 40 22Z" fill="#22C55E"/>
+                <rect x="38" y="14" width="4" height="10" rx="2" fill="#78350F"/>
+              </svg>
+              <div class="mt-1 font-extrabold text-lg text-blue-700 bg-blue-100 px-3 py-0.5 rounded-lg inline-block">= a</div>
+              <p class="text-xs text-slate-600 mt-1">1 apel = 1a<span class="en-text">1 apple = 1a</span></p>
+            </div>
+
+            <div class="text-slate-300 text-3xl font-light">|</div>
+
+            <div class="text-center">
+              <svg class="w-16 h-16 mx-auto" viewBox="0 0 80 80">
+                <path d="M22 52 C32 62, 58 58, 62 28 C58 24, 52 24, 48 30 C44 42, 32 48, 22 46 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                <path d="M58 25 L62 19" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <div class="mt-1 font-extrabold text-lg text-orange-700 bg-orange-100 px-3 py-0.5 rounded-lg inline-block">= b</div>
+              <p class="text-xs text-slate-600 mt-1">1 pisang = 1b<span class="en-text">1 banana = 1b</span></p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-xl bg-softblue text-sm text-ocean">
+            <strong>Ingat:</strong> Jika tidak ada angka di depan huruf, artinya nilainya <strong>1</strong>. Contoh: <strong>x = 1x</strong>.
+            <span class="en-text"><strong>Remember:</strong> If there is no number in front of a letter, it means <strong>1</strong>. Example: <strong>x = 1x</strong>.</span>
+          </div>
+        </article>
+
+        <!-- KARTU 2: Aturan Emas -->
+        <article class="bg-white rounded-3xl p-6 border border-calmborders shadow-sm flex flex-col">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3">
+            Kartu 2 • Card 2
+          </div>
+          <h3 class="text-lg font-display font-extrabold text-slate-800">
+            Aturan Emas: Hanya Suku Sejenis!
+            <span class="en-text">Golden Rule: Like Terms Only!</span>
+          </h3>
+          <p class="mt-2 text-slate-700 text-sm leading-relaxed">
+            Kamu hanya boleh menjumlahkan atau mengurangkan benda yang <strong>jenis hurufnya sama persis</strong>.
+            <span class="en-text">You may only add or subtract objects that have the <strong>exact same letter</strong>.</span>
+          </p>
+
+          <!-- SVG Illustration 2 -->
+          <div class="mt-4 space-y-3">
+            <!-- Valid: 2a + 3a = 5a -->
+            <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xl">🍎🍎</span>
+                <span class="font-bold text-slate-700">+</span>
+                <span class="text-xl">🍎🍎🍎</span>
+                <span class="font-bold text-slate-700">=</span>
+                <span class="font-extrabold text-emerald-800 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-300">5a</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full self-start sm:self-center">
+                ✓ Bisa dijumlahkan!
+              </span>
+            </div>
+
+            <!-- Invalid: 2a + 1b -->
+            <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xl">🍎🍎</span>
+                <span class="font-bold text-slate-700">+</span>
+                <span class="text-xl">🍌</span>
+                <span class="font-bold text-slate-700">≠</span>
+                <span class="font-bold text-rose-800 line-through">3ab</span>
+              </div>
+              <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full self-start sm:self-center">
+                ✗ Beda jenis!
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-3 text-sm text-slate-600">
+            Apel dan pisang tidak bisa digabung menjadi "3 apel pisang". Jadi tetap ditulis <strong>2a + b</strong>.
+            <span class="en-text">Apples and bananas cannot be combined into "3 apple-bananas". So it stays <strong>2a + b</strong>.</span>
+          </p>
+        </article>
+
+        <!-- KARTU 3: Trik Warna & Bentuk -->
+        <article class="bg-white rounded-3xl p-6 border border-calmborders shadow-sm flex flex-col">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-3">
+            Kartu 3 • Card 3
+          </div>
+          <h3 class="text-lg font-display font-extrabold text-slate-800">
+            Trik Warna & Bentuk
+            <span class="en-text">Color & Shape Trick</span>
+          </h3>
+          <p class="mt-2 text-slate-700 text-sm leading-relaxed">
+            Agar tidak bingung saat melihat soal panjang, beri warna atau tanda berbeda untuk setiap jenis suku.
+            <span class="en-text">To avoid confusion with long problems, give a different color or mark to each type of term.</span>
+          </p>
+
+          <!-- Color Legend -->
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs font-bold">
+            <div class="p-2.5 rounded-xl bg-termXBg text-termX border border-blue-200">
+              Suku x
+              <span class="en-text !text-blue-700">Biru / Blue</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-termYBg text-termY border border-orange-200">
+              Suku y
+              <span class="en-text !text-orange-700">Oranye / Orange</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-termCBg text-termC border border-green-200">
+              Konstanta
+              <span class="en-text !text-green-700">Hijau / Green</span>
+            </div>
+          </div>
+
+          <!-- Visual Example -->
+          <div class="mt-4 bg-cream rounded-2xl p-4 border border-calmborders text-center">
+            <div class="text-base sm:text-lg font-bold flex flex-wrap justify-center items-center gap-1.5">
+              <span class="hl-x">3x</span> + <span class="hl-y">2y</span> + <span class="hl-c">5</span> + <span class="hl-x">2x</span> + <span class="hl-c">1</span>
+            </div>
+            <div class="my-2 text-slate-400">↓</div>
+            <div class="text-base sm:text-lg font-bold flex flex-wrap justify-center items-center gap-1.5">
+              <span class="hl-x">5x</span> + <span class="hl-y">2y</span> + <span class="hl-c">6</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2">
+              Kelompokkan biru dengan biru, hijau dengan hijau!
+              <span class="en-text">Group blue with blue, green with green!</span>
+            </p>
+          </div>
+        </article>
+
+        <!-- KARTU 4: Hati-hati Tanda Negatif & Kurung -->
+        <article class="bg-white rounded-3xl p-6 border border-calmborders shadow-sm flex flex-col">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold mb-3">
+            Kartu 4 • Card 4
+          </div>
+          <h3 class="text-lg font-display font-extrabold text-slate-800">
+            Hati-hati Tanda Negatif & Kurung!
+            <span class="en-text">Watch Out for Minus Signs & Brackets!</span>
+          </h3>
+          <p class="mt-2 text-slate-700 text-sm leading-relaxed">
+            Jika ada tanda kurang <strong>(–)</strong> tepat di depan tanda kurung, tanda itu akan <strong>membalik semua tanda</strong> di dalam kurung saat kurung dibuka.
+            <span class="en-text">If there is a minus sign <strong>(–)</strong> right in front of brackets, it <strong>flips every sign</strong> inside when you open the brackets.</span>
+          </p>
+
+          <!-- Visual Sign Flip Box -->
+          <div class="mt-4 space-y-3">
+            <div class="bg-cream rounded-2xl p-3.5 border border-calmborders">
+              <div class="font-bold text-base sm:text-lg text-center">
+                <span class="hl-neg">–</span> ( a <strong>+</strong> b ) &nbsp;=&nbsp; <span class="hl-neg">–a</span> <span class="hl-neg">–b</span>
+              </div>
+              <p class="text-xs text-center text-slate-600 mt-1">
+                (+) berubah menjadi (–)
+                <span class="en-text">(+) flips into (–)</span>
+              </p>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-3.5 border border-calmborders">
+              <div class="font-bold text-base sm:text-lg text-center">
+                <span class="hl-neg">–</span> ( a <strong>–</strong> b ) &nbsp;=&nbsp; <span class="hl-neg">–a</span> <span class="hl-c">+ b</span>
+              </div>
+              <p class="text-xs text-center text-slate-600 mt-1">
+                (–) bertemu (–) berubah menjadi (+)
+                <span class="en-text">(–) meets (–) flips into (+)</span>
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Next Section CTA -->
+      <div class="text-center pt-2">
+        <button type="button" onclick="switchTab('examples')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-ocean hover:bg-[#234B61] text-white font-bold shadow-sm soft-transition cursor-pointer">
+          Lanjut ke 3 Contoh Soal →
+          <span class="text-xs font-normal en-text !text-blue-100 inline ml-1">(Go to Worked Examples)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 3 CONTOH SOAL ==================== -->
+    <section id="tab-examples" class="tab-panel hidden space-y-6">
+      <div class="bg-softblue rounded-3xl p-6 border border-calmborders">
+        <h2 class="text-xl sm:text-2xl font-display font-extrabold text-ocean">
+          3 Contoh Soal & Penyelesaian Bertahap
+          <span class="en-text">3 Worked Examples & Step-by-Step Solutions</span>
+        </h2>
+        <p class="mt-2 text-slate-700 text-sm">
+          Klik tombol <strong>"Tampilkan Langkah Berikutnya"</strong> agar kamu bisa memahami satu langkah setiap kali tanpa merasa terburu-buru.
+          <span class="en-text">Click the <strong>"Show Next Step"</strong> button so you can understand one step at a time without feeling rushed.</span>
+        </p>
+      </div>
+
+      <!-- Container populated by JS -->
+      <div id="examplesContainer" class="space-y-6"></div>
+
+      <!-- Next Section CTA -->
+      <div class="text-center pt-2">
+        <button type="button" onclick="switchTab('practice')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sageDark hover:bg-[#234737] text-white font-bold shadow-sm soft-transition cursor-pointer">
+          Mulai 100 Latihan Soal →
+          <span class="text-xs font-normal en-text !text-emerald-100 inline ml-1">(Start 100 Practice Problems)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 100 LATIHAN SOAL ==================== -->
+    <section id="tab-practice" class="tab-panel hidden space-y-6">
+      <!-- Practice Header & Filter Controls -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-calmborders shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-display font-extrabold text-ocean">
+              100 Latihan Soal Variatif
+              <span class="en-text">100 Varied Practice Problems</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Pilih kategori di bawah ini. Soal ditampilkan 5 per halaman agar layar tetap tenang dan nyaman.
+              <span class="en-text">Choose a category below. Problems are shown 5 per page to keep the screen calm and uncluttered.</span>
+            </p>
+          </div>
+          <!-- Category Dropdown for easy mobile access -->
+          <div class="shrink-0 w-full md:w-72">
+            <label for="categorySelect" class="sr-only">Pilih Kategori</label>
+            <select id="categorySelect" class="w-full px-4 py-2.5 rounded-xl border border-calmborders bg-cream text-slate-800 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-ocean">
+              <option value="all">Semua Kategori (1–100)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="categoryPills" class="mt-4 flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Pagination Top -->
+      <div class="flex items-center justify-between text-sm text-slate-600 px-1">
+        <div id="showingInfo" class="font-semibold">Menampilkan soal 1–5 dari 100</div>
+        <div class="flex items-center gap-2">
+          <button id="prevPageTop" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-calmborders hover:bg-softblue font-bold text-ocean disabled:opacity-40 cursor-pointer">←</button>
+          <span id="pageIndicatorTop" class="font-bold text-slate-700 px-2">1 / 20</span>
+          <button id="nextPageTop" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-calmborders hover:bg-softblue font-bold text-ocean disabled:opacity-40 cursor-pointer">→</button>
+        </div>
+      </div>
+
+      <!-- Problems List -->
+      <div id="problemsContainer" class="space-y-4"></div>
+
+      <!-- Pagination Bottom -->
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="prevPageBottom" type="button" class="px-4 py-2 rounded-xl bg-white border border-calmborders hover:bg-softblue font-bold text-ocean disabled:opacity-40 soft-transition cursor-pointer">
+          ← Sebelumnya
+        </button>
+        <span id="pageIndicatorBottom" class="font-bold text-slate-700 px-3">Halaman 1 / 20</span>
+        <button id="nextPageBottom" type="button" class="px-4 py-2 rounded-xl bg-ocean hover:bg-[#234B61] text-white font-bold disabled:opacity-40 soft-transition cursor-pointer">
+          Berikutnya →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Calm Footer -->
+  <footer class="mt-12 border-t border-calmborders bg-white py-5 text-center text-xs text-slate-500">
+    <p>
+      Belajar dengan tenang, satu langkah setiap waktu.
+      <span class="en-text">Learn calmly, one step at a time.</span>
+    </p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /* ---------- 1. MODAL & ENGLISH SUBTITLE TOGGLE ---------- */
+    const rulesModal = document.getElementById('rulesModal');
+    const closeRulesBtn = document.getElementById('closeRulesBtn');
+    const openRulesBtn = document.getElementById('openRulesBtn');
+
+    closeRulesBtn.addEventListener('click', () => {
+      rulesModal.classList.add('hidden');
+    });
+    openRulesBtn.addEventListener('click', () => {
+      rulesModal.classList.remove('hidden');
+    });
+
+    // English Subtitles Toggle (Default ON)
+    let showEnglish = true;
+    const toggleEnBtn = document.getElementById('toggleEnBtn');
+    const toggleEnLabel = document.getElementById('toggleEnLabel');
+    const toggleEnDot = document.getElementById('toggleEnDot');
+
+    toggleEnBtn.addEventListener('click', () => {
+      showEnglish = !showEnglish;
+      document.body.classList.toggle('hide-en', !showEnglish);
+      toggleEnBtn.setAttribute('aria-pressed', String(showEnglish));
+      toggleEnLabel.textContent = showEnglish ? 'English Subtitles: ON' : 'English Subtitles: OFF';
+      if (showEnglish) {
+        toggleEnBtn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sage hover:bg-emerald-100 text-sageDark text-xs sm:text-sm font-bold border border-emerald-200 soft-transition cursor-pointer';
+        toggleEnDot.className = 'w-2.5 h-2.5 rounded-full bg-sageDark inline-block';
+      } else {
+        toggleEnBtn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs sm:text-sm font-bold border border-slate-300 soft-transition cursor-pointer';
+        toggleEnDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 inline-block';
+      }
+    });
+
+    /* ---------- 2. TAB NAVIGATION ---------- */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabName) {
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+      tabBtns.forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.className = 'tab-btn active-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-ocean text-white soft-transition cursor-pointer';
+          const enSpan = btn.querySelector('.en-text');
+          if (enSpan) enSpan.classList.add('!text-blue-100');
+        } else {
+          btn.className = 'tab-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-softblue text-ocean hover:bg-blue-100 soft-transition cursor-pointer';
+          const enSpan = btn.querySelector('.en-text');
+          if (enSpan) enSpan.classList.remove('!text-blue-100');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    /* ---------- 3. TAB 2: 3 WORKED EXAMPLES ---------- */
+    const workedExamples = [
+      {
+        id: 'ex1',
+        badge: 'Contoh 1 • Penjumlahan',
+        titleId: 'Penjumlahan Suku Sejenis & Konstanta',
+        titleEn: 'Addition of Like Terms & Constants',
+        question: 'Sederhanakan bentuk aljabar berikut:',
+        questionEn: 'Simplify the following algebraic expression:',
+        math: '(<span class="hl-x">3x</span> + <span class="hl-c">2</span>) + (<span class="hl-x">4x</span> + <span class="hl-c">5</span>)',
+        steps: [
+          {
+            labelId: 'Langkah 1: Buka tanda kurung (karena tandanya +, tidak ada tanda yang berubah).',
+            labelEn: 'Step 1: Open the brackets (since the sign is +, no signs change).',
+            math: '<span class="hl-x">3x</span> + <span class="hl-c">2</span> + <span class="hl-x">4x</span> + <span class="hl-c">5</span>'
+          },
+          {
+            labelId: 'Langkah 2: Kelompokkan suku yang sejenis berdasarkan warna.',
+            labelEn: 'Step 2: Group the like terms by color.',
+            math: '(<span class="hl-x">3x</span> + <span class="hl-x">4x</span>) + (<span class="hl-c">2</span> + <span class="hl-c">5</span>)'
+          },
+          {
+            labelId: 'Langkah 3: Jumlahkan angka di depan huruf yang sama dan jumlahkan konstantanya.',
+            labelEn: 'Step 3: Add the numbers in front of the same letter and add the constants.',
+            math: '<span class="hl-x">7x</span> + <span class="hl-c">7</span>'
+          }
+        ]
+      },
+      {
+        id: 'ex2',
+        badge: 'Contoh 2 • Pengurangan',
+        titleId: 'Pengurangan dengan Tanda Kurung & Tanda Negatif',
+        titleEn: 'Subtraction with Brackets & Minus Sign',
+        question: 'Sederhanakan bentuk aljabar berikut:',
+        questionEn: 'Simplify the following algebraic expression:',
+        math: '(<span class="hl-x">5a</span> + <span class="hl-y">4b</span>) <span class="hl-neg">–</span> (<span class="hl-x">2a</span> <span class="hl-neg">–</span> <span class="hl-y">3b</span>)',
+        steps: [
+          {
+            labelId: 'Langkah 1: Hati-hati tanda (–) di depan kurung kedua! Balik semua tanda di dalam kurung kedua.',
+            labelEn: 'Step 1: Watch out for the (–) in front of the second bracket! Flip every sign inside it.',
+            math: '<span class="hl-x">5a</span> + <span class="hl-y">4b</span> <span class="hl-neg">–</span> <span class="hl-x">2a</span> + <span class="hl-y">3b</span>'
+          },
+          {
+            labelId: 'Langkah 2: Kelompokkan suku a dengan a, dan suku b dengan b.',
+            labelEn: 'Step 2: Group the a terms with a, and the b terms with b.',
+            math: '(<span class="hl-x">5a</span> – <span class="hl-x">2a</span>) + (<span class="hl-y">4b</span> + <span class="hl-y">3b</span>)'
+          },
+          {
+            labelId: 'Langkah 3: Hitung masing-masing kelompok.',
+            labelEn: 'Step 3: Calculate each group.',
+            math: '<span class="hl-x">3a</span> + <span class="hl-y">7b</span>'
+          }
+        ]
+      },
+      {
+        id: 'ex3',
+        badge: 'Contoh 3 • Aplikasi Geometri',
+        titleId: 'Keliling Persegi Panjang',
+        titleEn: 'Perimeter of a Rectangle',
+        question: 'Sebuah persegi panjang memiliki panjang (2x + 3) cm dan lebar (x + 1) cm. Tentukan kelilingnya dalam bentuk aljabar!',
+        questionEn: 'A rectangle has length (2x + 3) cm and width (x + 1) cm. Find its perimeter in algebraic form!',
+        math: 'Panjang (p) = <span class="hl-x">2x</span> + <span class="hl-c">3</span> &nbsp;|&nbsp; Lebar (l) = <span class="hl-x">x</span> + <span class="hl-c">1</span>',
+        steps: [
+          {
+            labelId: 'Langkah 1: Gunakan rumus keliling persegi panjang: K = p + l + p + l.',
+            labelEn: 'Step 1: Use the rectangle perimeter formula: P = length + width + length + width.',
+            math: 'K = (<span class="hl-x">2x</span> + <span class="hl-c">3</span>) + (<span class="hl-x">x</span> + <span class="hl-c">1</span>) + (<span class="hl-x">2x</span> + <span class="hl-c">3</span>) + (<span class="hl-x">x</span> + <span class="hl-c">1</span>)'
+          },
+          {
+            labelId: 'Langkah 2: Kelompokkan semua suku x (biru) dan semua konstanta (hijau). Ingat: x = 1x.',
+            labelEn: 'Step 2: Group all x terms (blue) and all constants (green). Remember: x = 1x.',
+            math: '(<span class="hl-x">2x</span> + <span class="hl-x">1x</span> + <span class="hl-x">2x</span> + <span class="hl-x">1x</span>) + (<span class="hl-c">3</span> + <span class="hl-c">1</span> + <span class="hl-c">3</span> + <span class="hl-c">1</span>)'
+          },
+          {
+            labelId: 'Langkah 3: Jumlahkan semua suku sejenis.',
+            labelEn: 'Step 3: Add all the like terms.',
+            math: 'K = <span class="hl-x">6x</span> + <span class="hl-c">8</span> cm'
+          }
+        ]
+      }
+    ];
+
+    const exampleProgress = {};
+    const examplesContainer = document.getElementById('examplesContainer');
+
+    function renderExamples() {
+      examplesContainer.innerHTML = workedExamples.map(ex => {
+        const shown = exampleProgress[ex.id] || 0;
+        const stepsHtml = ex.steps.slice(0, shown).map((st, idx) => `
+          <div class="p-4 rounded-2xl bg-cream border border-calmborders">
+            <p class="text-sm font-semibold text-slate-700">
+              ${st.labelId}
+              <span class="en-text">${st.labelEn}</span>
+            </p>
+            <div class="mt-2 text-lg font-bold text-slate-900">${st.math}</div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-3xl p-6 border border-calmborders shadow-sm">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-softblue text-ocean text-xs font-bold mb-3">${ex.badge}</div>
+            <h3 class="text-lg sm:text-xl font-display font-extrabold text-slate-800">
+              ${ex.titleId}
+              <span class="en-text">${ex.titleEn}</span>
+            </h3>
+            <p class="mt-2 text-sm text-slate-700">
+              ${ex.question}
+              <span class="en-text">${ex.questionEn}</span>
+            </p>
+            <div class="mt-4 p-4 rounded-2xl bg-softblue/60 border border-calmborders text-center text-lg sm:text-xl font-extrabold text-slate-900">
+              ${ex.math}
+            </div>
+
+            <!-- Revealed Steps -->
+            <div class="mt-4 space-y-3">
+              ${stepsHtml}
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-5 flex flex-wrap gap-3">
+              ${shown < ex.steps.length ? `
+                <button type="button" onclick="nextExampleStep('${ex.id}')" class="px-4 py-2.5 rounded-xl bg-ocean hover:bg-[#234B61] text-white font-bold text-sm soft-transition cursor-pointer">
+                  Tampilkan Langkah Berikutnya (${shown}/${ex.steps.length})
+                  <span class="en-text !text-blue-100 inline ml-1">(Show Next Step)</span>
+                </button>
+                <button type="button" onclick="showAllExampleSteps('${ex.id}')" class="px-4 py-2.5 rounded-xl bg-softblue hover:bg-blue-100 text-ocean font-bold text-sm soft-transition cursor-pointer">
+                  Tampilkan Semua
+                  <span class="en-text inline ml-1">(Show All)</span>
+                </button>
+              ` : `
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sage text-sageDark font-bold text-sm">
+                  ✓ Semua langkah ditampilkan!
+                </span>
+                <button type="button" onclick="resetExampleSteps('${ex.id}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm soft-transition cursor-pointer">
+                  Ulangi
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.nextExampleStep = function(id) {
+      const ex = workedExamples.find(e => e.id === id);
+      exampleProgress[id] = Math.min((exampleProgress[id] || 0) + 1, ex.steps.length);
+      renderExamples();
+    };
+    window.showAllExampleSteps = function(id) {
+      const ex = workedExamples.find(e => e.id === id);
+      exampleProgress[id] = ex.steps.length;
+      renderExamples();
+    };
+    window.resetExampleSteps = function(id) {
+      exampleProgress[id] = 0;
+      renderExamples();
+    };
+
+    /* ---------- 4. TAB 3: 100 VARIED PRACTICE PROBLEMS ---------- */
+    const categories = [
+      { id: 1, nameId: 'Suku Sejenis', nameEn: 'Like Terms' },
+      { id: 2, nameId: 'Penjumlahan Dasar', nameEn: 'Basic Addition' },
+      { id: 3, nameId: 'Pengurangan & Negatif', nameEn: 'Subtraction & Negatives' },
+      { id: 4, nameId: 'Kombinasi Konstanta', nameEn: 'With Constants' },
+      { id: 5, nameId: 'Dua & Tiga Variabel', nameEn: '2 & 3 Variables' },
+      { id: 6, nameId: 'Tanda Kurung', nameEn: 'Brackets & Signs' },
+      { id: 7, nameId: 'Pangkat & Perkalian', nameEn: 'Powers & Products' },
+      { id: 8, nameId: 'Pecahan & Desimal', nameEn: 'Fractions & Decimals' },
+      { id: 9, nameId: 'Suku Hilang & Geometri', nameEn: 'Missing Terms & Geometry' },
+      { id: 10, nameId: 'Soal Cerita', nameEn: 'Word Problems' }
+    ];
+
+    const problems = [
+      // Kategori 1 (1-10): Mengidentifikasi & Mengelompokkan Suku Sejenis
+      { id: 1, cat: 1, qId: 'Manakah yang merupakan suku sejenis dengan 4x?', qEn: 'Which term is like 4x?', math: '4y,  –2x,  4,  x²', solId: 'Cari huruf dan pangkat yang sama persis yaitu x.', solEn: 'Look for the exact same letter and power, which is x.', ans: '<span class="hl-x">–2x</span>' },
+      { id: 2, cat: 1, qId: 'Tentukan pasangan suku sejenis dari daftar berikut:', qEn: 'Identify the pair of like terms from the list:', math: '3a,  5b,  –a,  7c', solId: '3a dan –a sama-sama memiliki variabel a.', solEn: '3a and –a both have the variable a.', ans: '<span class="hl-x">3a</span> dan <span class="hl-x">–a</span>' },
+      { id: 3, cat: 1, qId: 'Apakah 6m dan 6n adalah suku sejenis?', qEn: 'Are 6m and 6n like terms?', math: '6m  dan  6n', solId: 'Tidak, karena hurufnya berbeda (m dan n), walaupun angkanya sama-sama 6.', solEn: 'No, because the letters are different (m and n), even though both numbers are 6.', ans: 'Bukan suku sejenis (Not like terms)' },
+      { id: 4, cat: 1, qId: 'Sebutkan konstanta (angka tanpa huruf) dari bentuk berikut:', qEn: 'State the constant (number without a letter) in:', math: '5x + 3y – 8', solId: 'Konstanta adalah angka yang berdiri sendiri beserta tandanya.', solEn: 'A constant is the number standing alone along with its sign.', ans: '<span class="hl-c">–8</span>' },
+      { id: 5, cat: 1, qId: 'Kelompokkan suku yang sejenis dengan 2p:', qEn: 'Group the terms that are like 2p:', math: '2p,  3q,  –5p,  9,  p', solId: 'Ambil semua suku yang hanya memiliki huruf p.', solEn: 'Pick all terms that only have the letter p.', ans: '<span class="hl-x">2p</span>, <span class="hl-x">–5p</span>, <span class="hl-x">p</span>' },
+      { id: 6, cat: 1, qId: 'Berapa koefisien (angka di depan) dari variabel y?', qEn: 'What is the coefficient (number in front) of y?', math: '4x – y + 7', solId: 'Tanda kurang di depan y artinya –1y.', solEn: 'A minus sign in front of y means –1y.', ans: '<span class="hl-neg">–1</span>' },
+      { id: 7, cat: 1, qId: 'Manakah yang merupakan suku sejenis dengan 5?', qEn: 'Which term is like 5?', math: '5x,  –12,  5y,  x', solId: 'Konstanta hanya sejenis dengan sesama konstanta.', solEn: 'A constant is only like another constant.', ans: '<span class="hl-c">–12</span>' },
+      { id: 8, cat: 1, qId: 'Apakah x² dan x adalah suku sejenis?', qEn: 'Are x² and x like terms?', math: 'x²  dan  x', solId: 'Tidak, karena pangkatnya berbeda (pangkat 2 vs pangkat 1).', solEn: 'No, because their powers are different (power 2 vs power 1).', ans: 'Bukan suku sejenis (Not like terms)' },
+      { id: 9, cat: 1, qId: 'Temukan suku yang tidak memiliki pasangan sejenis:', qEn: 'Find the term that has no like partner:', math: '2a + 3b – a + 4c + b', solId: 'a berpasangan dengan –a, b berpasangan dengan b. Yang sendiri adalah 4c.', solEn: 'a pairs with –a, b pairs with b. Alone is 4c.', ans: '<span class="hl-z">4c</span>' },
+      { id: 10, cat: 1, qId: 'Berapa banyak suku pada bentuk aljabar berikut?', qEn: 'How many terms are in this expression?', math: '3x – 2y + 5z – 1', solId: 'Suku dipisahkan oleh tanda + atau –: (3x), (–2y), (5z), (–1).', solEn: 'Terms are separated by + or – signs: (3x), (–2y), (5z), (–1).', ans: '4 suku (4 terms)' },
+
+      // Kategori 2 (11-20): Penjumlahan Dasar 1 Variabel
+      { id: 11, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'x + x', solId: 'Ingat x = 1x. Jadi 1x + 1x = 2x.', solEn: 'Remember x = 1x. So 1x + 1x = 2x.', ans: '<span class="hl-x">2x</span>' },
+      { id: 12, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3a + 5a', solId: 'Jumlahkan koefisiennya: 3 + 5 = 8.', solEn: 'Add the coefficients: 3 + 5 = 8.', ans: '<span class="hl-x">8a</span>' },
+      { id: 13, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '4y + y', solId: '4y + 1y = 5y.', solEn: '4y + 1y = 5y.', ans: '<span class="hl-y">5y</span>' },
+      { id: 14, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'm + 6m + 2m', solId: '1 + 6 + 2 = 9.', solEn: '1 + 6 + 2 = 9.', ans: '<span class="hl-x">9m</span>' },
+      { id: 15, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '7p + 8p', solId: '7 + 8 = 15.', solEn: '7 + 8 = 15.', ans: '<span class="hl-x">15p</span>' },
+      { id: 16, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '12k + 3k + k', solId: '12 + 3 + 1 = 16.', solEn: '12 + 3 + 1 = 16.', ans: '<span class="hl-x">16k</span>' },
+      { id: 17, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–3x + 5x', solId: '–3 + 5 = 2.', solEn: '–3 + 5 = 2.', ans: '<span class="hl-x">2x</span>' },
+      { id: 18, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–4b + (–2b)', solId: '–4 ditambah –2 = –6.', solEn: '–4 plus –2 = –6.', ans: '<span class="hl-neg">–6b</span>' },
+      { id: 19, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '0 + 5n + 4n', solId: '0 tidak mengubah nilai. 5 + 4 = 9.', solEn: '0 does not change value. 5 + 4 = 9.', ans: '<span class="hl-x">9n</span>' },
+      { id: 20, cat: 2, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–7x + 7x', solId: 'Bilangan negatif ditambah bilangan positif yang sama hasilnya 0.', solEn: 'A negative plus its opposite positive equals 0.', ans: '0' },
+
+      // Kategori 3 (21-30): Pengurangan Dasar & Hasil Negatif
+      { id: 21, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '9x – 4x', solId: '9 – 4 = 5.', solEn: '9 – 4 = 5.', ans: '<span class="hl-x">5x</span>' },
+      { id: 22, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2x – 7x', solId: '2 – 7 = –5.', solEn: '2 – 7 = –5.', ans: '<span class="hl-neg">–5x</span>' },
+      { id: 23, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'a – 4a', solId: '1a – 4a = –3a.', solEn: '1a – 4a = –3a.', ans: '<span class="hl-neg">–3a</span>' },
+      { id: 24, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–5y – 3y', solId: '–5 – 3 = –8.', solEn: '–5 – 3 = –8.', ans: '<span class="hl-neg">–8y</span>' },
+      { id: 25, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '6m – m – 2m', solId: '6 – 1 – 2 = 3.', solEn: '6 – 1 – 2 = 3.', ans: '<span class="hl-x">3m</span>' },
+      { id: 26, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3p – 3p', solId: '3 – 3 = 0.', solEn: '3 – 3 = 0.', ans: '0' },
+      { id: 27, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '4k – (–2k)', solId: 'Tanda (–) bertemu (–) menjadi (+): 4k + 2k = 6k.', solEn: 'Two minus signs make a plus: 4k + 2k = 6k.', ans: '<span class="hl-x">6k</span>' },
+      { id: 28, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–8n – (–5n)', solId: '–8n + 5n = –3n.', solEn: '–8n + 5n = –3n.', ans: '<span class="hl-neg">–3n</span>' },
+      { id: 29, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–x – x – x', solId: '–1 – 1 – 1 = –3.', solEn: '–1 – 1 – 1 = –3.', ans: '<span class="hl-neg">–3x</span>' },
+      { id: 30, cat: 3, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '10b – 15b + 2b', solId: '10 – 15 = –5, lalu –5 + 2 = –3.', solEn: '10 – 15 = –5, then –5 + 2 = –3.', ans: '<span class="hl-neg">–3b</span>' },
+
+      // Kategori 4 (31-40): Kombinasi dengan Konstanta
+      { id: 31, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3x + 2 + 4x + 5', solId: 'Kelompokkan: (3x + 4x) + (2 + 5) = 7x + 7.', solEn: 'Group: (3x + 4x) + (2 + 5) = 7x + 7.', ans: '<span class="hl-x">7x</span> + <span class="hl-c">7</span>' },
+      { id: 32, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '6a + 8 – 2a – 3', solId: '(6a – 2a) + (8 – 3) = 4a + 5.', solEn: '(6a – 2a) + (8 – 3) = 4a + 5.', ans: '<span class="hl-x">4a</span> + <span class="hl-c">5</span>' },
+      { id: 33, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '5 + 2y – 9 + 4y', solId: '(2y + 4y) + (5 – 9) = 6y – 4.', solEn: '(2y + 4y) + (5 – 9) = 6y – 4.', ans: '<span class="hl-y">6y</span> <span class="hl-c">– 4</span>' },
+      { id: 34, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'x – 7 + 3x + 7', solId: '(x + 3x) + (–7 + 7) = 4x + 0.', solEn: '(x + 3x) + (–7 + 7) = 4x + 0.', ans: '<span class="hl-x">4x</span>' },
+      { id: 35, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–4m + 10 + m – 2', solId: '(–4m + m) + (10 – 2) = –3m + 8.', solEn: '(–4m + m) + (10 – 2) = –3m + 8.', ans: '<span class="hl-neg">–3m</span> + <span class="hl-c">8</span>' },
+      { id: 36, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '8 – 5p – 3 + 2p', solId: '(–5p + 2p) + (8 – 3) = –3p + 5.', solEn: '(–5p + 2p) + (8 – 3) = –3p + 5.', ans: '<span class="hl-neg">–3p</span> + <span class="hl-c">5</span>' },
+      { id: 37, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2k + 1 + 3k + 4 + k', solId: '(2k + 3k + k) + (1 + 4) = 6k + 5.', solEn: '(2k + 3k + k) + (1 + 4) = 6k + 5.', ans: '<span class="hl-x">6k</span> + <span class="hl-c">5</span>' },
+      { id: 38, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–6 + 4n – 4 – 4n', solId: '(4n – 4n) + (–6 – 4) = 0 – 10 = –10.', solEn: '(4n – 4n) + (–6 – 4) = 0 – 10 = –10.', ans: '<span class="hl-c">–10</span>' },
+      { id: 39, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '12 + b – 15 + 5b', solId: '(b + 5b) + (12 – 15) = 6b – 3.', solEn: '(b + 5b) + (12 – 15) = 6b – 3.', ans: '<span class="hl-x">6b</span> <span class="hl-c">– 3</span>' },
+      { id: 40, cat: 4, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–2x – 5 + 9x – 1', solId: '(–2x + 9x) + (–5 – 1) = 7x – 6.', solEn: '(–2x + 9x) + (–5 – 1) = 7x – 6.', ans: '<span class="hl-x">7x</span> <span class="hl-c">– 6</span>' },
+
+      // Kategori 5 (41-50): Dua & Tiga Variabel
+      { id: 41, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2x + 3y + 4x + y', solId: '(2x + 4x) + (3y + y) = 6x + 4y.', solEn: '(2x + 4x) + (3y + y) = 6x + 4y.', ans: '<span class="hl-x">6x</span> + <span class="hl-y">4y</span>' },
+      { id: 42, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '5a + 2b – 3a + 4b', solId: '(5a – 3a) + (2b + 4b) = 2a + 6b.', solEn: '(5a – 3a) + (2b + 4b) = 2a + 6b.', ans: '<span class="hl-x">2a</span> + <span class="hl-y">6b</span>' },
+      { id: 43, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '7x – 2y – 4x – 3y', solId: '(7x – 4x) + (–2y – 3y) = 3x – 5y.', solEn: '(7x – 4x) + (–2y – 3y) = 3x – 5y.', ans: '<span class="hl-x">3x</span> <span class="hl-y">– 5y</span>' },
+      { id: 44, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'a + b + c + 2a + b', solId: '(a + 2a) + (b + b) + c = 3a + 2b + c.', solEn: '(a + 2a) + (b + b) + c = 3a + 2b + c.', ans: '<span class="hl-x">3a</span> + <span class="hl-y">2b</span> + <span class="hl-z">c</span>' },
+      { id: 45, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '4p – 2q + 3r – p + 5q', solId: '(4p – p) + (–2q + 5q) + 3r = 3p + 3q + 3r.', solEn: '(4p – p) + (–2q + 5q) + 3r = 3p + 3q + 3r.', ans: '<span class="hl-x">3p</span> + <span class="hl-y">3q</span> + <span class="hl-z">3r</span>' },
+      { id: 46, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–3x + 4y + 2 + x – 6y', solId: '(–3x + x) + (4y – 6y) + 2 = –2x – 2y + 2.', solEn: '(–3x + x) + (4y – 6y) + 2 = –2x – 2y + 2.', ans: '<span class="hl-x">–2x</span> <span class="hl-y">– 2y</span> + <span class="hl-c">2</span>' },
+      { id: 47, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '6m + 2n – 6m + 5n', solId: '(6m – 6m) + (2n + 5n) = 7n.', solEn: '(6m – 6m) + (2n + 5n) = 7n.', ans: '<span class="hl-y">7n</span>' },
+      { id: 48, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2x + 5z – 3y + x – 2z', solId: '(2x + x) – 3y + (5z – 2z) = 3x – 3y + 3z.', solEn: '(2x + x) – 3y + (5z – 2z) = 3x – 3y + 3z.', ans: '<span class="hl-x">3x</span> <span class="hl-y">– 3y</span> + <span class="hl-z">3z</span>' },
+      { id: 49, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–a – b – c + 2a + 2b + 2c', solId: '(–a+2a) + (–b+2b) + (–c+2c) = a + b + c.', solEn: '(–a+2a) + (–b+2b) + (–c+2c) = a + b + c.', ans: '<span class="hl-x">a</span> + <span class="hl-y">b</span> + <span class="hl-z">c</span>' },
+      { id: 50, cat: 5, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3x + 4y – 5 + 2y – x + 8', solId: '(3x–x) + (4y+2y) + (–5+8) = 2x + 6y + 3.', solEn: '(3x–x) + (4y+2y) + (–5+8) = 2x + 6y + 3.', ans: '<span class="hl-x">2x</span> + <span class="hl-y">6y</span> + <span class="hl-c">3</span>' },
+
+      // Kategori 6 (51-60): Operasi dengan Tanda Kurung
+      { id: 51, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(2x + 3) + (x + 4)', solId: 'Buka kurung: 2x + 3 + x + 4 = 3x + 7.', solEn: 'Open brackets: 2x + 3 + x + 4 = 3x + 7.', ans: '<span class="hl-x">3x</span> + <span class="hl-c">7</span>' },
+      { id: 52, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(5a + 6) – (2a + 1)', solId: 'Balik tanda kurung kedua: 5a + 6 – 2a – 1 = 3a + 5.', solEn: 'Flip signs in second bracket: 5a + 6 – 2a – 1 = 3a + 5.', ans: '<span class="hl-x">3a</span> + <span class="hl-c">5</span>' },
+      { id: 53, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(7y – 2) – (3y – 5)', solId: '7y – 2 – 3y + 5 = 4y + 3.', solEn: '7y – 2 – 3y + 5 = 4y + 3.', ans: '<span class="hl-y">4y</span> + <span class="hl-c">3</span>' },
+      { id: 54, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–(x + 4) + 3x', solId: '–x – 4 + 3x = 2x – 4.', solEn: '–x – 4 + 3x = 2x – 4.', ans: '<span class="hl-x">2x</span> <span class="hl-c">– 4</span>' },
+      { id: 55, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–(2a – 5) + a', solId: '–2a + 5 + a = –a + 5.', solEn: '–2a + 5 + a = –a + 5.', ans: '<span class="hl-neg">–a</span> + <span class="hl-c">5</span>' },
+      { id: 56, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(4x + 2y) – (x + 5y)', solId: '4x + 2y – x – 5y = 3x – 3y.', solEn: '4x + 2y – x – 5y = 3x – 3y.', ans: '<span class="hl-x">3x</span> <span class="hl-y">– 3y</span>' },
+      { id: 57, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(3m – n) – (–2m + 4n)', solId: '3m – n + 2m – 4n = 5m – 5n.', solEn: '3m – n + 2m – 4n = 5m – 5n.', ans: '<span class="hl-x">5m</span> <span class="hl-y">– 5n</span>' },
+      { id: 58, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '8p – (3p – 2)', solId: '8p – 3p + 2 = 5p + 2.', solEn: '8p – 3p + 2 = 5p + 2.', ans: '<span class="hl-x">5p</span> + <span class="hl-c">2</span>' },
+      { id: 59, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(a + 2b) + (3a – b) – (a + b)', solId: 'a + 2b + 3a – b – a – b = 3a + 0 = 3a.', solEn: 'a + 2b + 3a – b – a – b = 3a + 0 = 3a.', ans: '<span class="hl-x">3a</span>' },
+      { id: 60, cat: 6, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '–(–3x + 2) + (x – 4)', solId: '3x – 2 + x – 4 = 4x – 6.', solEn: '3x – 2 + x – 4 = 4x – 6.', ans: '<span class="hl-x">4x</span> <span class="hl-c">– 6</span>' },
+
+      // Kategori 7 (61-70): Suku Berpangkat & Perkalian Variabel
+      { id: 61, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2x² + 3x²', solId: 'Sama-sama x² jadi bisa dijumlahkan: 2 + 3 = 5.', solEn: 'Both are x² so they can be added: 2 + 3 = 5.', ans: '<span class="hl-x">5x²</span>' },
+      { id: 62, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'x² + 4x + 2x² + x', solId: '(x² + 2x²) + (4x + x) = 3x² + 5x.', solEn: '(x² + 2x²) + (4x + x) = 3x² + 5x.', ans: '<span class="hl-x">3x²</span> + <span class="hl-y">5x</span>' },
+      { id: 63, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '5a² – 2a² + 3', solId: '(5a² – 2a²) + 3 = 3a² + 3.', solEn: '(5a² – 2a²) + 3 = 3a² + 3.', ans: '<span class="hl-x">3a²</span> + <span class="hl-c">3</span>' },
+      { id: 64, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3xy + 2x + xy – x', solId: '(3xy + xy) + (2x – x) = 4xy + x.', solEn: '(3xy + xy) + (2x – x) = 4xy + x.', ans: '<span class="hl-z">4xy</span> + <span class="hl-x">x</span>' },
+      { id: 65, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '4ab + 2ba', solId: 'ab dan ba adalah sama (urutan perkalian tidak mengubah nilai). Jadi 4ab + 2ab = 6ab.', solEn: 'ab and ba are the same. So 4ab + 2ab = 6ab.', ans: '<span class="hl-z">6ab</span>' },
+      { id: 66, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '6y² – 4y – 2y² + y', solId: '(6y² – 2y²) + (–4y + y) = 4y² – 3y.', solEn: '(6y² – 2y²) + (–4y + y) = 4y² – 3y.', ans: '<span class="hl-x">4y²</span> <span class="hl-y">– 3y</span>' },
+      { id: 67, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '(x² + 3x) – (2x² – x)', solId: 'x² + 3x – 2x² + x = –x² + 4x.', solEn: 'x² + 3x – 2x² + x = –x² + 4x.', ans: '<span class="hl-neg">–x²</span> + <span class="hl-y">4x</span>' },
+      { id: 68, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '7pq – 3pq + 2p', solId: '(7pq – 3pq) + 2p = 4pq + 2p.', solEn: '(7pq – 3pq) + 2p = 4pq + 2p.', ans: '<span class="hl-z">4pq</span> + <span class="hl-x">2p</span>' },
+      { id: 69, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'm³ + 2m² + 3m³ – m²', solId: '(m³ + 3m³) + (2m² – m²) = 4m³ + m².', solEn: '(m³ + 3m³) + (2m² – m²) = 4m³ + m².', ans: '<span class="hl-z">4m³</span> + <span class="hl-x">m²</span>' },
+      { id: 70, cat: 7, qId: 'Sederhanakan:', qEn: 'Simplify:', math: 'x²y + 2xy² + 3x²y', solId: 'Hanya x²y dan 3x²y yang sejenis.', solEn: 'Only x²y and 3x²y are like terms.', ans: '<span class="hl-x">4x²y</span> + <span class="hl-y">2xy²</span>' },
+
+      // Kategori 8 (71-80): Koefisien Pecahan & Desimal Sederhana
+      { id: 71, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '0,5x + 1,5x', solId: '0,5 + 1,5 = 2,0 = 2.', solEn: '0.5 + 1.5 = 2.0 = 2.', ans: '<span class="hl-x">2x</span>' },
+      { id: 72, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '1,2a + 0,8a', solId: '1,2 + 0,8 = 2,0 = 2.', solEn: '1.2 + 0.8 = 2.0 = 2.', ans: '<span class="hl-x">2a</span>' },
+      { id: 73, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '3,5y – 1,2y', solId: '3,5 – 1,2 = 2,3.', solEn: '3.5 – 1.2 = 2.3.', ans: '<span class="hl-y">2,3y</span>' },
+      { id: 74, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '½ x + ½ x', solId: '½ + ½ = 1. Jadi 1x = x.', solEn: '½ + ½ = 1. So 1x = x.', ans: '<span class="hl-x">x</span>' },
+      { id: 75, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '¾ a – ¼ a', solId: '¾ – ¼ = 2/4 = ½.', solEn: '¾ – ¼ = 2/4 = ½.', ans: '<span class="hl-x">½ a</span>' },
+      { id: 76, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '⅓ m + ⅔ m', solId: '⅓ + ⅔ = 3/3 = 1.', solEn: '⅓ + ⅔ = 3/3 = 1.', ans: '<span class="hl-x">m</span>' },
+      { id: 77, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '0,4p + 1,6p + 2', solId: '(0,4p + 1,6p) + 2 = 2p + 2.', solEn: '(0.4p + 1.6p) + 2 = 2p + 2.', ans: '<span class="hl-x">2p</span> + <span class="hl-c">2</span>' },
+      { id: 78, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '2,5b – 0,5b – 1', solId: '(2,5b – 0,5b) – 1 = 2b – 1.', solEn: '(2.5b – 0.5b) – 1 = 2b – 1.', ans: '<span class="hl-x">2b</span> <span class="hl-c">– 1</span>' },
+      { id: 79, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '½ x + 3/2 x', solId: '(1 + 3)/2 x = 4/2 x = 2x.', solEn: '(1 + 3)/2 x = 4/2 x = 2x.', ans: '<span class="hl-x">2x</span>' },
+      { id: 80, cat: 8, qId: 'Sederhanakan:', qEn: 'Simplify:', math: '1,5x + 0,5y + 0,5x + 1,5y', solId: '(1,5x+0,5x) + (0,5y+1,5y) = 2x + 2y.', solEn: '(1.5x+0.5x) + (0.5y+1.5y) = 2x + 2y.', ans: '<span class="hl-x">2x</span> + <span class="hl-y">2y</span>' },
+
+      // Kategori 9 (81-90): Mencari Suku yang Hilang / Bentuk Geometri
+      { id: 81, cat: 9, qId: 'Isilah kotak kosong berikut:', qEn: 'Fill in the blank box:', math: '3x + [ ? ] = 7x', solId: '7x – 3x = 4x.', solEn: '7x – 3x = 4x.', ans: '<span class="hl-x">4x</span>' },
+      { id: 82, cat: 9, qId: 'Isilah kotak kosong berikut:', qEn: 'Fill in the blank box:', math: '9a – [ ? ] = 4a', solId: '9a – 4a = 5a.', solEn: '9a – 4a = 5a.', ans: '<span class="hl-x">5a</span>' },
+      { id: 83, cat: 9, qId: 'Isilah kotak kosong berikut:', qEn: 'Fill in the blank box:', math: '[ ? ] + 2y = 8y', solId: '8y – 2y = 6y.', solEn: '8y – 2y = 6y.', ans: '<span class="hl-y">6y</span>' },
+      { id: 84, cat: 9, qId: 'Isilah kotak kosong berikut:', qEn: 'Fill in the blank box:', math: '5m + 3 + [ ? ] = 7m + 3', solId: 'Konstanta 3 sudah sama. Yang kurang: 7m – 5m = 2m.', solEn: 'Constant 3 is the same. Missing: 7m – 5m = 2m.', ans: '<span class="hl-x">2m</span>' },
+      { id: 85, cat: 9, qId: 'Isilah kotak kosong berikut:', qEn: 'Fill in the blank box:', math: '4x – 1 + [ ? ] = 4x + 5', solId: '4x sudah sama. –1 ditambah 6 sama dengan 5.', solEn: '4x is the same. –1 plus 6 equals 5.', ans: '<span class="hl-c">6</span>' },
+      { id: 86, cat: 9, qId: 'Tentukan keliling segitiga dengan sisi x, x, dan 2x:', qEn: 'Find the perimeter of a triangle with sides x, x, and 2x:', math: 'K = x + x + 2x', solId: '1x + 1x + 2x = 4x.', solEn: '1x + 1x + 2x = 4x.', ans: '<span class="hl-x">4x</span>' },
+      { id: 87, cat: 9, qId: 'Tentukan keliling persegi dengan panjang sisi (a + 2):', qEn: 'Find the perimeter of a square with side length (a + 2):', math: 'K = (a+2)+(a+2)+(a+2)+(a+2)', solId: '4 kali a = 4a, 4 kali 2 = 8.', solEn: '4 times a = 4a, 4 times 2 = 8.', ans: '<span class="hl-x">4a</span> + <span class="hl-c">8</span>' },
+      { id: 88, cat: 9, qId: 'Tentukan keliling persegi panjang dengan p = 3x dan l = x + 2:', qEn: 'Find the perimeter of a rectangle with l = 3x and w = x + 2:', math: 'K = 3x + (x+2) + 3x + (x+2)', solId: '(3+1+3+1)x + (2+2) = 8x + 4.', solEn: '(3+1+3+1)x + (2+2) = 8x + 4.', ans: '<span class="hl-x">8x</span> + <span class="hl-c">4</span>' },
+      { id: 89, cat: 9, qId: 'Keliling segitiga adalah 10x. Dua sisinya adalah 3x dan 4x. Berapa sisi ketiganya?', qEn: 'A triangle has perimeter 10x. Two sides are 3x and 4x. What is the third side?', math: '10x – (3x + 4x)', solId: '10x – 7x = 3x.', solEn: '10x – 7x = 3x.', ans: '<span class="hl-x">3x</span>' },
+      { id: 90, cat: 9, qId: 'Jumlah dua buah suku adalah 6a + 4. Jika salah satunya 2a + 1, tentukan suku lainnya!', qEn: 'The sum of two expressions is 6a + 4. If one is 2a + 1, find the other!', math: '(6a + 4) – (2a + 1)', solId: '6a – 2a = 4a, dan 4 – 1 = 3.', solEn: '6a – 2a = 4a, and 4 – 1 = 3.', ans: '<span class="hl-x">4a</span> + <span class="hl-c">3</span>' },
+
+      // Kategori 10 (91-100): Soal Cerita Kehidupan Sehari-hari
+      { id: 91, cat: 10, qId: 'Budi memiliki 3 keranjang apel (3a) dan membeli lagi 2 keranjang apel (2a). Berapa apel Budi sekarang?', qEn: 'Budi has 3 baskets of apples (3a) and buys 2 more (2a). How many apples does he have now?', math: '3a + 2a', solId: '3a + 2a = 5a.', solEn: '3a + 2a = 5a.', ans: '<span class="hl-x">5a</span>' },
+      { id: 92, cat: 10, qId: 'Siti punya 4 kotak pensil (4p) dan 2 pensil eceran. Ia memberikan 1 kotak pensil kepada adiknya. Sisa pensil Siti adalah?', qEn: 'Siti has 4 pencil boxes (4p) and 2 loose pencils. She gives 1 box to her sibling. How many are left?', math: '(4p + 2) – p', solId: '4p – p + 2 = 3p + 2.', solEn: '4p – p + 2 = 3p + 2.', ans: '<span class="hl-x">3p</span> + <span class="hl-c">2</span>' },
+      { id: 93, cat: 10, qId: 'Di meja ada 2 buku (2b) dan 3 pulpen (3p). Ibu menambahkan 1 buku dan 2 pulpen. Total benda di meja adalah?', qEn: 'On the table are 2 books (2b) and 3 pens (3p). Mom adds 1 book and 2 pens. Total items on the table?', math: '(2b + 3p) + (b + 2p)', solId: '(2b + b) + (3p + 2p) = 3b + 5p.', solEn: '(2b + b) + (3p + 2p) = 3b + 5p.', ans: '<span class="hl-x">3b</span> + <span class="hl-y">5p</span>' },
+      { id: 94, cat: 10, qId: 'Uang saku Andi hari Senin adalah (x + 5) ribu rupiah dan Selasa (2x + 3) ribu rupiah. Total uang saku Andi adalah?', qEn: 'Andi gets (x + 5) thousand on Monday and (2x + 3) thousand on Tuesday. Total pocket money?', math: '(x + 5) + (2x + 3)', solId: '(x + 2x) + (5 + 3) = 3x + 8.', solEn: '(x + 2x) + (5 + 3) = 3x + 8.', ans: '<span class="hl-x">3x</span> + <span class="hl-c">8</span> ribu' },
+      { id: 95, cat: 10, qId: 'Dina membawa 5 bungkus roti (5r). Ia makan 1 bungkus dan membagi 2 bungkus ke teman. Sisa roti Dina adalah?', qEn: 'Dina brings 5 packs of bread (5r). She eats 1 pack and shares 2 packs. How many packs are left?', math: '5r – r – 2r', solId: '5r – 1r – 2r = 2r.', solEn: '5r – 1r – 2r = 2r.', ans: '<span class="hl-x">2r</span>' },
+      { id: 96, cat: 10, qId: 'Sebuah kebun berbentuk segitiga memiliki sisi (x + 1), (2x), dan (x + 3) meter. Berapa keliling pagar yang dibutuhkan?', qEn: 'A triangular garden has sides (x + 1), (2x), and (x + 3) meters. How much fence is needed?', math: '(x + 1) + 2x + (x + 3)', solId: '(x + 2x + x) + (1 + 3) = 4x + 4 meter.', solEn: '(x + 2x + x) + (1 + 3) = 4x + 4 meters.', ans: '<span class="hl-x">4x</span> + <span class="hl-c">4</span> m' },
+      { id: 97, cat: 10, qId: 'Riko punya 7 kantong kelereng (7k). Ia kehilangan 2 kantong tetapi diberi pamannya 3 kantong lagi. Berapa kantong kelereng Riko?', qEn: 'Riko has 7 bags of marbles (7k). He loses 2 bags but gets 3 more from his uncle. How many bags now?', math: '7k – 2k + 3k', solId: '7k – 2k = 5k, lalu 5k + 3k = 8k.', solEn: '7k – 2k = 5k, then 5k + 3k = 8k.', ans: '<span class="hl-x">8k</span>' },
+      { id: 98, cat: 10, qId: 'Di toko ada 10 kardus susu (10s) dan 5 kotak jus (5j). Terjual 4 kardus susu dan 2 kotak jus. Sisa barang adalah?', qEn: 'A shop has 10 milk cartons (10s) and 5 juice boxes (5j). 4 milk and 2 juice are sold. What is left?', math: '(10s + 5j) – (4s + 2j)', solId: '(10s – 4s) + (5j – 2j) = 6s + 3j.', solEn: '(10s – 4s) + (5j – 2j) = 6s + 3j.', ans: '<span class="hl-x">6s</span> + <span class="hl-y">3j</span>' },
+      { id: 99, cat: 10, qId: 'Suhu pagi hari adalah (2x + 4)°C. Siang hari naik sebesar (x + 2)°C. Berapa suhu siang hari?', qEn: 'Morning temperature is (2x + 4)°C. At noon it rises by (x + 2)°C. What is the noon temperature?', math: '(2x + 4) + (x + 2)', solId: '(2x + x) + (4 + 2) = 3x + 6°C.', solEn: '(2x + x) + (4 + 2) = 3x + 6°C.', ans: '<span class="hl-x">3x</span> + <span class="hl-c">6</span> °C' },
+      { id: 100, cat: 10, qId: 'Total umur Ayah dan Ibu adalah (8a + 4) tahun. Jika umur Ibu (4a + 1) tahun, berapa umur Ayah?', qEn: 'Total age of Dad and Mom is (8a + 4) years. If Mom is (4a + 1) years old, how old is Dad?', math: '(8a + 4) – (4a + 1)', solId: '8a – 4a = 4a, dan 4 – 1 = 3.', solEn: '8a – 4a = 4a, and 4 – 1 = 3.', ans: '<span class="hl-x">4a</span> + <span class="hl-c">3</span> tahun' }
+    ];
+
+    // State
+    let selectedCategory = 'all';
+    let currentPage = 1;
+    const perPage = 5;
+    const completedSet = new Set();
+    const openSolutions = new Set();
+
+    // Populate Category Dropdown & Pills
+    const categorySelect = document.getElementById('categorySelect');
+    const categoryPills = document.getElementById('categoryPills');
+
+    function initCategories() {
+      categories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `Kategori ${c.id}: ${c.nameId} (${c.nameEn})`;
+        categorySelect.appendChild(opt);
+      });
+
+      const allPill = `<button type="button" data-cat="all" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-ocean text-white soft-transition cursor-pointer">Semua (100)</button>`;
+      const catPillsHtml = categories.map(c =>
+        `<button type="button" data-cat="${c.id}" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-softblue text-ocean hover:bg-blue-100 soft-transition cursor-pointer">${c.id}. ${c.nameId}</button>`
+      ).join('');
+      categoryPills.innerHTML = allPill + catPillsHtml;
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.dataset.cat;
+          categorySelect.value = selectedCategory;
+          currentPage = 1;
+          updateCategoryPillsUI();
+          renderProblems();
+        });
+      });
+
+      categorySelect.addEventListener('change', (e) => {
+        selectedCategory = e.target.value;
+        currentPage = 1;
+        updateCategoryPillsUI();
+        renderProblems();
+      });
+    }
+
+    function updateCategoryPillsUI() {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === String(selectedCategory);
+        btn.className = active
+          ? 'cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-ocean text-white soft-transition cursor-pointer'
+          : 'cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-softblue text-ocean hover:bg-blue-100 soft-transition cursor-pointer';
+      });
+    }
+
+    function getFilteredProblems() {
+      if (selectedCategory === 'all') return problems;
+      return problems.filter(p => p.cat === Number(selectedCategory));
+    }
+
+    function renderProblems() {
+      const filtered = getFilteredProblems();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * perPage;
+      const pageItems = filtered.slice(startIdx, startIdx + perPage);
+
+      const container = document.getElementById('problemsContainer');
+      container.innerHTML = pageItems.map(p => {
+        const catObj = categories.find(c => c.id === p.cat);
+        const isDone = completedSet.has(p.id);
+        const isSolOpen = openSolutions.has(p.id);
+
+        return `
+          <article class="bg-white rounded-3xl p-5 sm:p-6 border ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-calmborders'} shadow-sm soft-transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-ocean text-white font-extrabold text-sm flex items-center justify-center">${p.id}</span>
+                <span class="px-2.5 py-1 rounded-full bg-softblue text-ocean text-xs font-bold">
+                  ${catObj.nameId}
+                </span>
+              </div>
+
+              <!-- "Sudah Paham" Checkbox -->
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl ${isDone ? 'bg-sage text-sageDark border-emerald-300' : 'bg-cream text-slate-600 border-calmborders'} border text-xs font-bold cursor-pointer select-none soft-transition">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone(${p.id})" class="w-4 h-4 accent-[#2F5D48] rounded cursor-pointer" />
+                <span>Sudah Paham ✓</span>
+              </label>
+            </div>
+
+            <!-- Question Prompt -->
+            <p class="text-slate-800 font-semibold text-sm sm:text-base">
+              ${p.qId}
+              <span class="en-text">${p.qEn}</span>
+            </p>
+
+            <!-- Math Expression Box -->
+            <div class="mt-3 p-4 rounded-2xl bg-cream border border-calmborders text-center text-lg sm:text-xl font-extrabold text-slate-900">
+              ${p.math}
+            </div>
+
+            <!-- Toggle Solution Button -->
+            <div class="mt-4">
+              <button type="button" onclick="toggleSolution(${p.id})" class="px-4 py-2 rounded-xl ${isSolOpen ? 'bg-slate-200 text-slate-800' : 'bg-softblue hover:bg-blue-100 text-ocean'} text-xs sm:text-sm font-bold soft-transition cursor-pointer">
+                ${isSolOpen ? 'Sembunyikan Pembahasan' : 'Lihat Pembahasan'}
+                <span class="en-text inline ml-1">(${isSolOpen ? 'Hide Solution' : 'Show Solution'})</span>
+              </button>
+            </div>
+
+            <!-- Solution Box -->
+            ${isSolOpen ? `
+              <div class="mt-3 p-4 rounded-2xl bg-sage border border-emerald-200">
+                <p class="text-sm text-slate-700">
+                  <strong>Langkah:</strong> ${p.solId}
+                  <span class="en-text"><strong>Step:</strong> ${p.solEn}</span>
+                </p>
+                <div class="mt-2 pt-2 border-t border-emerald-200 flex items-center gap-2 text-base font-extrabold text-sageDark">
+                  <span>Jawaban:</span>
+                  <span>${p.ans}</span>
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      // Update pagination text & button states
+      const showEnd = Math.min(startIdx + perPage, filtered.length);
+      document.getElementById('showingInfo').textContent = `Menampilkan soal ${startIdx + 1}–${showEnd} dari ${filtered.length}`;
+      document.getElementById('pageIndicatorTop').textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById('pageIndicatorBottom').textContent = `Halaman ${currentPage} / ${totalPages}`;
+
+      const prevDisabled = currentPage <= 1;
+      const nextDisabled = currentPage >= totalPages;
+      document.getElementById('prevPageTop').disabled = prevDisabled;
+      document.getElementById('prevPageBottom').disabled = prevDisabled;
+      document.getElementById('nextPageTop').disabled = nextDisabled;
+      document.getElementById('nextPageBottom').disabled = nextDisabled;
+    }
+
+    window.toggleSolution = function(id) {
+      if (openSolutions.has(id)) {
+        openSolutions.delete(id);
+      } else {
+        openSolutions.add(id);
+      }
+      renderProblems();
+    };
+
+    window.toggleDone = function(id) {
+      if (completedSet.has(id)) {
+        completedSet.delete(id);
+      } else {
+        completedSet.add(id);
+      }
+      updateProgressBar();
+      renderProblems();
+    };
+
+    function updateProgressBar() {
+      const count = completedSet.size;
+      document.getElementById('progressCount').textContent = count;
+      document.getElementById('progressBar').style.width = `${count}%`;
+    }
+
+    function changePage(delta) {
+      const filtered = getFilteredProblems();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      currentPage = Math.min(Math.max(1, currentPage + delta), totalPages);
+      renderProblems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('prevPageTop').addEventListener('click', () => changePage(-1));
+    document.getElementById('nextPageTop').addEventListener('click', () => changePage(1));
+    document.getElementById('prevPageBottom').addEventListener('click', () => changePage(-1));
+    document.getElementById('nextPageBottom').addEventListener('click', () => changePage(1));
+
+    // Initial Render
+    renderExamples();
+    initCategories();
+    renderProblems();
+  </script>
+</body>
+</html>
