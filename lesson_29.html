@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operasi Bilangan Bulat — Panduan &amp; Latihan Interaktif</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & JS (Auto-Render) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Desain Ramah Sensori: Tenang, Lega, Kontras Nyaman, Tanpa Animasi Berkedip */
+    :root {
+      --bg-page: #F7F9FA;
+      --bg-card: #FFFFFF;
+      --text-main: #2D3748;
+      --text-muted: #5A6778;
+      --primary: #2B6CB0;
+      --primary-soft: #EBF4FF;
+      --pos-color: #2F855A;
+      --pos-bg: #F0FFF4;
+      --neg-color: #C53030;
+      --neg-bg: #FFF5F5;
+      --border-soft: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mode Fokus Tenang (Teks sedikit lebih besar & minim distraksi) */
+    body.focus-mode {
+      font-size: 1.125rem;
+    }
+    body.focus-mode .hide-in-focus {
+      display: none !important;
+    }
+    body.focus-mode main {
+      max-width: 820px;
+    }
+
+    /* Penyesuaian KaTeX agar selaras dengan teks */
+    .katex {
+      font-size: 1.08em;
+      color: #1A202C;
+    }
+    .katex-display {
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Transisi lembut untuk collapse/accordion */
+    .solution-panel {
+      display: none;
+    }
+    .solution-panel.open {
+      display: block;
+    }
+
+    /* Styling scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDF2F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E0;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- MODAL ATURAN KELAS (Tampil di Awal) -->
+  <div id="rulesModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+          <!-- Ikon Buku / Aturan -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="rulesTitle" class="text-xl font-bold text-slate-800">Aturan Kelas</h2>
+          <p class="text-sm text-slate-500">Mari kita sepakati bersama sebelum belajar.</p>
+        </div>
+      </div>
+
+      <ul class="space-y-3 my-6">
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <span class="text-slate-700 font-medium">Berbicara secara bergantian.</span>
+        </li>
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <span class="text-slate-700 font-medium">Meminta izin jika ingin meninggalkan kelas.</span>
+        </li>
+        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <span class="text-slate-700 font-medium">Menyalakan kamera dan mikrofon jika diperlukan.</span>
+        </li>
+      </ul>
+
+      <button id="closeRulesBtn" class="w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold transition-colors cursor-pointer">
+        Saya Mengerti, Mulai Belajar
+      </button>
+    </div>
+  </div>
+
+  <!-- HEADER UTAMA -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg shrink-0">
+          ±
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Operasi Bilangan Bulat</h1>
+          <p class="text-xs text-slate-500 hide-in-focus">Materi &amp; Latihan Bertahap (4 Sub-topik • 400 Soal)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Indikator Progres -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-sm hide-in-focus" title="Jumlah soal yang sudah dijawab benar">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-600">Benar: <strong id="totalCorrectCount" class="text-slate-800">0</strong> / 400</span>
+        </div>
+
+        <button id="openRulesBtn" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors cursor-pointer" title="Lihat kembali aturan kelas">
+          Aturan Kelas
+        </button>
+
+        <button id="focusModeBtn" class="px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-sm font-medium transition-colors cursor-pointer" title="Perbesar teks dan sembunyikan informasi tambahan">
+          Fokus Tenang
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6">
+
+    <!-- Ringkasan & Navigasi Sub-topik (Pola Bergantian) -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 hide-in-focus">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Pilih Sub-topik</h2>
+          <p class="text-sm text-slate-600">Setiap sub-topik berisi penjelasan visual dan 100 soal latihan bertahap.</p>
+        </div>
+        <button id="resetProgressBtn" class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors cursor-pointer">
+          Reset Progres
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="topicTabs">
+        <!-- Tab di-render lewat JS -->
+      </div>
+    </section>
+
+    <!-- AREA MATERI SUB-TOPIK + SOAL LATIHAN -->
+    <div id="contentArea" class="space-y-6">
+      <!-- Konten sub-topik aktif dan soal akan dirender di sini oleh JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- FOOTER SEDERHANA -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 text-center text-xs text-slate-500 hide-in-focus">
+    <div class="max-w-5xl mx-auto px-4">
+      Belajar dengan tenang dan bertahap. Tekan tombol <strong>Lihat Pembahasan</strong> kapan saja untuk melihat langkah demi langkah.
+    </div>
+  </footer>
+
+  <!-- Kotak Pesan Notifikasi Lembut (Pengganti alert) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-40 hidden bg-slate-800 text-white text-sm px-4 py-3 rounded-xl shadow-lg max-w-xs">
+  </div>
+
+  <!-- SCRIPT UTAMA -->
+  <script>
+    /* =====================================================================
+       1. KONFIGURASI & UTILITAS
+    ===================================================================== */
+    const state = {
+      activeTopic: 0,      // 0..3
+      filter: 'all',       // 'all' | 'simple' | 'word' | 'unsolved'
+      page: 1,             // halaman saat ini
+      perPage: 10,         // 10 soal per halaman agar tidak membebani
+      progress: {},        // { "t0_q1": { answered: true, correct: true, value: "5" } }
+      focusMode: false
+    };
+
+    // Muat progres tersimpan di localStorage jika ada
+    try {
+      const saved = localStorage.getItem('bilangan_bulat_progress_v1');
+      if (saved) state.progress = JSON.parse(saved);
+    } catch (e) {
+      console.warn('Tidak dapat membaca localStorage:', e);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('bilangan_bulat_progress_v1', JSON.stringify(state.progress));
+      } catch (e) {}
+      updateTotalProgressUI();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // Format bilangan negatif dengan tanda kurung bila berada di kanan operator
+    function fmtRight(n) {
+      return n < 0 ? `(${n})` : `${n}`;
+    }
+
+    // Fungsi aman untuk merender KaTeX pada elemen tertentu
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    }
+
+    // Seeded pseudo-random generator agar 400 soal selalu konsisten & deterministik
+    function createRng(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function randInt(rng, min, max) {
+      return Math.floor(rng() * (max - min + 1)) + min;
+    }
+
+    function pick(rng, arr) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    /* =====================================================================
+       2. ILUSTRASI SVG RAMAH SENSORI (GARIS BILANGAN, KOIN, TERMOMETER, LIFT)
+    ===================================================================== */
+    function svgNumberLine(start, end, stepLabel = '') {
+      const minVal = Math.min(start, end, -1) - 1;
+      const maxVal = Math.max(start, end, 1) + 1;
+      const span = Math.max(maxVal - minVal, 6);
+      const width = 360;
+      const height = 88;
+      const pad = 28;
+      const toX = (v) => pad + ((v - minVal) / span) * (width - pad * 2);
+
+      const x1 = toX(start);
+      const x2 = toX(end);
+      const isRight = end >= start;
+      const strokeCol = isRight ? '#2F855A' : '#C53030';
+
+      let ticks = '';
+      const step = span > 14 ? Math.ceil(span / 8) : 1;
+      for (let v = minVal; v <= maxVal; v += step) {
+        const x = toX(v);
+        const isZero = v === 0;
+        ticks += `
+          <line x1="${x}" y1="48" x2="${x}" y2="58" stroke="${isZero ? '#2B6CB0' : '#94A3B8'}" stroke-width="${isZero ? 2.5 : 1.5}" />
+          <text x="${x}" y="74" text-anchor="middle" font-size="11" fill="${isZero ? '#2B6CB0' : '#4A5568'}" font-weight="${isZero ? '700' : '400'}">${v}</text>
+        `;
+      }
+
+      const midX = (x1 + x2) / 2;
+      const arcY = 18;
+      const pathD = start === end
+        ? `M ${x1} 50`
+        : `M ${x1} 46 Q ${midX} ${arcY} ${x2} 46`;
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full max-w-sm bg-slate-50 rounded-xl border border-slate-200 p-1">
+          <line x1="${pad - 12}" y1="53" x2="${width - pad + 12}" y2="53" stroke="#64748B" stroke-width="2" />
+          ${ticks}
+          ${start !== end ? `
+            <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="2.5" stroke-dasharray="4 3" />
+            <circle cx="${x1}" cy="53" r="4.5" fill="#2B6CB0" />
+            <circle cx="${x2}" cy="53" r="5" fill="${strokeCol}" />
+            <text x="${midX}" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="${strokeCol}">${stepLabel}</text>
+          ` : `
+            <circle cx="${x1}" cy="53" r="5" fill="#2B6CB0" />
+          `}
+        </svg>
+      `;
+    }
+
+    function svgChargeCoins(posCount, negCount) {
+      let posCoins = '';
+      let negCoins = '';
+      const maxShow = 6;
+      const pShow = Math.min(posCount, maxShow);
+      const nShow = Math.min(negCount, maxShow);
+
+      for (let i = 0; i < pShow; i++) {
+        posCoins += `<g transform="translate(${24 + i * 32}, 26)">
+          <circle r="12" fill="#F0FFF4" stroke="#2F855A" stroke-width="2"/>
+          <text text-anchor="middle" dy="4.5" font-size="14" font-weight="700" fill="#2F855A">+</text>
+        </g>`;
+      }
+      for (let i = 0; i < nShow; i++) {
+        negCoins += `<g transform="translate(${24 + i * 32}, 62)">
+          <circle r="12" fill="#FFF5F5" stroke="#C53030" stroke-width="2"/>
+          <text text-anchor="middle" dy="4" font-size="15" font-weight="700" fill="#C53030">−</text>
+        </g>`;
+      }
+
+      const pExtra = posCount > maxShow ? `<text x="${24 + pShow * 32}" y="30" font-size="11" fill="#2F855A">(${posCount})</text>` : '';
+      const nExtra = negCount > maxShow ? `<text x="${24 + nShow * 32}" y="66" font-size="11" fill="#C53030">(${negCount})</text>` : '';
+
+      return `
+        <svg viewBox="0 0 280 86" class="w-full max-w-xs bg-slate-50 rounded-xl border border-slate-200 p-1">
+          ${posCoins}${pExtra}
+          ${negCoins}${nExtra}
+          ${pShow > 0 && nShow > 0 ? `<text x="270" y="48" text-anchor="end" font-size="10" fill="#64748B">Pasangan (+)(−) = 0</text>` : ''}
+        </svg>
+      `;
+    }
+
+    function svgThermometer(tempA, tempB) {
+      const clamp = (t) => Math.max(-20, Math.min(40, t));
+      const yPos = (t) => 82 - ((clamp(t) + 20) / 60) * 62;
+      const y1 = yPos(tempA);
+      const y2 = yPos(tempB);
+      return `
+        <svg viewBox="0 0 240 100" class="w-full max-w-[230px] bg-slate-50 rounded-xl border border-slate-200 p-2">
+          <!-- Termometer Awal -->
+          <rect x="42" y="14" width="16" height="68" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="45" y="${y1}" width="10" height="${84 - y1}" rx="5" fill="${tempA >= 0 ? '#DD6B20' : '#3182CE'}"/>
+          <circle cx="50" cy="84" r="10" fill="${tempA >= 0 ? '#DD6B20' : '#3182CE'}"/>
+          <text x="50" y="10" text-anchor="middle" font-size="10" fill="#475569">Awal: ${tempA}°C</text>
+
+          <!-- Panah -->
+          <text x="115" y="54" text-anchor="middle" font-size="16" fill="#64748B">→</text>
+
+          <!-- Termometer Akhir -->
+          <rect x="170" y="14" width="16" height="68" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="173" y="${y2}" width="10" height="${84 - y2}" rx="5" fill="${tempB >= 0 ? '#DD6B20' : '#3182CE'}"/>
+          <circle cx="178" cy="84" r="10" fill="${tempB >= 0 ? '#DD6B20' : '#3182CE'}"/>
+          <text x="178" y="10" text-anchor="middle" font-size="10" fill="#475569">Perubahan</text>
+        </svg>
+      `;
+    }
+
+    function svgElevator(floorStart) {
+      return `
+        <svg viewBox="0 0 180 96" class="w-full max-w-[180px] bg-slate-50 rounded-xl border border-slate-200 p-2">
+          <rect x="30" y="8" width="52" height="80" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="30" y1="35" x2="82" y2="35" stroke="#CBD5E0" stroke-dasharray="3 2"/>
+          <line x1="30" y1="62" x2="82" y2="62" stroke="#CBD5E0" stroke-dasharray="3 2"/>
+          <rect x="42" y="38" width="28" height="22" rx="4" fill="#EBF4FF" stroke="#2B6CB0" stroke-width="1.5"/>
+          <text x="56" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#2B6CB0">L${floorStart}</text>
+          <text x="98" y="25" font-size="10" fill="#2F855A">▲ Naik (+)</text>
+          <text x="98" y="52" font-size="10" fill="#475569">● Awal: ${floorStart}</text>
+          <text x="98" y="79" font-size="10" fill="#C53030">▼ Turun (−)</text>
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+       3. DATA MATERI 4 SUB-TOPIK
+    ===================================================================== */
+    const TOPICS = [
+      {
+        id: 0,
+        shortTitle: 'Sub-topik 1',
+        title: 'Bilangan Negatif & Penjumlahan',
+        desc: 'Memahami arti tanda negatif, garis bilangan, dan pasangan nol.',
+        lessonHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">1. Tanda Menempel pada Angka</h4>
+              <p class="text-sm text-slate-700 mb-3">
+                Setiap bilangan bulat memiliki tanda yang selalu menempel di depannya.
+                Bilangan <span class="text-emerald-700 font-semibold">positif (+)</span> berada di kanan nol, dan
+                bilangan <span class="text-red-700 font-semibold">negatif (−)</span> berada di kiri nol.
+              </p>
+              ${svgNumberLine(-4, 3, 'Maju ke kanan (+)')}
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">2. Koin Muatan &amp; Pasangan Nol</h4>
+              <p class="text-sm text-slate-700 mb-3">
+                Satu koin <strong class="text-emerald-700">+</strong> dan satu koin <strong class="text-red-700">−</strong> saling menghilangkan menjadi $0$.
+                Contoh: $(-3) + 5$ artinya ada 3 koin negatif dan 5 koin positif. Tersisa $2$ koin positif.
+              </p>
+              ${svgChargeCoins(5, 3)}
+            </div>
+          </div>
+          <div class="mt-4 p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-sm text-slate-700">
+            <strong>Aturan Ringkas Penjumlahan:</strong>
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li>Jika <strong>tandanya sama</strong>: jumlahkan angkanya, lalu pakai tanda yang sama. Contoh: $(-4) + (-3) = -7$.</li>
+              <li>Jika <strong>tandanya berbeda</strong>: cari selisih angka besar dan kecil, lalu ikut tanda angka yang lebih besar. Contoh: $-8 + 5 = -3$.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 1,
+        shortTitle: 'Sub-topik 2',
+        title: 'Pengurangan & Tanda Kurung',
+        desc: 'Mengubah pengurangan menjadi penjumlahan dengan lawannya.',
+        lessonHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">1. Rumus Utama Pengurangan</h4>
+              <p class="text-sm text-slate-700 mb-2">Mengurangi suatu bilangan sama artinya dengan <strong>menambahkan lawannya</strong>:</p>
+              <div class="bg-white p-3 rounded-lg border border-slate-200 text-center space-y-1">
+                <div>$$a - b = a + (-b)$$</div>
+                <div>$$a - (-b) = a + b$$</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">2. Hati-hati dengan Dua Tanda Berdekatan</h4>
+              <p class="text-sm text-slate-700 mb-2">Bandingkan dua bentuk berikut agar tidak tertukar:</p>
+              <ul class="text-sm space-y-2 bg-white p-3 rounded-lg border border-slate-200">
+                <li>• $-5 - 3 = -5 + (-3) = -8$ (bergerak makin ke kiri)</li>
+                <li>• $-5 - (-3) = -5 + 3 = -2$ (dua tanda minus bertemu menjadi <strong>+</strong>)</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        shortTitle: 'Sub-topik 3',
+        title: 'Perkalian & Pembagian',
+        desc: 'Pola tanda yang mudah diingat untuk kali dan bagi.',
+        lessonHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">Tabel Pola Tanda (Kali &amp; Bagi)</h4>
+              <table class="w-full text-sm bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-2 px-3 text-left">Tanda Bilangan</th>
+                    <th class="py-2 px-3 text-center">Hasil</th>
+                    <th class="py-2 px-3 text-center">Contoh</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2 px-3">$(+) \\text{ dan } (+)$</td>
+                    <td class="py-2 px-3 text-center font-bold text-emerald-700">Positif (+)</td>
+                    <td class="py-2 px-3 text-center">$3 \\times 4 = 12$</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3">$(-) \\text{ dan } (-)$</td>
+                    <td class="py-2 px-3 text-center font-bold text-emerald-700">Positif (+)</td>
+                    <td class="py-2 px-3 text-center">$(-3) \\times (-4) = 12$</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3">$(+) \\text{ dan } (-)$</td>
+                    <td class="py-2 px-3 text-center font-bold text-red-700">Negatif (−)</td>
+                    <td class="py-2 px-3 text-center">$3 \\times (-4) = -12$</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3">$(-) \\text{ dan } (+)$</td>
+                    <td class="py-2 px-3 text-center font-bold text-red-700">Negatif (−)</td>
+                    <td class="py-2 px-3 text-center">$(-12) \\div 4 = -3$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100 flex flex-col justify-center">
+              <h4 class="font-bold text-blue-900 mb-2">Cara Mudah Mengingat</h4>
+              <p class="text-sm text-slate-700 mb-2">
+                1. Hitung angkanya seperti biasa (tanpa tanda).
+              </p>
+              <p class="text-sm text-slate-700 mb-2">
+                2. Tentukan tandanya:
+              </p>
+              <div class="bg-white p-3 rounded-lg border border-blue-100 text-sm space-y-1">
+                <div><span class="font-bold text-emerald-700">Tanda SAMA</span> → Hasil <strong>Positif (+)</strong></div>
+                <div><span class="font-bold text-red-700">Tanda BEDA</span> → Hasil <strong>Negatif (−)</strong></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        shortTitle: 'Sub-topik 4',
+        title: 'Operasi Campuran & Aturan Tanda',
+        desc: 'Urutan pengerjaan dan membaca tanda minus di depan tanda kurung.',
+        lessonHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">Urutan Operasi Hitung</h4>
+              <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-1.5">
+                <li><strong>Tanda Kurung</strong> — kerjakan bagian di dalam kurung terlebih dahulu.</li>
+                <li><strong>Perkalian &amp; Pembagian</strong> — kerjakan berurutan dari kiri ke kanan.</li>
+                <li><strong>Penjumlahan &amp; Pengurangan</strong> — kerjakan berurutan dari kiri ke kanan.</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-slate-800 mb-2">Tanda Minus di Depan Kurung</h4>
+              <p class="text-sm text-slate-700 mb-2">
+                Bentuk seperti $-(3 - 7)$ berarti "lawan dari hasil di dalam kurung":
+              </p>
+              <div class="bg-white p-3 rounded-lg border border-slate-200 text-sm space-y-1">
+                <div>$3 - 7 = -4$</div>
+                <div>$-(-4) = 4$</div>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">
+                Prinsip ini juga berlaku ketika ada pengali di depan kurung, misalnya $-2 \\times (4 - 9)$.
+              </p>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* =====================================================================
+       4. GENERATOR 400 SOAL DETERMINISTIK (100 PER SUB-TOPIK: 75 SEDERHANA + 25 CERITA)
+    ===================================================================== */
+    function generateAllQuestions() {
+      const bank = { 0: [], 1: [], 2: [], 3: [] };
+
+      // ---------- SUB-TOPIK 1: PENJUMLAHAN ----------
+      const rng0 = createRng(101);
+      for (let i = 1; i <= 75; i++) {
+        const tier = i <= 25 ? 10 : i <= 50 ? 25 : 80;
+        let a = randInt(rng0, -tier, tier);
+        let b = randInt(rng0, -tier, tier);
+        if (a === 0) a = 3;
+        if (b === 0) b = -4;
+        if (i <= 15 && a > 0 && b > 0) a = -a; // Pastikan ada negatif sejak awal
+        const ans = a + b;
+        const sameSign = (a > 0 && b > 0) || (a < 0 && b < 0);
+        const steps = sameSign
+          ? [
+              `Amati tanda kedua bilangan: $${a}$ dan $${fmtRight(b)}$ memiliki <strong>tanda yang sama</strong>.`,
+              `Jumlahkan nilai angkanya saja: $|${a}| + |${b}| = ${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(ans)}$.`,
+              `Berikan tanda yang sama seperti kedua bilangan (${a < 0 ? 'negatif' : 'positif'}): $${ans}$.`
+            ]
+          : [
+              `Amati tanda kedua bilangan: $${a}$ dan $${fmtRight(b)}$ memiliki <strong>tanda yang berbeda</strong>.`,
+              `Cari selisih nilai angka besar dan kecil: $${Math.max(Math.abs(a), Math.abs(b))} - ${Math.min(Math.abs(a), Math.abs(b))} = ${Math.abs(ans)}$.`,
+              ans === 0
+                ? `Karena nilainya sama besar dan berlawanan tanda, hasilnya adalah $0$.`
+                : `Angka yang lebih besar adalah $|${Math.abs(a) > Math.abs(b) ? a : b}|$ yang bertanda <strong>${ans < 0 ? 'negatif (−)' : 'positif (+)'}</strong>, maka hasilnya $${ans}$.`
+            ];
+
+        bank[0].push({
+          id: `t0_q${i}`,
+          num: i,
+          type: 'simple',
+          prompt: `Hitung hasil dari: $$${a} + ${fmtRight(b)}$$`,
+          answer: ans,
+          svg: (i <= 5 && Math.abs(a) <= 10 && Math.abs(b) <= 10) ? svgNumberLine(a, ans, b >= 0 ? `+${b}` : `${b}`) : (i >= 6 && i <= 10 && Math.abs(a) <= 6 && Math.abs(b) <= 6 ? svgChargeCoins(Math.max(0, a) + Math.max(0, b), Math.abs(Math.min(0, a)) + Math.abs(Math.min(0, b))) : ''),
+          steps
+        });
+      }
+      for (let i = 76; i <= 100; i++) {
+        const scenario = i % 4;
+        let a, b, ans, prompt, svg = '', steps = [];
+        if (scenario === 0) {
+          a = randInt(rng0, -15, -2);
+          b = randInt(rng0, 3, 20);
+          ans = a + b;
+          prompt = `Suhu di dalam ruangan pendingin mula-mula $${a}^\\circ\\text{C}$. Setelah mesin dimatikan, suhunya naik sebesar $${b}^\\circ\\text{C}$. Berapa suhu ruangan sekarang?`;
+          svg = svgThermometer(a, ans);
+          steps = [
+            `Ubah cerita ke bentuk matematika: suhu awal $${a}$ ditambah kenaikan $${b}$, ditulis $${a} + ${b}$.`,
+            `Kedua bilangan berbeda tanda. Selisihnya: $${Math.max(Math.abs(a), b)} - ${Math.min(Math.abs(a), b)} = ${Math.abs(ans)}$.`,
+            `Ikuti tanda bilangan yang lebih besar (${ans >= 0 ? 'positif' : 'negatif'}): $${ans}^\\circ\\text{C}$.`
+          ];
+        } else if (scenario === 1) {
+          a = randInt(rng0, -4, -1);
+          b = randInt(rng0, 2, 10);
+          ans = a + b;
+          prompt = `Rina berada di lantai bawah tanah $${a}$ sebuah gedung. Ia naik lift sebanyak $${b}$ lantai. Di lantai berapa Rina sekarang?`;
+          svg = svgElevator(a);
+          steps = [
+            `Posisi awal adalah $${a}$. Naik berarti ditambah (+${b}). Kalimat matematikanya: $${a} + ${b}$.`,
+            `Hitung selisih angka: $${Math.max(Math.abs(a), b)} - ${Math.min(Math.abs(a), b)} = ${Math.abs(ans)}$.`,
+            `Posisi akhir Rina adalah lantai $${ans}$.`
+          ];
+        } else if (scenario === 2) {
+          a = randInt(rng0, -50, -10);
+          b = randInt(rng0, -30, -5);
+          ans = a + b;
+          prompt = `Dalam sebuah permainan papan, skor awal Dodi adalah $${a}$. Pada putaran berikutnya, ia mendapat penalti skor sebesar $${b}$. Berapa skor Dodi sekarang?`;
+          steps = [
+            `Tuliskan kalimat matematikanya: $${a} + (${b})$.`,
+            `Kedua bilangan bertanda negatif (sama). Jumlahkan angkanya: $${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(ans)}$.`,
+            `Beri tanda negatif: $${ans}$.`
+          ];
+        } else {
+          a = randInt(rng0, -40, -5);
+          b = randInt(rng0, 10, 60);
+          ans = a + b;
+          prompt = `Seekor penyelam berada di kedalaman $${Math.abs(a)}$ meter di bawah permukaan laut (ditulis $${a}$). Lalu ia berenang naik sejauh $${b}$ meter. Berapa posisi penyelam sekarang?`;
+          steps = [
+            `Posisi awal $${a}$, naik sejauh $${b}$ ditulis $${a} + ${b}$.`,
+            `Karena tanda berbeda, cari selisihnya: $${Math.max(Math.abs(a), b)} - ${Math.min(Math.abs(a), b)} = ${Math.abs(ans)}$.`,
+            `Posisi akhir penyelam adalah $${ans}$ meter.`
+          ];
+        }
+        bank[0].push({ id: `t0_q${i}`, num: i, type: 'word', prompt, answer: ans, svg, steps });
+      }
+
+      // ---------- SUB-TOPIK 2: PENGURANGAN ----------
+      const rng1 = createRng(202);
+      for (let i = 1; i <= 75; i++) {
+        const tier = i <= 25 ? 12 : i <= 50 ? 30 : 75;
+        let a = randInt(rng1, -tier, tier);
+        let b = randInt(rng1, -tier, tier);
+        if (b === 0) b = -3;
+        if (i <= 20 && b > 0) b = -b; // Tekankan pola pengurangan negatif
+        const ans = a - b;
+        const steps = b < 0
+          ? [
+              `Perhatikan dua tanda minus yang berdekatan pada $${a} - (${b})$.`,
+              `Ubah pengurangan bilangan negatif menjadi penjumlahan: $${a} + ${Math.abs(b)}$.`,
+              `Hitung hasil penjumlahan: $${a} + ${Math.abs(b)} = ${ans}$.`
+            ]
+          : [
+              `Ubah pengurangan menjadi penjumlahan dengan lawannya: $${a} - ${b} = ${a} + (-${b})$.`,
+              a < 0
+                ? `Keduanya bertanda negatif. Jumlahkan angkanya ($${Math.abs(a)} + ${b} = ${Math.abs(ans)}$) lalu beri tanda negatif.`
+                : `Cari selisih angkanya ($${Math.max(a, b)} - ${Math.min(a, b)} = ${Math.abs(ans)}$) dan ikuti tanda angka yang lebih besar.`,
+              `Hasil akhirnya adalah $${ans}$.`
+            ];
+        bank[1].push({
+          id: `t1_q${i}`,
+          num: i,
+          type: 'simple',
+          prompt: `Hitung hasil dari: $$${a} - ${fmtRight(b)}$$`,
+          answer: ans,
+          svg: (i <= 5 && Math.abs(a) <= 10 && Math.abs(ans) <= 10) ? svgNumberLine(a, ans, b < 0 ? `+${Math.abs(b)}` : `−${b}`) : '',
+          steps
+        });
+      }
+      for (let i = 76; i <= 100; i++) {
+        const scenario = i % 3;
+        let a, b, ans, prompt, svg = '', steps = [];
+        if (scenario === 0) {
+          a = randInt(rng1, 5, 25);
+          b = randInt(rng1, -12, -1);
+          ans = a - b;
+          prompt = `Suhu di puncak gunung pada siang hari adalah $${a}^\\circ\\text{C}$, sedangkan pada malam hari adalah $${b}^\\circ\\text{C}$. Berapa selisih suhu siang dan malam tersebut?`;
+          svg = svgThermometer(a, b);
+          steps = [
+            `Selisih dihitung dengan mengurangkan suhu awal dengan suhu akhir: $${a} - (${b})$.`,
+            `Dua tanda minus bertemu menjadi tambah: $${a} + ${Math.abs(b)}$.`,
+            `Jumlahkan: $${a} + ${Math.abs(b)} = ${ans}^\\circ\\text{C}$.`
+          ];
+        } else if (scenario === 1) {
+          a = randInt(rng1, -10, 5);
+          b = randInt(rng1, 4, 15);
+          ans = a - b;
+          prompt = `Saldo poin sebuah aplikasi mula-mula $${a}$. Karena membatalkan pesanan, poin dikurangi $${b}$. Berapa saldo poin sekarang?`;
+          steps = [
+            `Kalimat matematika: $${a} - ${b}$.`,
+            `Ubah menjadi penjumlahan: $${a} + (-${b})$.`,
+            `Hasil akhirnya adalah $${ans}$.`
+          ];
+        } else {
+          a = randInt(rng1, -3, 8);
+          b = randInt(rng1, -5, -1);
+          ans = a - b;
+          prompt = `Hitung selisih ketinggian antara lantai $${a}$ dan lantai bawah tanah $${b}$.`;
+          svg = svgElevator(a);
+          steps = [
+            `Selisih = posisi atas dikurangi posisi bawah: $${a} - (${b})$.`,
+            `Ubah menjadi penjumlahan: $${a} + ${Math.abs(b)}$.`,
+            `Hasilnya adalah $${ans}$ lantai.`
+          ];
+        }
+        bank[1].push({ id: `t1_q${i}`, num: i, type: 'word', prompt, answer: ans, svg, steps });
+      }
+
+      // ---------- SUB-TOPIK 3: PERKALIAN & PEMBAGIAN ----------
+      const rng2 = createRng(303);
+      for (let i = 1; i <= 75; i++) {
+        const isMul = i % 2 === 1;
+        const tier = i <= 30 ? 9 : i <= 55 ? 15 : 25;
+        if (isMul) {
+          let a = randInt(rng2, -tier, tier);
+          let b = randInt(rng2, -12, 12);
+          if (a === 0) a = -4;
+          if (b === 0) b = -3;
+          const ans = a * b;
+          const same = (a > 0 && b > 0) || (a < 0 && b < 0);
+          bank[2].push({
+            id: `t2_q${i}`,
+            num: i,
+            type: 'simple',
+            prompt: `Hitung hasil dari: $$${a} \\times ${fmtRight(b)}$$`,
+            answer: ans,
+            svg: '',
+            steps: [
+              `Kalikan angkanya tanpa tanda: $${Math.abs(a)} \\times ${Math.abs(b)} = ${Math.abs(ans)}$.`,
+              `Periksa tanda: $${a}$ (${a < 0 ? '−' : '+'}) dan $${b}$ (${b < 0 ? '−' : '+'}) memiliki tanda yang <strong>${same ? 'SAMA' : 'BEDA'}</strong>.`,
+              `Tanda ${same ? 'sama menghasilkan positif (+)' : 'beda menghasilkan negatif (−)'}, jadi hasilnya $${ans}$.`
+            ]
+          });
+        } else {
+          let divisor = randInt(rng2, -12, 12);
+          if (divisor === 0) divisor = -4;
+          let quotient = randInt(rng2, -Math.min(tier, 15), Math.min(tier, 15));
+          if (quotient === 0) quotient = 3;
+          const dividend = divisor * quotient;
+          const same = (dividend > 0 && divisor > 0) || (dividend < 0 && divisor < 0);
+          bank[2].push({
+            id: `t2_q${i}`,
+            num: i,
+            type: 'simple',
+            prompt: `Hitung hasil dari: $$${dividend} \\div ${fmtRight(divisor)}$$`,
+            answer: quotient,
+            svg: '',
+            steps: [
+              `Bagi angkanya tanpa tanda: $${Math.abs(dividend)} \\div ${Math.abs(divisor)} = ${Math.abs(quotient)}$.`,
+              `Periksa tanda: $${dividend}$ (${dividend < 0 ? '−' : '+'}) dan $${divisor}$ (${divisor < 0 ? '−' : '+'}) memiliki tanda yang <strong>${same ? 'SAMA' : 'BEDA'}</strong>.`,
+              `Tanda ${same ? 'sama menghasilkan positif (+)' : 'beda menghasilkan negatif (−)'}, jadi hasilnya $${quotient}$.`
+            ]
+          });
+        }
+      }
+      for (let i = 76; i <= 100; i++) {
+        if (i % 2 === 0) {
+          const drop = randInt(rng2, 2, 6);
+          const times = randInt(rng2, 3, 9);
+          const ans = -drop * times;
+          bank[2].push({
+            id: `t2_q${i}`,
+            num: i,
+            type: 'word',
+            prompt: `Suhu sebuah mesin turun $${drop}^\\circ\\text{C}$ (ditulis $-${drop}$) setiap menit. Berapa total perubahan suhu setelah $${times}$ menit?`,
+            answer: ans,
+            svg: svgThermometer(0, ans),
+            steps: [
+              `Perubahan suhu = $${times} \\times (-${drop})$.`,
+              `Kalikan angkanya: $${times} \\times ${drop} = ${Math.abs(ans)}$.`,
+              `Tanda berbeda (+) × (−) menghasilkan negatif (−), maka total perubahannya $${ans}^\\circ\\text{C}$.`
+            ]
+          });
+        } else {
+          const people = randInt(rng2, 3, 8);
+          const each = randInt(rng2, 4, 15);
+          const totalLoss = -(people * each);
+          const ans = -each;
+          bank[2].push({
+            id: `t2_q${i}`,
+            num: i,
+            type: 'word',
+            prompt: `Total pengurangan poin suatu tim adalah $${totalLoss}$. Jika pengurangan tersebut dibagi rata kepada $${people}$ anggota, berapa perubahan poin tiap anggota?`,
+            answer: ans,
+            svg: '',
+            steps: [
+              `Kalimat matematika: $${totalLoss} \\div ${people}$.`,
+              `Bagi angkanya: $${Math.abs(totalLoss)} \\div ${people} = ${each}$.`,
+              `Tanda berbeda (−) ÷ (+) menghasilkan negatif (−), jadi tiap anggota mendapat $${ans}$ poin.`
+            ]
+          });
+        }
+      }
+
+      // ---------- SUB-TOPIK 4: OPERASI CAMPURAN & ATURAN TANDA ----------
+      const rng3 = createRng(404);
+      for (let i = 1; i <= 75; i++) {
+        const pattern = i % 3;
+        if (pattern === 0) {
+          // Bentuk -(a - b)
+          const a = randInt(rng3, -15, 15);
+          const b = randInt(rng3, -15, 15);
+          const inside = a - b;
+          const ans = -inside;
+          bank[3].push({
+            id: `t3_q${i}`,
+            num: i,
+            type: 'simple',
+            prompt: `Hitung hasil dari: $$-(${a} - ${fmtRight(b)})$$`,
+            answer: ans,
+            svg: '',
+            steps: [
+              `Kerjakan bagian di dalam tanda kurung terlebih dahulu: $${a} - ${fmtRight(b)} = ${inside}$.`,
+              `Sekarang ekspresi menjadi: $-(${inside})$.`,
+              `Tanda minus di depan kurung berarti mengambil lawan dari bilangan di dalamnya, sehingga hasilnya $${ans}$.`
+            ]
+          });
+        } else if (pattern === 1) {
+          // Bentuk k * (a - b)
+          let k = randInt(rng3, -6, 6);
+          if (k === 0) k = -2;
+          const a = randInt(rng3, -10, 12);
+          const b = randInt(rng3, -10, 12);
+          const inside = a - b;
+          const ans = k * inside;
+          bank[3].push({
+            id: `t3_q${i}`,
+            num: i,
+            type: 'simple',
+            prompt: `Hitung hasil dari: $$${k} \\times (${a} - ${fmtRight(b)})$$`,
+            answer: ans,
+            svg: '',
+            steps: [
+              `Kerjakan di dalam tanda kurung dulu: $${a} - ${fmtRight(b)} = ${inside}$.`,
+              `Kalikan dengan $${k}$: $${k} \\times (${inside})$.`,
+              `Hitung nilainya dengan memperhatikan aturan tanda perkalian: hasilnya $${ans}$.`
+            ]
+          });
+        } else {
+          // Bentuk a - (-b) + c
+          const a = randInt(rng3, -20, 20);
+          const b = randInt(rng3, 2, 18);
+          const c = randInt(rng3, -20, 20);
+          const step1 = a + b;
+          const ans = step1 + c;
+          bank[3].push({
+            id: `t3_q${i}`,
+            num: i,
+            type: 'simple',
+            prompt: `Hitung hasil dari: $$${a} - (-${b}) + ${fmtRight(c)}$$`,
+            answer: ans,
+            svg: '',
+            steps: [
+              `Ubah dua tanda minus berdekatan menjadi tambah: $${a} + ${b} + ${fmtRight(c)}$.`,
+              `Kerjakan dari kiri ke kanan: $${a} + ${b} = ${step1}$.`,
+              `Lanjutkan penjumlahan: $${step1} + ${fmtRight(c)} = ${ans}$.`
+            ]
+          });
+        }
+      }
+      for (let i = 76; i <= 100; i++) {
+        const start = randInt(rng3, -10, 15);
+        const rounds = randInt(rng3, 2, 5);
+        const loss = randInt(rng3, 2, 6);
+        const bonus = randInt(rng3, 3, 12);
+        const afterLoss = start + rounds * (-loss);
+        const ans = afterLoss + bonus;
+        bank[3].push({
+          id: `t3_q${i}`,
+          num: i,
+          type: 'word',
+          prompt: `Skor awal seorang pemain adalah $${start}$. Ia mendapat penalti $-${loss}$ sebanyak $${rounds}$ kali, kemudian mendapat bonus $${bonus}$ poin. Berapa skor akhirnya?`,
+          answer: ans,
+          svg: '',
+          steps: [
+            `Tuliskan kalimat matematikanya: $${start} + ${rounds} \\times (-${loss}) + ${bonus}$.`,
+            `Kerjakan perkalian lebih dulu: $${rounds} \\times (-${loss}) = ${rounds * (-loss)}$.`,
+            `Hitung dari kiri ke kanan: $${start} + (${rounds * (-loss)}) = ${afterLoss}$, lalu $${afterLoss} + ${bonus} = ${ans}$.`
+          ]
+        });
+      }
+
+      return bank;
+    }
+
+    const QUESTION_BANK = generateAllQuestions();
+
+    /* =====================================================================
+       5. RENDER UI & INTERAKSI
+    ===================================================================== */
+    function updateTotalProgressUI() {
+      const correctCount = Object.values(state.progress).filter(p => p.correct).length;
+      const el = document.getElementById('totalCorrectCount');
+      if (el) el.textContent = correctCount;
+    }
+
+    function renderTopicTabs() {
+      const container = document.getElementById('topicTabs');
+      container.innerHTML = TOPICS.map(t => {
+        const isActive = t.id === state.activeTopic;
+        const doneCount = QUESTION_BANK[t.id].filter(q => state.progress[q.id]?.correct).length;
+        return `
+          <button onclick="selectTopic(${t.id})"
+            class="text-left p-3 rounded-xl border transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-blue-50 border-blue-300 text-blue-900 shadow-xs'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold uppercase tracking-wider ${isActive ? 'text-blue-700' : 'text-slate-400'}">${t.shortTitle}</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full ${doneCount === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${doneCount}/100</span>
+            </div>
+            <div class="font-semibold text-sm leading-snug">${t.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredQuestions() {
+      const list = QUESTION_BANK[state.activeTopic];
+      if (state.filter === 'simple') return list.filter(q => q.type === 'simple');
+      if (state.filter === 'word') return list.filter(q => q.type === 'word');
+      if (state.filter === 'unsolved') return list.filter(q => !state.progress[q.id]?.correct);
+      return list;
+    }
+
+    function renderContent() {
+      const topic = TOPICS[state.activeTopic];
+      const filtered = getFilteredQuestions();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * state.perPage;
+      const slice = filtered.slice(startIdx, startIdx + state.perPage);
+
+      const content = document.getElementById('contentArea');
+      content.innerHTML = `
+        <!-- Kartu Materi Sub-topik -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">${topic.shortTitle}</span>
+            <span class="text-xs text-slate-500">${topic.desc}</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">${topic.title}</h2>
+          <div id="lessonBody">${topic.lessonHtml}</div>
+        </section>
+
+        <!-- Bar Filter & Pagination Atas -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Tampilkan:</span>
+            ${renderFilterBtn('all', 'Semua (100)')}
+            ${renderFilterBtn('simple', 'Sederhana (75)')}
+            ${renderFilterBtn('word', 'Soal Cerita (25)')}
+            ${renderFilterBtn('unsolved', 'Belum Benar')}
+          </div>
+          <div class="text-xs text-slate-500">
+            Halaman <strong>${state.page}</strong> dari <strong>${totalPages}</strong>
+            (${filtered.length} soal)
+          </div>
+        </section>
+
+        <!-- Daftar Soal -->
+        <section class="space-y-4" id="questionList">
+          ${slice.length === 0
+            ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Tidak ada soal pada filter ini.</div>`
+            : slice.map(q => renderQuestionCard(q)).join('')
+          }
+        </section>
+
+        <!-- Pagination Bawah -->
+        ${totalPages > 1 ? `
+          <div class="flex items-center justify-center gap-2 pt-2">
+            <button onclick="changePage(${state.page - 1})" ${state.page === 1 ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer">
+              ← Sebelumnya
+            </button>
+            <span class="px-3 py-2 text-sm text-slate-600">Hal ${state.page} / ${totalPages}</span>
+            <button onclick="changePage(${state.page + 1})" ${state.page === totalPages ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer">
+              Berikutnya →
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      // Pastikan KaTeX selalu merender materi & soal yang baru ditampilkan
+      renderMath(content);
+    }
+
+    function renderFilterBtn(val, label) {
+      const active = state.filter === val;
+      return `
+        <button onclick="setFilter('${val}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            active
+              ? 'bg-blue-700 text-white border-blue-700'
+              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+          }">${label}</button>
+      `;
+    }
+
+    function renderQuestionCard(q) {
+      const prog = state.progress[q.id];
+      const badgeType = q.type === 'simple'
+        ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">Sederhana</span>`
+        : `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">Soal Cerita</span>`;
+
+      const statusBadge = prog?.correct
+        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">✓ Benar</span>`
+        : '';
+
+      return `
+        <article class="bg-white rounded-2xl border ${prog?.correct ? 'border-emerald-200' : 'border-slate-200'} p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-800">Soal ${q.num}</span>
+              ${badgeType}
+              ${statusBadge}
+            </div>
+          </div>
+
+          <div class="text-slate-800 mb-4 leading-relaxed">${q.prompt}</div>
+
+          ${q.svg ? `<div class="mb-4">${q.svg}</div>` : ''}
+
+          <!-- Area Input Jawaban -->
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <input type="number" id="input_${q.id}" value="${prog?.value ?? ''}" placeholder="Ketik jawaban..."
+              onkeydown="if(event.key==='Enter') checkAnswer('${q.id}', ${q.answer})"
+              class="w-40 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500" />
+            <button onclick="checkAnswer('${q.id}', ${q.answer})"
+              class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition-colors cursor-pointer">
+              Cek Jawaban
+            </button>
+            <button onclick="toggleSolution('${q.id}')"
+              class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-medium transition-colors cursor-pointer">
+              Lihat Pembahasan Langkah demi Langkah
+            </button>
+          </div>
+
+          <!-- Umpan Balik -->
+          <div id="feedback_${q.id}" class="text-sm mb-2 ${prog ? '' : 'hidden'}">
+            ${prog?.correct
+              ? `<span class="text-emerald-700 font-medium">Bagus sekali! Jawabanmu benar: ${q.answer}.</span>`
+              : (prog ? `<span class="text-orange-700 font-medium">Belum tepat. Coba periksa kembali tandanya atau buka pembahasan di bawah.</span>` : '')
+            }
+          </div>
+
+          <!-- Accordion Pembahasan Langkah demi Langkah -->
+          <div id="sol_${q.id}" class="solution-panel mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <h4 class="font-bold text-slate-800 mb-2">Pembahasan Lengkap:</h4>
+            <ol class="space-y-2 text-slate-700 list-decimal pl-5">
+              ${q.steps.map(s => `<li>${s}</li>`).join('')}
+            </ol>
+            <div class="mt-3 pt-2 border-t border-slate-200 font-semibold text-blue-800">
+              Jawaban Akhir: $${q.answer}$
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* =====================================================================
+       6. FUNGSI AKSI (TAB, FILTER, CEK JAWABAN, ACCORDION, MODAL)
+    ===================================================================== */
+    function selectTopic(id) {
+      state.activeTopic = id;
+      state.page = 1;
+      renderTopicTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      state.page = 1;
+      renderContent();
+    }
+
+    function changePage(p) {
+      state.page = p;
+      renderContent();
+      window.scrollTo({ top: 220, behavior: 'smooth' });
+    }
+
+    function checkAnswer(qId, correctAns) {
+      const input = document.getElementById(`input_${qId}`);
+      const fb = document.getElementById(`feedback_${qId}`);
+      const raw = input.value.trim();
+      if (raw === '') {
+        showToast('Silakan ketik jawaban berupa angka terlebih dahulu.');
+        return;
+      }
+      const userVal = Number(raw);
+      const isCorrect = userVal === correctAns;
+      state.progress[qId] = { answered: true, correct: isCorrect, value: raw };
+      saveProgress();
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.innerHTML = `<span class="text-emerald-700 font-medium">Bagus sekali! Jawabanmu benar: ${correctAns}.</span>`;
+      } else {
+        fb.innerHTML = `<span class="text-orange-700 font-medium">Belum tepat. Coba periksa kembali tanda positif/negatifnya atau buka pembahasan.</span>`;
+      }
+      renderTopicTabs();
+    }
+
+    function toggleSolution(qId) {
+      const panel = document.getElementById(`sol_${qId}`);
+      if (!panel) return;
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        renderMath(panel);
+      }
+    }
+
+    /* =====================================================================
+       7. INISIALISASI SAAT HALAMAN SIAP
+    ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Modal Aturan Kelas
+      const modal = document.getElementById('rulesModal');
+      document.getElementById('closeRulesBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+      document.getElementById('openRulesBtn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+
+      // Mode Fokus Tenang
+      const focusBtn = document.getElementById('focusModeBtn');
+      focusBtn.addEventListener('click', () => {
+        state.focusMode = !state.focusMode;
+        document.body.classList.toggle('focus-mode', state.focusMode);
+        focusBtn.textContent = state.focusMode ? 'Keluar Fokus' : 'Fokus Tenang';
+        showToast(state.focusMode ? 'Mode Fokus Tenang aktif.' : 'Kembali ke tampilan normal.');
+      });
+
+      // Reset Progres
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        state.progress = {};
+        saveProgress();
+        renderTopicTabs();
+        renderContent();
+        showToast('Progres belajar telah di-reset.');
+      });
+
+      updateTotalProgressUI();
+      renderTopicTabs();
+      renderContent();
+    });
+
+    // Render ulang KaTeX jika script CDN selesai dimuat sedikit terlambat
+    window.addEventListener('load', () => {
+      renderMath(document.body);
+    });
+  </script>
+</body>
+</html>
