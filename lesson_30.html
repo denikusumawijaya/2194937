@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aljabar: Penjumlahan, Pengurangan, Perkalian &amp; Pembagian</title>
+<style>
+  :root{
+    --add:#2563eb;      /* biru - penjumlahan */
+    --add-bg:#eff6ff;
+    --sub:#ea580c;      /* oranye - pengurangan */
+    --sub-bg:#fff7ed;
+    --mul:#16a34a;      /* hijau - perkalian */
+    --mul-bg:#f0fdf4;
+    --div:#7c3aed;      /* ungu - pembagian */
+    --div-bg:#f5f3ff;
+    --ink:#1f2937;
+    --ink-soft:#4b5563;
+    --paper:#ffffff;
+    --bg:#f6f7fb;
+    --line:#e5e7eb;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Verdana, Tahoma, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  .topbar-inner{
+    max-width:880px;margin:0 auto;padding:0 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .topbar h1{font-size:15px;margin:0;color:var(--ink-soft);font-weight:600;}
+  .toggle-group{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);}
+  .switch{
+    position:relative;width:46px;height:26px;background:#d1d5db;border-radius:999px;
+    cursor:pointer;transition:background .15s ease;flex:none;
+  }
+  .switch.on{background:var(--add);}
+  .switch .knob{
+    position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#fff;transition:left .15s ease;box-shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+  .switch.on .knob{left:23px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:28px 0 8px;}
+  .hero h2{font-size:26px;margin:0 0 6px;}
+  .hero .en-trans{font-size:15px;}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .badge{
+    font-size:13px;padding:6px 12px;border-radius:999px;font-weight:600;
+  }
+  .badge.add{background:var(--add-bg);color:var(--add);}
+  .badge.sub{background:var(--sub-bg);color:var(--sub);}
+  .badge.mul{background:var(--mul-bg);color:var(--mul);}
+  .badge.div{background:var(--div-bg);color:var(--div);}
+
+  /* ---------- Translation text ---------- */
+  .en-trans{
+    display:none;
+    font-style:italic;
+    font-size:0.86em;
+    color:#6b7280;
+    margin-top:2px;
+  }
+  body.show-en .en-trans{display:block;}
+
+  /* ---------- Section cards ---------- */
+  .section{margin-top:30px;}
+  .section-title{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .section-title .num{
+    width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;
+  }
+  .section-title h3{margin:0;font-size:19px;}
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:16px;
+  }
+
+  /* ---------- Key point boxes ---------- */
+  .keypoint{
+    border-left:6px solid var(--add);
+    background:var(--add-bg);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:14px 0;
+  }
+  .keypoint.sub{border-left-color:var(--sub);background:var(--sub-bg);}
+  .keypoint.mul{border-left-color:var(--mul);background:var(--mul-bg);}
+  .keypoint.div{border-left-color:var(--div);background:var(--div-bg);}
+  .keypoint .kp-title{font-weight:700;margin-bottom:6px;display:block;}
+  .keypoint ol, .keypoint ul{margin:6px 0 0;padding-left:20px;}
+  .keypoint li{margin-bottom:4px;}
+
+  /* ---------- Illustration blocks ---------- */
+  .illus{
+    display:flex;justify-content:center;align-items:center;
+    background:#fafafa;border:1px dashed var(--line);border-radius:12px;
+    padding:14px;margin:14px 0;overflow-x:auto;
+  }
+  .illus svg{max-width:100%;height:auto;}
+
+  .box-x{
+    fill:#dbeafe;stroke:#2563eb;stroke-width:2;
+  }
+  .box-y{
+    fill:#dcfce7;stroke:#16a34a;stroke-width:2;
+  }
+
+  /* ---------- Example problems ---------- */
+  .example{
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:18px;background:var(--paper);
+  }
+  .example .ex-label{
+    display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;
+    padding:3px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .soal-box{
+    background:#f3f4f6;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:17px;font-weight:600;
+  }
+  .step{
+    display:flex;gap:10px;margin:10px 0;align-items:flex-start;
+  }
+  .step .step-no{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--add-bg);color:var(--add);
+    font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .step .step-text{flex:1;}
+  .jawaban-final{
+    margin-top:12px;padding:10px 14px;background:var(--mul-bg);border-radius:10px;
+    font-weight:700;color:var(--mul);
+  }
+
+  /* ---------- Practice problems ---------- */
+  .cat-header{
+    display:flex;align-items:center;gap:10px;margin:28px 0 10px;
+  }
+  .cat-dot{width:14px;height:14px;border-radius:50%;flex:none;}
+  .cat-dot.add{background:var(--add);}
+  .cat-dot.sub{background:var(--sub);}
+  .cat-dot.mul{background:var(--mul);}
+  .cat-dot.div{background:var(--div);}
+  .cat-dot.mix{background:#0891b2;}
+  .cat-header h4{margin:0;font-size:16px;}
+
+  .prob-grid{display:flex;flex-direction:column;gap:8px;}
+  .prob{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;
+  }
+  .prob .p-no{
+    flex:none;width:28px;height:28px;border-radius:8px;background:#f3f4f6;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+  }
+  .prob .p-q{flex:1;min-width:160px;font-size:15.5px;font-weight:600;}
+  .reveal-btn{
+    flex:none;border:none;background:var(--ink);color:#fff;font-size:12px;font-weight:600;
+    padding:7px 12px;border-radius:8px;cursor:pointer;
+  }
+  .reveal-btn:hover{opacity:.85;}
+  .p-ans{
+    flex-basis:100%;display:none;background:#f3f4f6;border-radius:8px;padding:8px 12px;
+    font-weight:700;color:var(--ink);
+  }
+  .p-ans.show{display:block;}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(17,24,39,.55);
+    display:flex;align-items:center;justify-content:center;z-index:999;padding:16px;
+  }
+  .modal-overlay.hidden{display:none;}
+  .modal-box{
+    background:#fff;border-radius:20px;max-width:460px;width:100%;
+    padding:26px 26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);
+  }
+  .modal-box h2{margin:0 0 4px;font-size:21px;}
+  .modal-box .en-trans{margin-bottom:10px;}
+  .rule-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .rule-list li{
+    display:flex;gap:12px;align-items:flex-start;background:#f9fafb;border-radius:12px;padding:10px 12px;
+  }
+  .rule-icon{
+    flex:none;width:34px;height:34px;border-radius:50%;background:var(--add-bg);color:var(--add);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  }
+  .rule-text .id-text{font-weight:600;}
+  .start-btn{
+    width:100%;margin-top:20px;background:var(--add);color:#fff;border:none;
+    padding:12px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;
+  }
+  .start-btn:hover{opacity:.9;}
+
+  /* ---------- TOC ---------- */
+  .toc{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;}
+  .toc a{
+    text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;
+  }
+
+  @media (max-width:480px){
+    .hero h2{font-size:22px;}
+    .soal-box{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== MODAL: ATURAN KELAS ===================== -->
+<div class="modal-overlay" id="rulesModal">
+  <div class="modal-box">
+    <h2>Aturan Kelas</h2>
+    <div class="en-trans">Classroom Rules</div>
+    <ul class="rule-list">
+      <li>
+        <div class="rule-icon">1</div>
+        <div class="rule-text">
+          <div class="id-text">Berbicara secara bergantian.</div>
+          <div class="en-trans">Take turns when speaking.</div>
+        </div>
+      </li>
+      <li>
+        <div class="rule-icon">2</div>
+        <div class="rule-text">
+          <div class="id-text">Meminta izin jika ingin meninggalkan kelas.</div>
+          <div class="en-trans">Ask for permission if you want to leave the class.</div>
+        </div>
+      </li>
+      <li>
+        <div class="rule-icon">3</div>
+        <div class="rule-text">
+          <div class="id-text">Menyalakan kamera dan microphone jika diperlukan.</div>
+          <div class="en-trans">Turn on your camera and microphone when needed.</div>
+        </div>
+      </li>
+    </ul>
+    <button class="start-btn" id="startBtn">Mulai Belajar! ▶</button>
+  </div>
+</div>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <h1>📘 Materi Aljabar</h1>
+    <div class="toggle-group">
+      <span>Tampilkan Terjemahan Inggris</span>
+      <div class="switch" id="enSwitch"><div class="knob"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <div class="hero">
+    <h2>Aljabar: Penjumlahan, Pengurangan, Perkalian, dan Pembagian</h2>
+    <div class="en-trans">Algebra: Addition, Subtraction, Multiplication, and Division</div>
+    <div class="badge-row">
+      <span class="badge add">+ Penjumlahan</span>
+      <span class="badge sub">− Pengurangan</span>
+      <span class="badge mul">× Perkalian</span>
+      <span class="badge div">÷ Pembagian</span>
+    </div>
+    <div class="toc">
+      <a href="#teori">① Teori</a>
+      <a href="#contoh">② Contoh Soal</a>
+      <a href="#latihan">③ Latihan Soal</a>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 1: TEORI ===================== -->
+  <div class="section" id="teori">
+    <div class="section-title">
+      <div class="num">1</div>
+      <h3>Teori Dasar</h3>
+    </div>
+
+    <!-- 1.1 Suku sejenis -->
+    <div class="card">
+      <strong>A. Mengenal "Suku Sejenis"</strong>
+      <div class="en-trans">Understanding "Like Terms"</div>
+      <p>
+        Dalam aljabar, huruf seperti <em>x</em>, <em>y</em>, atau <em>a</em> disebut <strong>variabel</strong>.
+        Bentuk seperti <em>3x</em> disebut <strong>suku</strong>. Angka di depan variabel (angka 3 pada 3x) disebut <strong>koefisien</strong>.
+      </p>
+      <div class="en-trans">In algebra, a letter like x, y, or a is called a <strong>variable</strong>. A form like 3x is called a <strong>term</strong>. The number in front of the variable (the 3 in 3x) is called the <strong>coefficient</strong>.</div>
+
+      <div class="illus">
+        <svg viewBox="0 0 360 110" width="360">
+          <rect class="box-x" x="10" y="20" width="60" height="60" rx="8"/>
+          <text x="40" y="56" font-size="22" text-anchor="middle" fill="#1e3a8a">x</text>
+          <rect class="box-x" x="80" y="20" width="60" height="60" rx="8"/>
+          <text x="110" y="56" font-size="22" text-anchor="middle" fill="#1e3a8a">x</text>
+          <rect class="box-x" x="150" y="20" width="60" height="60" rx="8"/>
+          <text x="180" y="56" font-size="22" text-anchor="middle" fill="#1e3a8a">x</text>
+          <text x="225" y="56" font-size="22" text-anchor="middle" fill="#374151">=</text>
+          <rect x="245" y="20" width="110" height="60" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <text x="300" y="56" font-size="20" text-anchor="middle" fill="#1e3a8a">3x</text>
+          <text x="40" y="100" font-size="12" text-anchor="middle" fill="#6b7280">kotak x</text>
+          <text x="110" y="100" font-size="12" text-anchor="middle" fill="#6b7280">kotak x</text>
+          <text x="180" y="100" font-size="12" text-anchor="middle" fill="#6b7280">kotak x</text>
+        </svg>
+      </div>
+
+      <div class="keypoint">
+        <span class="kp-title">🔑 Aturan Penting: Suku Sejenis</span>
+        <div class="en-trans">Key Rule: Like Terms</div>
+        <ol>
+          <li><strong>Suku sejenis</strong> = suku dengan variabel yang <u>sama</u> dan pangkat yang <u>sama</u>.<div class="en-trans">Like terms = terms with the <u>same</u> variable and the <u>same</u> exponent.</div></li>
+          <li>Contoh suku sejenis: <code>5x</code> dan <code>2x</code> (sama-sama "x").<div class="en-trans">Example of like terms: 5x and 2x (both are "x").</div></li>
+          <li>Contoh <u>bukan</u> suku sejenis: <code>5x</code> dan <code>2y</code> (variabel berbeda).<div class="en-trans">Example of <u>unlike</u> terms: 5x and 2y (different variables).</div></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 1.2 Penjumlahan & Pengurangan -->
+    <div class="card">
+      <strong style="color:var(--add)">B. Penjumlahan dan Pengurangan Suku Aljabar</strong>
+      <div class="en-trans">Addition and Subtraction of Algebraic Terms</div>
+      <p>Suku sejenis bisa dijumlahkan atau dikurangkan dengan cara menjumlahkan/mengurangkan <strong>koefisiennya saja</strong>. Variabelnya tetap sama, tidak berubah.</p>
+      <div class="en-trans">Like terms can be added or subtracted by adding/subtracting <strong>only the coefficients</strong>. The variable stays exactly the same.</div>
+
+      <div class="illus">
+        <svg viewBox="0 0 380 110" width="380">
+          <rect class="box-x" x="5" y="20" width="50" height="50" rx="8"/><text x="30" y="50" font-size="18" text-anchor="middle" fill="#1e3a8a">x</text>
+          <rect class="box-x" x="60" y="20" width="50" height="50" rx="8"/><text x="85" y="50" font-size="18" text-anchor="middle" fill="#1e3a8a">x</text>
+          <text x="125" y="50" font-size="20" text-anchor="middle" fill="var(--add)">+</text>
+          <rect class="box-x" x="140" y="20" width="50" height="50" rx="8"/><text x="165" y="50" font-size="18" text-anchor="middle" fill="#1e3a8a">x</text>
+          <text x="210" y="50" font-size="20" text-anchor="middle" fill="#374151">=</text>
+          <rect x="225" y="20" width="140" height="50" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <text x="295" y="50" font-size="18" text-anchor="middle" fill="#1e3a8a">3x</text>
+          <text x="30" y="95" font-size="11" text-anchor="middle" fill="#6b7280">2x</text>
+          <text x="165" y="95" font-size="11" text-anchor="middle" fill="#6b7280">1x</text>
+        </svg>
+      </div>
+
+      <div class="keypoint">
+        <span class="kp-title">🔑 Langkah Mengerjakan</span>
+        <div class="en-trans">Key Steps</div>
+        <ol>
+          <li>Kelompokkan suku yang sejenis (variabel sama).<div class="en-trans">Group the like terms (same variable).</div></li>
+          <li>Jumlahkan atau kurangkan koefisiennya.<div class="en-trans">Add or subtract the coefficients.</div></li>
+          <li>Variabel tidak ikut dijumlahkan, cukup ditulis satu kali di belakang hasil.<div class="en-trans">The variable itself is never added — just keep it written once after the result.</div></li>
+        </ol>
+      </div>
+      <div class="keypoint sub">
+        <span class="kp-title">⚠️ Hati-hati</span>
+        <div class="en-trans">Careful</div>
+        <p style="margin:4px 0 0;">Suku yang <u>berbeda variabel</u> (misalnya <code>x</code> dan <code>y</code>) <strong>tidak boleh</strong> digabung menjadi satu. Keduanya tetap ditulis terpisah.</p>
+        <div class="en-trans">Terms with <u>different variables</u> (for example x and y) must <strong>not</strong> be combined into one. They stay written separately.</div>
+      </div>
+    </div>
+
+    <!-- 1.3 Perkalian -->
+    <div class="card">
+      <strong style="color:var(--mul)">C. Perkalian Suku Aljabar</strong>
+      <div class="en-trans">Multiplication of Algebraic Terms</div>
+      <p>Ada dua bentuk perkalian yang akan kita pelajari: <strong>(1)</strong> angka dikalikan dengan bentuk dalam kurung (sifat distributif), dan <strong>(2)</strong> suku dikalikan suku.</p>
+      <div class="en-trans">We will study two kinds of multiplication: (1) a number multiplied by a form inside brackets (the distributive property), and (2) a term multiplied by a term.</div>
+
+      <div class="illus">
+        <svg viewBox="0 0 360 120" width="360">
+          <text x="20" y="55" font-size="20" fill="#065f46" font-weight="bold">3(</text>
+          <text x="48" y="55" font-size="20" fill="#1e3a8a">x</text>
+          <text x="65" y="55" font-size="20" fill="#374151"> + </text>
+          <text x="95" y="55" font-size="20" fill="#16a34a">2</text>
+          <text x="112" y="55" font-size="20" fill="#065f46" font-weight="bold">)</text>
+          <path d="M30,65 Q40,95 48,95" stroke="#16a34a" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M30,65 Q90,95 95,95" stroke="#16a34a" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker></defs>
+          <text x="25" y="112" font-size="14" fill="#16a34a">3×x</text>
+          <text x="90" y="112" font-size="14" fill="#16a34a">3×2</text>
+          <text x="180" y="65" font-size="20" fill="#374151">=</text>
+          <text x="210" y="65" font-size="20" fill="#1e3a8a" font-weight="bold">3x + 6</text>
+        </svg>
+      </div>
+
+      <div class="keypoint mul">
+        <span class="kp-title">🔑 Aturan Sifat Distributif: a(b + c) = ab + ac</span>
+        <div class="en-trans">Key Rule – Distributive Property: a(b + c) = ab + ac</div>
+        <ol>
+          <li>Angka di luar kurung dikalikan ke <u>setiap suku</u> di dalam kurung, satu per satu.<div class="en-trans">The number outside the brackets is multiplied with <u>every term</u> inside, one at a time.</div></li>
+          <li>Tanda (+ / −) di dalam kurung tetap dibawa saat dikalikan.<div class="en-trans">The sign (+ or −) inside the brackets is carried along during multiplication.</div></li>
+        </ol>
+      </div>
+      <div class="keypoint mul">
+        <span class="kp-title">🔑 Aturan Suku × Suku</span>
+        <div class="en-trans">Key Rule – Term × Term</div>
+        <ol>
+          <li>Koefisien dikalikan dengan koefisien.<div class="en-trans">Coefficient is multiplied with coefficient.</div></li>
+          <li>Variabel dikalikan dengan variabel: jika variabelnya sama, pangkatnya <strong>dijumlahkan</strong> (contoh: x × x = x²).<div class="en-trans">Variable is multiplied with variable: if the variable is the same, the exponents are <strong>added</strong> (example: x × x = x²).</div></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 1.4 Pembagian -->
+    <div class="card">
+      <strong style="color:var(--div)">D. Pembagian Suku Aljabar</strong>
+      <div class="en-trans">Division of Algebraic Terms</div>
+      <p>Pembagian adalah kebalikan dari perkalian. Caranya: bagi koefisiennya, lalu urus variabelnya.</p>
+      <div class="en-trans">Division is the opposite of multiplication. The method: divide the coefficients, then handle the variable.</div>
+
+      <div class="illus">
+        <svg viewBox="0 0 340 100" width="340">
+          <text x="10" y="55" font-size="20" fill="#1e3a8a" font-weight="bold">12x</text>
+          <text x="65" y="55" font-size="20" fill="#374151">÷</text>
+          <text x="90" y="55" font-size="20" fill="#16a34a" font-weight="bold">4</text>
+          <text x="120" y="55" font-size="20" fill="#374151">=</text>
+          <rect x="150" y="25" width="70" height="55" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="185" y="60" font-size="20" text-anchor="middle" fill="#5b21b6" font-weight="bold">3x</text>
+          <text x="20" y="90" font-size="11" fill="#6b7280">12÷4=3, x tetap</text>
+        </svg>
+      </div>
+
+      <div class="keypoint div">
+        <span class="kp-title">🔑 Aturan Pembagian</span>
+        <div class="en-trans">Key Rule – Division</div>
+        <ol>
+          <li>Bagi koefisien dengan koefisien.<div class="en-trans">Divide coefficient by coefficient.</div></li>
+          <li>Jika variabel dibagi dengan angka saja, variabel tetap ditulis seperti biasa.<div class="en-trans">If the variable is divided by a plain number, the variable stays written as it is.</div></li>
+          <li>Jika variabel dibagi variabel yang sama, pangkatnya <strong>dikurangkan</strong> (contoh: x² ÷ x = x).<div class="en-trans">If a variable is divided by the same variable, the exponents are <strong>subtracted</strong> (example: x² ÷ x = x).</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 2: CONTOH SOAL ===================== -->
+  <div class="section" id="contoh">
+    <div class="section-title">
+      <div class="num">2</div>
+      <h3>Contoh Soal dan Penyelesaian</h3>
+    </div>
+    <div class="en-trans" style="margin-bottom:14px;">Example Problems and Solutions</div>
+
+    <!-- Contoh 1 -->
+    <div class="example">
+      <span class="ex-label">Contoh 1 · Penjumlahan & Pengurangan</span>
+      <div class="soal-box">Sederhanakan: 7x + 4x − 2x</div>
+      <div class="step"><div class="step-no">1</div><div class="step-text">Semua suku memiliki variabel yang sama, yaitu <strong>x</strong>, jadi semuanya suku sejenis.<div class="en-trans">All terms have the same variable, x, so they are all like terms.</div></div></div>
+      <div class="step"><div class="step-no">2</div><div class="step-text">Jumlahkan/kurangkan koefisiennya saja: 7 + 4 − 2 = 9.<div class="en-trans">Add/subtract only the coefficients: 7 + 4 − 2 = 9.</div></div></div>
+      <div class="step"><div class="step-no">3</div><div class="step-text">Tuliskan kembali variabel x di belakang hasil.<div class="en-trans">Write the variable x again after the result.</div></div></div>
+      <div class="jawaban-final">Jawaban: 7x + 4x − 2x = 9x</div>
+    </div>
+
+    <!-- Contoh 2 -->
+    <div class="example">
+      <span class="ex-label">Contoh 2 · Perkalian (Distributif)</span>
+      <div class="soal-box">Sederhanakan: 5(2x − 3)</div>
+      <div class="step"><div class="step-no">1</div><div class="step-text">Angka 5 di luar kurung dikalikan ke setiap suku di dalam kurung.<div class="en-trans">The number 5 outside the brackets is multiplied with every term inside.</div></div></div>
+      <div class="step"><div class="step-no">2</div><div class="step-text">5 × 2x = 10x, dan 5 × (−3) = −15. Tanda minus dibawa.<div class="en-trans">5 × 2x = 10x, and 5 × (−3) = −15. The minus sign is carried along.</div></div></div>
+      <div class="step"><div class="step-no">3</div><div class="step-text">Gabungkan kedua hasil kali.<div class="en-trans">Combine both products.</div></div></div>
+      <div class="jawaban-final">Jawaban: 5(2x − 3) = 10x − 15</div>
+    </div>
+
+    <!-- Contoh 3 -->
+    <div class="example">
+      <span class="ex-label">Contoh 3 · Pembagian</span>
+      <div class="soal-box">Sederhanakan: 18x² ÷ 6x</div>
+      <div class="step"><div class="step-no">1</div><div class="step-text">Bagi koefisien dengan koefisien: 18 ÷ 6 = 3.<div class="en-trans">Divide coefficient by coefficient: 18 ÷ 6 = 3.</div></div></div>
+      <div class="step"><div class="step-no">2</div><div class="step-text">Variabelnya sama-sama x, jadi pangkatnya dikurangkan: x² ÷ x = x².<div class="en-trans">Both variables are x, so the exponents are subtracted: x² ÷ x = x.</div></div></div>
+      <div class="step"><div class="step-no">3</div><div class="step-text">Gabungkan hasil koefisien dan variabel.<div class="en-trans">Combine the coefficient result and the variable.</div></div></div>
+      <div class="jawaban-final">Jawaban: 18x² ÷ 6x = 3x</div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 3: LATIHAN SOAL ===================== -->
+  <div class="section" id="latihan">
+    <div class="section-title">
+      <div class="num">3</div>
+      <h3>Latihan Soal</h3>
+    </div>
+    <div class="en-trans" style="margin-bottom:6px;">Practice Problems</div>
+    <p style="color:var(--ink-soft);font-size:14px;">Klik tombol <strong>"Lihat Jawaban"</strong> di samping tiap soal untuk mengecek hasil pekerjaanmu.</p>
+    <div class="en-trans" style="margin-bottom:10px;">Click the "See Answer" button next to each problem to check your work.</div>
+
+    <div id="practiceContainer"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+/* =========================================================
+   TRANSLATION TOGGLE
+   ========================================================= */
+(function(){
+  const sw = document.getElementById('enSwitch');
+  sw.addEventListener('click', function(){
+    document.body.classList.toggle('show-en');
+    sw.classList.toggle('on');
+  });
+})();
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+(function(){
+  const modal = document.getElementById('rulesModal');
+  const btn = document.getElementById('startBtn');
+  btn.addEventListener('click', function(){
+    modal.classList.add('hidden');
+  });
+})();
+
+/* =========================================================
+   PRACTICE PROBLEM GENERATION (deterministic, computed in JS
+   so every final answer is guaranteed correct)
+   ========================================================= */
+(function(){
+
+  // format a single term: coef * var^exp  (var can be '' for a pure constant)
+  function term(coef, vr, exp){
+    exp = exp || 1;
+    if(vr === ''){ return coef.toString(); }
+    let c = '';
+    if(Math.abs(coef) !== 1){ c = Math.abs(coef).toString(); }
+    let v = vr;
+    if(exp === 2) v = vr + '²';
+    else if(exp === 3) v = vr + '³';
+    return (coef < 0 ? '-' : '') + c + v;
+  }
+
+  // join an array of {coef,vr,exp} into "A + B - C" style string (first term sign shown only if negative)
+  function joinTerms(terms){
+    let out = '';
+    terms.forEach((t, i) => {
+      const s = term(Math.abs(t.coef), t.vr, t.exp);
+      if(i === 0){
+        out += (t.coef < 0 ? '-' : '') + s;
+      } else {
+        out += (t.coef < 0 ? ' - ' : ' + ') + s;
+      }
+    });
+    return out;
+  }
+
+  function simplifyLike(terms){
+    // terms: array of {coef, vr, exp} -> group by vr+exp
+    const groups = {};
+    const order = [];
+    terms.forEach(t=>{
+      const key = t.vr + '^' + t.exp;
+      if(!(key in groups)){ groups[key]=0; order.push(key); }
+      groups[key]+=t.coef;
+    });
+    const resultTerms = order.map(key=>{
+      const [vr,exp] = key.split('^');
+      return {coef:groups[key], vr: vr, exp: parseInt(exp)};
+    }).filter(t=>t.coef!==0);
+    if(resultTerms.length===0) return '0';
+    return joinTerms(resultTerms);
+  }
+
+  const problems = []; // {q, a, cat}
+
+  /* ---------- CATEGORY A: Penjumlahan & Pengurangan 1 variabel ---------- */
+  const A = [
+    [['x',[4,3]],['+']],
+    [['x',[8,5]],['-']],
+    [['y',[6,2,3]],['+','-']],
+    [['a',[9,4]],['-']],
+    [['n',[5,5]],['+']],
+    [['k',[10,3,2]],['-','+']],
+    [['x',[12,7]],['-']],
+    [['b',[3,8]],['+']],
+    [['p',[15,6,4]],['-','-']],
+    [['y',[7,7]],['-']],
+    [['x',[2,9,3]],['+','+']],
+    [['m',[11,5]],['-']],
+    [['a',[6,6,6]],['+','-']],
+    [['n',[20,8]],['-']],
+    [['x',[4,4]],['+']],
+    [['k',[9,2,5]],['+','-']],
+    [['y',[13,6]],['-']],
+    [['b',[5,5,5]],['+','+']],
+    [['p',[8,8]],['-']],
+    [['x',[16,9,2]],['-','+']],
+  ];
+  A.forEach(([ [vr, coefs], ops ])=>{
+    let terms=[{coef:coefs[0],vr,exp:1}];
+    for(let i=0;i<ops.length;i++){
+      const c = coefs[i+1];
+      terms.push({coef: ops[i]==='+' ? c : -c, vr, exp:1});
+    }
+    problems.push({cat:'add', q: 'Sederhanakan: ' + joinTerms(terms), a: simplifyLike(terms)});
+  });
+
+  /* ---------- CATEGORY B: Penjumlahan & Pengurangan 2 variabel (kurung) ---------- */
+  const B = [
+    {t1:[{c:5,v:'x'},{c:3,v:'y'}], op:'+', t2:[{c:2,v:'x'},{c:4,v:'y'}]},
+    {t1:[{c:7,v:'a'},{c:2,v:'b'}], op:'-', t2:[{c:3,v:'a'},{c:5,v:'b'}]},
+    {t1:[{c:6,v:'x'},{c:-4,v:'y'}], op:'+', t2:[{c:2,v:'x'},{c:3,v:'y'}]},
+    {t1:[{c:9,v:'n'},{c:5,v:'m'}], op:'-', t2:[{c:4,v:'n'},{c:2,v:'m'}]},
+    {t1:[{c:8,v:'p'},{c:3,v:'q'}], op:'+', t2:[{c:-2,v:'p'},{c:6,v:'q'}]},
+    {t1:[{c:10,v:'x'},{c:7,v:'y'}], op:'-', t2:[{c:6,v:'x'},{c:9,v:'y'}]},
+    {t1:[{c:4,v:'a'},{c:4,v:'b'}], op:'+', t2:[{c:3,v:'a'},{c:3,v:'b'}]},
+    {t1:[{c:11,v:'k'},{c:2,v:'j'}], op:'-', t2:[{c:5,v:'k'},{c:6,v:'j'}]},
+    {t1:[{c:3,v:'x'},{c:9,v:'y'}], op:'+', t2:[{c:5,v:'x'},{c:-3,v:'y'}]},
+    {t1:[{c:14,v:'m'},{c:1,v:'n'}], op:'-', t2:[{c:8,v:'m'},{c:7,v:'n'}]},
+    {t1:[{c:2,v:'x'},{c:2,v:'y'}], op:'+', t2:[{c:2,v:'x'},{c:2,v:'y'}]},
+    {t1:[{c:6,v:'a'},{c:10,v:'b'}], op:'-', t2:[{c:9,v:'a'},{c:4,v:'b'}]},
+    {t1:[{c:5,v:'p'},{c:6,v:'q'}], op:'+', t2:[{c:5,v:'p'},{c:-6,v:'q'}]},
+    {t1:[{c:13,v:'x'},{c:4,v:'y'}], op:'-', t2:[{c:3,v:'x'},{c:4,v:'y'}]},
+    {t1:[{c:7,v:'n'},{c:8,v:'m'}], op:'+', t2:[{c:3,v:'n'},{c:-5,v:'m'}]},
+    {t1:[{c:9,v:'x'},{c:2,v:'y'}], op:'-', t2:[{c:9,v:'x'},{c:2,v:'y'}]},
+    {t1:[{c:4,v:'a'},{c:7,v:'b'}], op:'+', t2:[{c:4,v:'a'},{c:1,v:'b'}]},
+    {t1:[{c:12,v:'k'},{c:3,v:'j'}], op:'-', t2:[{c:7,v:'k'},{c:9,v:'j'}]},
+    {t1:[{c:6,v:'x'},{c:5,v:'y'}], op:'+', t2:[{c:-1,v:'x'},{c:5,v:'y'}]},
+    {t1:[{c:10,v:'p'},{c:2,v:'q'}], op:'-', t2:[{c:4,v:'p'},{c:-3,v:'q'}]},
+  ];
+  function grpStr(g){ return joinTerms(g.map(t=>({coef:t.c,vr:t.v,exp:1}))); }
+  B.forEach(b=>{
+    const q = `(${grpStr(b.t1)}) ${b.op} (${grpStr(b.t2)})`;
+    // compute: t2 terms get sign-flipped if op is '-'
+    const t2adj = b.t2.map(t=>({c: b.op==='-' ? -t.c : t.c, v:t.v}));
+    const all = [...b.t1, ...t2adj].map(t=>({coef:t.c, vr:t.v, exp:1}));
+    problems.push({cat:'add', q:'Sederhanakan: '+q, a: simplifyLike(all)});
+  });
+
+  /* ---------- CATEGORY C: Perkalian - sifat distributif ----------
+     (coefficients are SIGNED: a negative c means that term is subtracted) */
+  const C = [
+    {k:3,  terms:[{c:2,v:'x'},{c:5,v:''}]},
+    {k:4,  terms:[{c:3,v:'x'},{c:-2,v:''}]},
+    {k:-2, terms:[{c:5,v:'x'},{c:3,v:''}]},
+    {k:5,  terms:[{c:4,v:'y'},{c:-1,v:''}]},
+    {k:6,  terms:[{c:2,v:'a'},{c:7,v:''}]},
+    {k:-3, terms:[{c:4,v:'x'},{c:-6,v:''}]},
+    {k:2,  terms:[{c:3,v:'x'},{c:4,v:'y'},{c:5,v:''}]},
+    {k:7,  terms:[{c:2,v:'n'},{c:3,v:''}]},
+    {k:4,  terms:[{c:5,v:'p'},{c:-2,v:''}]},
+    {k:-5, terms:[{c:2,v:'x'},{c:1,v:''}]},
+    {k:8,  terms:[{c:1,v:'x'},{c:-3,v:''}]},
+    {k:3,  terms:[{c:2,v:'a'},{c:-3,v:'b'}]},
+    {k:9,  terms:[{c:2,v:'x'},{c:1,v:''}]},
+    {k:-4, terms:[{c:3,v:'y'},{c:-2,v:''}]},
+    {k:5,  terms:[{c:3,v:'k'},{c:4,v:''}]},
+    {k:2,  terms:[{c:6,v:'x'},{c:-5,v:''}]},
+    {k:6,  terms:[{c:1,v:'x'},{c:1,v:'y'},{c:2,v:''}]},
+    {k:-6, terms:[{c:2,v:'x'},{c:3,v:''}]},
+    {k:10, terms:[{c:3,v:'m'},{c:-1,v:''}]},
+    {k:4,  terms:[{c:2,v:'x'},{c:-3,v:'y'},{c:1,v:''}]},
+  ];
+  C.forEach(c=>{
+    const inputTerms = c.terms.map(t=>({coef:t.c, vr:t.v, exp: t.v===''?0:1}));
+    const inner = joinTerms(inputTerms);
+    const q = `${c.k}(${inner})`;
+    const resultTerms = inputTerms.map(t=>({coef: c.k*t.coef, vr:t.vr, exp:t.exp}));
+    const ans = joinTerms(resultTerms);
+    problems.push({cat:'mul', q:'Sederhanakan: '+q, a: ans});
+  });
+
+  /* ---------- CATEGORY D: Perkalian suku x suku ---------- */
+  function factorStr(c,v){
+    const t = term(c,v,1);
+    return c<0 ? `(${t})` : t;
+  }
+  const D = [
+    [4,'x',3,'x'], [5,'x',2,'x'], [-3,'x',4,'x'], [6,'a',2,'a'], [2,'x',9,'x'],
+    [-5,'y',3,'y'], [7,'x',1,'x'], [3,'x',3,'x'], [8,'n',2,'n'], [4,'x',-2,'x'],
+    [2,'x',5,'y'], [3,'a',4,'b'], [6,'x',2,'y'], [5,'p',3,'q'], [-2,'x',6,'y'],
+    [9,'x',1,'x'], [2,'m',7,'m'], [-4,'x',-3,'x'], [10,'x',2,'x'], [3,'y',6,'y'],
+  ];
+  D.forEach(([c1,v1,c2,v2])=>{
+    const q = `${factorStr(c1,v1)} × ${factorStr(c2,v2)}`;
+    let ans;
+    if(v1===v2){
+      ans = term(c1*c2, v1, 2);
+    } else {
+      // coefficient*coefficient, variables concatenated in given order
+      const coef = c1*c2;
+      const vr = coef<0? '-'+Math.abs(coef)+v1+v2 : (Math.abs(coef)===1? v1+v2 : coef+v1+v2);
+      ans = vr;
+    }
+    problems.push({cat:'mul', q:'Kalikan: '+q, a: ans});
+  });
+
+  /* ---------- CATEGORY E: Pembagian ---------- */
+  function divisorStr(c2, v2, exp2){
+    if(v2===''){
+      return c2<0 ? `(${c2})` : `${c2}`;
+    }
+    const t = term(c2, v2, exp2);
+    return c2<0 ? `(${t})` : t;
+  }
+  const E = [
+    [12,'x',4,''], [18,'x',6,''], [20,'y',5,''], [24,'a',8,''], [15,'x',3,''],
+    [-24,'x',6,''], [30,'n',5,''], [21,'x',7,''], [16,'x',-4,''], [27,'p',9,''],
+    [12,'x',4,'x',2,1], [18,'x',6,'x',2,1], [20,'y',4,'y',2,1], [24,'a',6,'a',2,1], [15,'x',5,'x',2,1],
+    [-30,'x',5,'x',2,1], [36,'n',4,'n',2,1], [28,'x',7,'x',2,1], [16,'x',-4,'x',2,1], [45,'p',9,'p',2,1],
+  ];
+  E.forEach(e=>{
+    const [c1,v1,c2,v2,e1,e2] = e;
+    const exp1 = e1 || 1;
+    const exp2 = e2 || 1;
+    const q = `${term(c1,v1,exp1)} ÷ ${divisorStr(c2,v2,exp2)}`;
+    const coef = c1 / c2;
+    let ans;
+    if(v2===''){
+      ans = term(coef, v1, exp1);
+    } else {
+      const newExp = exp1 - exp2;
+      ans = newExp===0 ? coef.toString() : term(coef, v1, newExp);
+    }
+    problems.push({cat:'div', q:'Sederhanakan: '+q, a: ans});
+  });
+
+  /* ---------- RENDER ---------- */
+  const catMeta = {
+    add: {label:'Penjumlahan & Pengurangan', labelEn:'Addition & Subtraction', dot:'add'},
+    mul: {label:'Perkalian', labelEn:'Multiplication', dot:'mul'},
+    div: {label:'Pembagian', labelEn:'Division', dot:'div'},
+  };
+
+  const container = document.getElementById('practiceContainer');
+  let currentCat = null;
+  let globalNo = 0;
+
+  problems.forEach(p=>{
+    if(p.cat !== currentCat){
+      currentCat = p.cat;
+      const meta = catMeta[currentCat];
+      const header = document.createElement('div');
+      header.className = 'cat-header';
+      header.innerHTML = `<div class="cat-dot ${meta.dot}"></div><h4>${meta.label}</h4>`;
+      container.appendChild(header);
+      const headerEn = document.createElement('div');
+      headerEn.className = 'en-trans';
+      headerEn.style.marginBottom = '6px';
+      headerEn.textContent = meta.labelEn;
+      container.appendChild(headerEn);
+      const grid = document.createElement('div');
+      grid.className = 'prob-grid';
+      grid.id = 'grid-' + currentCat + '-' + globalNo;
+      container.appendChild(grid);
+      container._lastGrid = grid;
+    }
+    globalNo++;
+    const row = document.createElement('div');
+    row.className = 'prob';
+    row.innerHTML = `
+      <div class="p-no">${globalNo}</div>
+      <div class="p-q">${p.q}</div>
+      <button class="reveal-btn">Lihat Jawaban</button>
+      <div class="p-ans">Jawaban: ${p.a}</div>
+    `;
+    const btn = row.querySelector('.reveal-btn');
+    const ans = row.querySelector('.p-ans');
+    btn.addEventListener('click', ()=>{
+      ans.classList.toggle('show');
+      btn.textContent = ans.classList.contains('show') ? 'Sembunyikan' : 'Lihat Jawaban';
+    });
+    container._lastGrid.appendChild(row);
+  });
+
+})();
+</script>
+
+</body>
+</html>
